@@ -163,17 +163,62 @@ const periods=[
 
 ];
 
-async function loadResults(){
 
-const {data,error}=await db.from("predictions").select("prediction").limit(5000);
+async function loadResults() {
+  const total = document.getElementById("total");
+  const results = document.getElementById("results");
 
-if(error){
+  total.textContent = "Загружаем результаты...";
 
-document.getElementById("total").textContent="Не удалось загрузить результаты";
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5000);
 
-return;
+  try {
+    const { data, error } = await db
+      .from("predictions")
+      .select("prediction")
+      .limit(5000)
+      .abortSignal(controller.signal);
 
+    if (error) throw error;
+
+    const counts = Object.fromEntries(periods.map(p => [p, 0]));
+
+    data.forEach(x => {
+      if (counts[x.prediction] !== undefined) counts[x.prediction]++;
+    });
+
+    total.textContent = "Всего прогнозов: " + data.length;
+
+    results.innerHTML = periods.map(p => {
+      const n = counts[p];
+      const percent = data.length
+        ? Math.round(n / data.length * 100)
+        : 0;
+
+      return `
+        <div class="result">
+          <div class="result-label">
+            <span>${p}</span>
+            <b>${n} · ${percent}%</b>
+          </div>
+          <div class="bar">
+            <div class="fill" style="width:${percent}%"></div>
+          </div>
+        </div>`;
+    }).join("");
+
+  } catch (error) {
+    total.textContent = "Не удалось загрузить результаты.";
+
+    results.innerHTML =
+      '<button onclick="loadResults()">🔄 Повторить загрузку</button>';
+
+  } finally {
+    clearTimeout(timeout);
+  }
 }
+
 
 const counts=Object.fromEntries(periods.map(p=>[p,0]));
 
