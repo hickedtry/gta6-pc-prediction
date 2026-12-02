@@ -1,1 +1,239 @@
+<!DOCTYPE html>
 
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>GTA 6 PC PREDICTION</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#090b16;color:white;font-family:Manrope,Arial,sans-serif;padding:22px 14px}
+
+main{max-width:720px;margin:auto}
+
+.hero,.panel{background:linear-gradient(145deg,#282449,#151d32);border:1px solid #ffffff20;border-radius:22px;padding:24px;margin-bottom:20px}
+
+.brand{text-align:center;color:#ffd21a;font-weight:800;letter-spacing:3px;font-size:13px}
+
+h1{text-align:center;font-size:clamp(30px,7vw,48px);line-height:1.15;margin:35px 0 15px}
+
+.subtitle{text-align:center;color:#c5c8d8;line-height:1.6}
+
+h2{font-size:21px}
+
+label{display:block;margin:15px 0 8px;color:#ddd;font-size:14px}
+
+input[type=text]{width:100%;padding:14px;border-radius:12px;border:1px solid #ffffff30;background:#101526;color:white;font-size:16px}
+
+.option{display:flex;align-items:center;gap:10px;padding:13px;background:#11182a;border:1px solid #ffffff18;border-radius:12px;margin:9px 0}
+
+.option input{accent-color:#ffd21a}
+
+button{width:100%;padding:16px;background:#ffd21a;color:#15120a;border:0;border-radius:12px;font-size:16px;font-weight:800;margin-top:16px}
+
+button:disabled{opacity:.6}
+
+.note{font-size:12px;color:#aeb5c8;text-align:center}
+
+#message{text-align:center;min-height:22px;font-size:13px}
+
+.bar{height:9px;background:#ffffff20;border-radius:20px;overflow:hidden}
+
+.fill{height:100%;background:linear-gradient(90deg,#8c73ff,#ff4eaa)}
+
+.result{margin:18px 0}
+
+.result-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px;gap:8px}
+
+.promo{display:block;text-decoration:none;text-align:center;padding:25px 16px;border:1px solid #a56cff66;border-radius:20px;background:linear-gradient(135deg,#29183d,#17132e)}
+
+.promo strong{font-size:21px;line-height:1.4;color:white}
+
+.promo b{display:block;color:#ff64bd;margin:12px 0}
+
+.promo small{color:#e4d8f3}
+
+footer{text-align:center;color:#8990a5;font-size:11px;line-height:1.7;margin:24px 8px}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+<section class="hero">
+
+<div class="brand">GTA 6 PC PREDICTION</div>
+
+<h1>КОГДА ВЫЙДЕТ GTA 6 НА ПК?</h1>
+
+<p class="subtitle">Сделай свой прогноз и узнай, совпадёт ли твоё мнение с мнением других игроков!</p>
+
+</section>
+
+<section class="panel">
+
+<h2>🚀 Сделай свой прогноз</h2>
+
+<form id="form">
+
+<label for="nickname">Твой ник (3–20 символов)</label>
+
+<input id="nickname" type="text" minlength="3" maxlength="20" required placeholder="Например, ViceCityFan">
+
+<label>Когда, по-твоему, выйдет GTA 6 на ПК?</label>
+
+<label class="option"><input type="radio" name="prediction" value="2027 — январь–март" required> Январь — март 2027</label>
+
+<label class="option"><input type="radio" name="prediction" value="2027 — апрель–июнь"> Апрель — июнь 2027</label>
+
+<label class="option"><input type="radio" name="prediction" value="2027 — июль–декабрь"> Июль — декабрь 2027</label>
+
+<label class="option"><input type="radio" name="prediction" value="2028 или позже"> 2028 или позже</label>
+
+<p class="note">Бесплатное голосование. Без ставок и реальных денег.</p>
+
+<button id="submit" type="submit">СДЕЛАТЬ ПРОГНОЗ 🔥</button>
+
+<p id="message" aria-live="polite"></p>
+
+</form>
+
+</section>
+
+<section class="panel">
+
+<h2>📊 Результаты голосования</h2>
+
+<p id="total" class="note">Загружаем результаты...</p>
+
+<div id="results"></div>
+
+</section>
+
+<a class="promo" href="https://clck.ru/3XPe9X" target="_blank" rel="noopener noreferrer">
+
+<strong>💎 ДУМАЕШЬ, ЧТО ТЫ ЛУЧШЕ ВСЕХ УГАДЫВАЕШЬ?</strong>
+
+<b>ПРОВЕРЬ СВОЮ ИНТУИЦИЮ 🔥</b>
+
+<small>ЕЩЁ БОЛЬШЕ ПРОГНОЗОВ И ГОЛОСОВАНИЙ 👇</small>
+
+</a>
+
+<footer>Неофициальный фанатский проект. Не связан с Rockstar Games.<br>Не указывай личные данные — для участия нужен только ник.</footer>
+
+</main>
+
+<script>
+
+const URL="https://wxuswpodxjpzllomycpt.supabase.co";
+
+const KEY="sb_publishable_OvqvtwvbxflVrAAGjPO82A_vpUDeH7s";
+
+const db=window.supabase.createClient(URL,KEY);
+
+const periods=[
+
+"2027 — январь–март",
+
+"2027 — апрель–июнь",
+
+"2027 — июль–декабрь",
+
+"2028 или позже"
+
+];
+
+async function loadResults(){
+
+const {data,error}=await db.from("predictions").select("prediction").limit(5000);
+
+if(error){
+
+document.getElementById("total").textContent="Не удалось загрузить результаты";
+
+return;
+
+}
+
+const counts=Object.fromEntries(periods.map(p=>[p,0]));
+
+data.forEach(x=>{if(counts[x.prediction]!==undefined)counts[x.prediction]++});
+
+document.getElementById("total").textContent="Всего прогнозов: "+data.length;
+
+document.getElementById("results").innerHTML=periods.map(p=>{
+
+const n=counts[p],percent=data.length?Math.round(n/data.length*100):0;
+
+return `<div class="result"><div class="result-label"><span>${p}</span><b>${n} · ${percent}%</b></div><div class="bar"><div class="fill" style="width:${percent}%"></div></div></div>`;
+
+}).join("");
+
+}
+
+document.getElementById("form").addEventListener("submit",async e=>{
+
+e.preventDefault();
+
+const nickname=document.getElementById("nickname").value.trim();
+
+const prediction=new FormData(e.target).get("prediction");
+
+const msg=document.getElementById("message");
+
+const btn=document.getElementById("submit");
+
+if(nickname.length<3||nickname.length>20||!periods.includes(prediction)){
+
+msg.textContent="Проверь ник и выбранный вариант.";
+
+return;
+
+}
+
+btn.disabled=true;
+
+msg.textContent="Отправляем прогноз...";
+
+const {error}=await db.from("predictions").insert([{nickname,prediction}]);
+
+if(error){
+
+msg.textContent="Ошибка отправки. Попробуй ещё раз.";
+
+}else{
+
+msg.textContent="🎉 Твой прогноз успешно сохранён!";
+
+e.target.reset();
+
+await loadResults();
+
+}
+
+btn.disabled=false;
+
+});
+
+loadResults();
+
+</script>
+
+</body>
+
+</html>
