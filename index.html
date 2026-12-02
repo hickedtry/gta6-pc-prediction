@@ -140,12 +140,17 @@ footer{text-align:center;color:#8990a5;font-size:11px;line-height:1.7;margin:24p
 
 <script>
 
-const URL="https://wxuswpodxjpzllomycpt.supabase.co";
+const SUPABASE_URL="https://wxuswpodxjpzllomycpt.supabase.co";
 
-const KEY="sb_publishable_OvqvtwvbxflVrAAGjPO82A_vpUDeH7s";
+const SUPABASE_KEY="sb_publishable_OvqvtwvbxflVrAAGjPO82A_vpUDeH7s";
 
-const db=window.supabase.createClient(URL,KEY);
+if (!window.supabase) {
+  document.getElementById("message").textContent =
+    "Не загрузилась библиотека голосования. Обнови страницу.";
+  throw new Error("Supabase library not loaded");
+}
 
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const periods=[
 
 "2027 — январь–март",
