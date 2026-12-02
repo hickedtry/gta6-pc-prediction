@@ -596,33 +596,126 @@ function renderCommunity(data) {
   });
 }
 
+
 async function loadResults() {
   const total = $("total");
   const results = $("results");
+  const community = $("community");
 
-  total.textContent = "Загружаем результаты...";
+  total.textContent = "Загружаем статистику...";
   results.replaceChildren();
+  community.textContent = "Загружаем последние прогнозы...";
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 5000);
+  const timeout = setTimeout(() => controller.abort(), 15000);
 
   try {
-    const { data, error } = await db
-      .from("predictions")
-      .select("nickname,prediction,created_at")
-      .order("created_at", { ascending: false })
-      .limit(5000)
-      .abortSignal(controller.signal);
+    // Получаем точное количество голосов по каждому варианту
+    // и последние 6 прогнозов параллельно.
+    const [countsResults, latestResult] = await Promise.all([
+      Promise.all(
+        periods.map(p =>
+          db
+            .from("predictions")
+            .select("id", { count: "exact", head: true })
+            .eq("prediction", p)
+            .abortSignal(controller.signal)
+        )
+      ),
+      db
+        .from("predictions")
+        .select("nickname,prediction,created_at")
+        .order("created_at", { ascending: false })
+        .limit(6)
+        .abortSignal(controller.signal)
+    ]);
 
-    if (error) throw error;
-
-    const counts = Object.fromEntries(periods.map(p => [p, 0]));
-
-    data.forEach(item => {
-      if (counts[item.prediction] !== undefined) {
-        counts[item.prediction]++;
-      }
+    // Проверяем ошибки подсчёта
+    countsResults.forEach(result => {
+      if (result.error) throw result.error;
     });
+
+    if (latestResult.error) throw latestResult.error;
+
+    // Собираем статистику
+    const counts = {};
+
+    periods.forEach((p, index) => {
+      counts[p] = countsResults[index].count || 0;
+    });
+
+    const totalVotes = Object.values(counts)
+      .reduce((sum, n) => sum + n, 0);
+
+    const leader = periods.reduce((best, p) =>
+      counts[p] > counts[best] ? p : best, periods[0]);
+
+    $("statTotal").textContent = totalVotes;
+    $("statLeader").textContent =
+      totalVotes ? leader.replace("2027 — ", "") : "—";
+
+    total.textContent = "Всего прогнозов в сообществе: " + totalVotes;
+
+    // Отображаем полосы статистики
+    periods.forEach(p => {
+      const n = counts[p];
+      const percent = totalVotes
+        ? Math.round(n / totalVotes * 100)
+        : 0;
+
+      const item = document.createElement("div");
+      item.className = "result";
+
+      const label = document.createElement("div");
+      label.className = "result-label";
+
+      const name = document.createElement("span");
+      name.textContent = p;
+
+      const value = document.createElement("b");
+      value.textContent = n + " · " + percent + "%";
+
+      label.append(name, value);
+
+      const bar = document.createElement("div");
+      bar.className = "bar";
+
+      const fill = document.createElement("div");
+      fill.className = "fill";
+      fill.style.width = percent + "%";
+
+      bar.appendChild(fill);
+      item.append(label, bar);
+      results.appendChild(item);
+    });
+
+    // Последние 6 прогнозов загружаются отдельно
+    renderCommunity(latestResult.data || []);
+
+  } catch (error) {
+    console.error("Ошибка загрузки:", error);
+
+    $("statTotal").textContent = "—";
+    $("statLeader").textContent = "—";
+
+    total.textContent = error.name === "AbortError"
+      ? "Сервер не ответил за 15 секунд."
+      : "Не удалось загрузить статистику.";
+
+    results.replaceChildren();
+
+    const retry = document.createElement("button");
+    retry.textContent = "ПОПРОБОВАТЬ ЕЩЁ РАЗ";
+    retry.onclick = loadResults;
+    results.appendChild(retry);
+
+    community.textContent = "Не удалось загрузить прогнозы.";
+
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 
     const totalVotes = data.length;
     const leader = periods.reduce((best, p) =>
