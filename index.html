@@ -23,9 +23,7 @@
       --border: rgba(245,196,81,.18);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -34,10 +32,7 @@
       font-family: 'Manrope', sans-serif;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
     .container {
       width: min(1080px, calc(100% - 36px));
@@ -69,8 +64,6 @@
       font-weight: 800;
       letter-spacing: 1px;
     }
-
-    /* PROMO TOP */
 
     .promo-mini {
       margin: 22px auto 0;
@@ -122,8 +115,6 @@
       transform: translateY(-2px);
     }
 
-    /* HERO */
-
     .hero {
       text-align: center;
       padding: 65px 0 35px;
@@ -148,9 +139,7 @@
       font-weight: 900;
     }
 
-    h1 span {
-      color: var(--gold);
-    }
+    h1 span { color: var(--gold); }
 
     .hero-description {
       color: var(--muted);
@@ -159,8 +148,6 @@
       font-size: 15px;
       line-height: 1.7;
     }
-
-    /* COUNTDOWN */
 
     .countdown-section {
       background:
@@ -229,8 +216,6 @@
       margin: 18px 0 0;
     }
 
-    /* STATS */
-
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -258,8 +243,6 @@
       font-size: 11px;
     }
 
-    /* GENERAL SECTIONS */
-
     .section-title {
       font-size: 23px;
       font-weight: 900;
@@ -271,8 +254,6 @@
       font-size: 13px;
       margin: 0 0 23px;
     }
-
-    /* VOTE */
 
     .vote-section {
       background: var(--panel);
@@ -301,13 +282,8 @@
       outline: none;
     }
 
-    input:focus, select:focus {
-      border-color: var(--gold);
-    }
-
-    select option {
-      background: #111;
-    }
+    input:focus, select:focus { border-color: var(--gold); }
+    select option { background: #111; }
 
     .vote-button {
       width: 100%;
@@ -323,9 +299,7 @@
       transition: .2s;
     }
 
-    .vote-button:hover {
-      background: var(--gold2);
-    }
+    .vote-button:hover { background: var(--gold2); }
 
     .vote-button:disabled {
       opacity: .6;
@@ -353,9 +327,7 @@
       background: rgba(220,70,70,.1);
     }
 
-    /* RESULTS */
-
-    .results {
+    .results, .leaderboard, .community {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -363,9 +335,7 @@
       margin-bottom: 30px;
     }
 
-    .result-row {
-      margin-top: 21px;
-    }
+    .result-row { margin-top: 21px; }
 
     .result-heading {
       display: flex;
@@ -395,20 +365,7 @@
       transition: width .5s;
     }
 
-    /* LEADERBOARD */
-
-    .leaderboard {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 27px;
-      margin-bottom: 30px;
-    }
-
-    .leader-list {
-      display: grid;
-      gap: 10px;
-    }
+    .leader-list { display: grid; gap: 10px; }
 
     .leader-item {
       display: grid;
@@ -460,20 +417,7 @@
       margin-top: 17px;
     }
 
-    /* COMMUNITY */
-
-    .community {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 27px;
-      margin-bottom: 30px;
-    }
-
-    .prediction-list {
-      display: grid;
-      gap: 10px;
-    }
+    .prediction-list { display: grid; gap: 10px; }
 
     .prediction-item {
       display: flex;
@@ -503,7 +447,97 @@
       padding: 15px 0;
     }
 
-    /* INFO */
+    /* OPINION BATTLE */
+
+    .battle {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 27px;
+      margin-bottom: 30px;
+    }
+
+    .battle-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .battle-card {
+      background: #090909;
+      border: 1px solid rgba(245,196,81,.22);
+      border-radius: 13px;
+      padding: 20px 14px;
+      text-align: center;
+    }
+
+    .battle-card h3 {
+      color: var(--gold);
+      font-size: 17px;
+      margin: 10px 0;
+    }
+
+    .battle-card p {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+      min-height: 35px;
+    }
+
+    .battle-icon { font-size: 35px; }
+
+    .battle-button {
+      width: 100%;
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 8px;
+      margin-top: 12px;
+      background: var(--gold);
+      color: #15110a;
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .battle-button:hover { background: var(--gold2); }
+
+    .battle-button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .battle-result {
+      margin-top: 22px;
+      padding: 15px;
+      background: #090909;
+      border-radius: 10px;
+    }
+
+    .battle-result-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .battle-result-heading strong { color: var(--gold); }
+
+    .battle-total {
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 18px;
+    }
+
+    .battle-message {
+      color: var(--gold);
+      font-size: 12px;
+      text-align: center;
+      margin-top: 15px;
+      line-height: 1.6;
+    }
 
     .info {
       border: 1px solid rgba(255,255,255,.08);
@@ -515,11 +549,7 @@
       line-height: 1.8;
     }
 
-    .info strong {
-      color: #fff;
-    }
-
-    /* PROMO BOTTOM */
+    .info strong { color: #fff; }
 
     .promo-bottom {
       text-align: center;
@@ -549,9 +579,7 @@
       margin-bottom: 22px;
     }
 
-    .promo-bottom .promo-button {
-      padding: 15px 23px;
-    }
+    .promo-bottom .promo-button { padding: 15px 23px; }
 
     .promo-hint {
       display: block;
@@ -574,34 +602,15 @@
         flex-direction: column;
       }
 
-      .promo-mini .promo-button {
-        width: 100%;
-      }
+      .promo-mini .promo-button { width: 100%; }
+      .hero { padding-top: 50px; }
+      h1 { letter-spacing: -1.5px; }
+      .stats { gap: 8px; }
+      .stat { padding: 15px 5px; }
+      .stat strong { font-size: 22px; }
 
-      .hero {
-        padding-top: 50px;
-      }
-
-      h1 {
-        letter-spacing: -1.5px;
-      }
-
-      .stats {
-        gap: 8px;
-      }
-
-      .stat {
-        padding: 15px 5px;
-      }
-
-      .stat strong {
-        font-size: 22px;
-      }
-
-      .vote-section,
-      .results,
-      .community,
-      .leaderboard {
+      .vote-section, .results, .community,
+      .leaderboard, .battle {
         padding: 20px;
       }
 
@@ -611,626 +620,627 @@
         gap: 5px;
       }
 
-      .countdown {
-        gap: 6px;
-      }
-
-      .time-box {
-        padding: 13px 3px;
-      }
-
-      .time-box span {
-        font-size: 9px;
-      }
+      .countdown { gap: 6px; }
+      .time-box { padding: 13px 3px; }
+      .time-box span { font-size: 9px; }
+      .battle-cards { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 
 <body>
 
-  <header>
-    <div class="container topbar">
-      <div class="logo">GTA 6 PC PREDICTION</div>
-      <div class="status">● СООБЩЕСТВО ОНЛАЙН</div>
+<header>
+  <div class="container topbar">
+    <div class="logo">GTA 6 PC PREDICTION</div>
+    <div class="status">● СООБЩЕСТВО ОНЛАЙН</div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- TOP PROMO -->
+
+  <section class="promo-mini">
+    <div>
+      <small>★ СПЕЦИАЛЬНО ДЛЯ ТЕБЯ</small>
+      <strong>ХОЧЕШЬ ЕЩЁ БОЛЬШЕ?</strong>
+      <p>Переходи на второй сайт и участвуй в новых голосованиях!</p>
     </div>
-  </header>
 
-  <main class="container">
+    <a class="promo-button"
+       href="https://clck.ru/3XPe9X"
+       target="_blank"
+       rel="noopener noreferrer">
+      🎁 ПОЛУЧИТЬ БОНУС →
+    </a>
+  </section>
 
-    <!-- TOP PROMO -->
+  <!-- HERO -->
 
-    <section class="promo-mini">
-      <div>
-        <small>★ СПЕЦИАЛЬНО ДЛЯ ТЕБЯ</small>
-        <strong>ХОЧЕШЬ ЕЩЁ БОЛЬШЕ?</strong>
-        <p>Переходи на второй сайт и участвуй в новых голосованиях!</p>
+  <section class="hero">
+    <div class="eyebrow">🔥 БОЛЬШОЕ СООБЩЕСТВО GTA</div>
+
+    <h1>
+      КОГДА GTA 6<br>
+      <span>ВЫЙДЕТ НА ПК?</span>
+    </h1>
+
+    <p class="hero-description">
+      Как думаешь, когда состоится выход GTA 6 на компьютерах?
+      Оставь свой прогноз и сравни его с мнением сообщества!
+    </p>
+  </section>
+
+  <!-- COUNTDOWN -->
+
+  <section class="countdown-section">
+    <div class="countdown-label">⏳ ОБРАТНЫЙ ОТСЧЁТ</div>
+
+    <div class="countdown-title">
+      ДО ПРЕДПОЛАГАЕМОЙ ДАТЫ ВЫХОДА
+    </div>
+
+    <div class="countdown-date">
+      10 декабря 2026 · НЕОФИЦИАЛЬНЫЙ ПРОГНОЗ
+    </div>
+
+    <div class="countdown" id="countdown">
+      <div class="time-box">
+        <strong id="days">00</strong>
+        <span>Дней</span>
       </div>
-
-      <a class="promo-button"
-         href="https://clck.ru/3XPe9X"
-         target="_blank"
-         rel="noopener noreferrer">
-        🎁 ПОЛУЧИТЬ БОНУС →
-      </a>
-    </section>
-
-    <!-- HERO -->
-
-    <section class="hero">
-      <div class="eyebrow">🔥 БОЛЬШОЕ СООБЩЕСТВО GTA</div>
-
-      <h1>
-        КОГДА GTA 6<br>
-        <span>ВЫЙДЕТ НА ПК?</span>
-      </h1>
-
-      <p class="hero-description">
-        Как думаешь, когда состоится выход GTA 6 на компьютерах?
-        Оставь свой прогноз и сравни его с мнением сообщества!
-      </p>
-    </section>
-
-    <!-- COUNTDOWN -->
-
-    <section class="countdown-section">
-      <div class="countdown-label">⏳ ОБРАТНЫЙ ОТСЧЁТ</div>
-
-      <div class="countdown-title">
-        ДО ПРЕДПОЛАГАЕМОЙ ДАТЫ ВЫХОДА
+      <div class="time-box">
+        <strong id="hours">00</strong>
+        <span>Часов</span>
       </div>
-
-      <div class="countdown-date">
-        10 декабря 2026 · НЕОФИЦИАЛЬНЫЙ ПРОГНОЗ
+      <div class="time-box">
+        <strong id="minutes">00</strong>
+        <span>Минут</span>
       </div>
-
-      <div class="countdown" id="countdown">
-        <div class="time-box">
-          <strong id="days">00</strong>
-          <span>Дней</span>
-        </div>
-
-        <div class="time-box">
-          <strong id="hours">00</strong>
-          <span>Часов</span>
-        </div>
-
-        <div class="time-box">
-          <strong id="minutes">00</strong>
-          <span>Минут</span>
-        </div>
-
-        <div class="time-box">
-          <strong id="seconds">00</strong>
-          <span>Секунд</span>
-        </div>
+      <div class="time-box">
+        <strong id="seconds">00</strong>
+        <span>Секунд</span>
       </div>
+    </div>
 
-      <p class="countdown-note" id="countdownNote">
-        Это предположительная дата, а не официальный анонс Rockstar Games.
-      </p>
-    </section>
+    <p class="countdown-note" id="countdownNote">
+      Это предположительная дата, а не официальный анонс Rockstar Games.
+    </p>
+  </section>
 
-    <!-- GLOBAL STATS -->
+  <!-- GLOBAL STATS -->
 
-    <section class="stats">
-      <div class="stat">
-        <strong id="totalVotes">—</strong>
-        <span>ГОЛОСОВ</span>
+  <section class="stats">
+    <div class="stat">
+      <strong id="totalVotes">—</strong>
+      <span>ГОЛОСОВ</span>
+    </div>
+    <div class="stat">
+      <strong id="topPrediction">—</strong>
+      <span>ПОПУЛЯРНЫЙ ПРОГНОЗ</span>
+    </div>
+    <div class="stat">
+      <strong id="totalPlayers">—</strong>
+      <span>УЧАСТНИКОВ</span>
+    </div>
+  </section>
+
+  <!-- VOTE FORM -->
+
+  <section class="vote-section">
+    <h2 class="section-title">🎯 ТВОЙ ПРОГНОЗ</h2>
+
+    <p class="section-description">
+      Выбери предполагаемый период выхода GTA 6 на ПК.
+    </p>
+
+    <form id="voteForm">
+      <label class="field-label" for="nickname">
+        ТВОЙ НИКНЕЙМ
+      </label>
+
+      <input
+        id="nickname"
+        type="text"
+        minlength="3"
+        maxlength="20"
+        placeholder="Например, Player123"
+        required
+        autocomplete="nickname"
+      >
+
+      <label class="field-label" for="prediction">
+        КОГДА ВЫЙДЕТ GTA 6 НА ПК?
+      </label>
+
+      <select id="prediction" required>
+        <option value="" disabled selected>
+          Выбери свой прогноз
+        </option>
+        <option value="2027 — январь–март">2027 — январь–март</option>
+        <option value="2027 — апрель–июнь">2027 — апрель–июнь</option>
+        <option value="2027 — июль–декабрь">2027 — июль–декабрь</option>
+        <option value="2028 или позже">2028 или позже</option>
+      </select>
+
+      <button class="vote-button" id="voteButton" type="submit">
+        ОТПРАВИТЬ ПРОГНОЗ →
+      </button>
+
+      <div class="message" id="formMessage" role="status"></div>
+    </form>
+  </section>
+
+  <!-- RESULTS -->
+
+  <section class="results">
+    <h2 class="section-title">📊 СТАТИСТИКА ГОЛОСОВ</h2>
+
+    <p class="section-description">
+      Результаты голосования сообщества.
+    </p>
+
+    <div class="result-row">
+      <div class="result-heading">
+        <span>2027 — январь–март</span>
+        <span id="percent0">0%</span>
       </div>
+      <div class="bar"><div class="bar-fill" id="bar0"></div></div>
+    </div>
 
-      <div class="stat">
-        <strong id="topPrediction">—</strong>
-        <span>ПОПУЛЯРНЫЙ ПРОГНОЗ</span>
+    <div class="result-row">
+      <div class="result-heading">
+        <span>2027 — апрель–июнь</span>
+        <span id="percent1">0%</span>
       </div>
+      <div class="bar"><div class="bar-fill" id="bar1"></div></div>
+    </div>
 
-      <div class="stat">
-        <strong id="totalPlayers">—</strong>
-        <span>УЧАСТНИКОВ</span>
+    <div class="result-row">
+      <div class="result-heading">
+        <span>2027 — июль–декабрь</span>
+        <span id="percent2">0%</span>
       </div>
-    </section>
+      <div class="bar"><div class="bar-fill" id="bar2"></div></div>
+    </div>
 
-    <!-- VOTE FORM -->
+    <div class="result-row">
+      <div class="result-heading">
+        <span>2028 или позже</span>
+        <span id="percent3">0%</span>
+      </div>
+      <div class="bar"><div class="bar-fill" id="bar3"></div></div>
+    </div>
+  </section>
 
-    <section class="vote-section">
-      <h2 class="section-title">🎯 ТВОЙ ПРОГНОЗ</h2>
+  <!-- LEADERBOARD -->
 
-      <p class="section-description">
-        Выбери предполагаемый период выхода GTA 6 на ПК.
-      </p>
+  <section class="leaderboard">
+    <h2 class="section-title">🏆 РЕЙТИНГ УЧАСТНИКОВ</h2>
 
-      <form id="voteForm">
+    <p class="section-description">
+      Самые активные участники нашего сообщества.
+    </p>
 
-        <label class="field-label" for="nickname">
-          ТВОЙ НИКНЕЙМ
-        </label>
+    <div class="leader-list" id="leaderList">
+      <div class="empty">Загружаем рейтинг...</div>
+    </div>
 
-        <input
-          id="nickname"
-          type="text"
-          minlength="3"
-          maxlength="20"
-          placeholder="Например, Player123"
-          required
-          autocomplete="nickname"
-        >
+    <p class="leader-note">
+      Рейтинг формируется по количеству отправленных прогнозов.
+      Он показывает активность участников, а не точность их предсказаний.
+      Учитываются данные последних 500 голосов.
+    </p>
+  </section>
 
-        <label class="field-label" for="prediction">
-          КОГДА ВЫЙДЕТ GTA 6 НА ПК?
-        </label>
+  <!-- LATEST PREDICTIONS -->
 
-        <select id="prediction" required>
-          <option value="" disabled selected>
-            Выбери свой прогноз
-          </option>
+  <section class="community">
+    <h2 class="section-title">👥 ПОСЛЕДНИЕ ПРОГНОЗЫ</h2>
 
-          <option value="2027 — январь–март">
-            2027 — январь–март
-          </option>
+    <p class="section-description">
+      Что выбирают другие участники?
+    </p>
 
-          <option value="2027 — апрель–июнь">
-            2027 — апрель–июнь
-          </option>
+    <div class="prediction-list" id="predictionList">
+      <div class="empty">Загружаем прогнозы...</div>
+    </div>
+  </section>
 
-          <option value="2027 — июль–декабрь">
-            2027 — июль–декабрь
-          </option>
+  <!-- OPINION BATTLE -->
 
-          <option value="2028 или позже">
-            2028 или позже
-          </option>
-        </select>
+  <section class="battle">
+    <h2 class="section-title">⚔️ БИТВА МНЕНИЙ</h2>
 
-        <button class="vote-button" id="voteButton" type="submit">
-          ОТПРАВИТЬ ПРОГНОЗ →
+    <p class="section-description">
+      Что для тебя важнее в GTA 6? Выбирай сторону
+      и смотри, что думает сообщество!
+    </p>
+
+    <div class="battle-cards">
+
+      <div class="battle-card">
+        <div class="battle-icon">🏙️</div>
+        <h3>ГРАФИКА И РЕАЛИЗМ</h3>
+        <p>
+          Максимально красивый мир, реалистичная физика
+          и невероятные детали.
+        </p>
+        <button
+          class="battle-button"
+          id="graphicsButton"
+          type="button"
+          onclick="castOpinion('graphics')">
+          🔥 Я ЗА ГРАФИКУ
         </button>
-
-        <div class="message" id="formMessage" role="status"></div>
-
-      </form>
-    </section>
-
-    <!-- RESULTS -->
-
-    <section class="results">
-      <h2 class="section-title">📊 СТАТИСТИКА ГОЛОСОВ</h2>
-
-      <p class="section-description">
-        Результаты голосования сообщества.
-      </p>
-
-      <div class="result-row">
-        <div class="result-heading">
-          <span>2027 — январь–март</span>
-          <span id="percent0">0%</span>
-        </div>
-        <div class="bar">
-          <div class="bar-fill" id="bar0"></div>
-        </div>
       </div>
 
-      <div class="result-row">
-        <div class="result-heading">
-          <span>2027 — апрель–июнь</span>
-          <span id="percent1">0%</span>
-        </div>
-        <div class="bar">
-          <div class="bar-fill" id="bar1"></div>
-        </div>
+      <div class="battle-card">
+        <div class="battle-icon">🎬</div>
+        <h3>СЮЖЕТ И ПЕРСОНАЖИ</h3>
+        <p>
+          Захватывающая история, интересные герои
+          и незабываемые миссии.
+        </p>
+        <button
+          class="battle-button"
+          id="storyButton"
+          type="button"
+          onclick="castOpinion('story')">
+          🎯 Я ЗА СЮЖЕТ
+        </button>
       </div>
 
-      <div class="result-row">
-        <div class="result-heading">
-          <span>2027 — июль–декабрь</span>
-          <span id="percent2">0%</span>
-        </div>
-        <div class="bar">
-          <div class="bar-fill" id="bar2"></div>
-        </div>
+    </div>
+
+    <div class="battle-result">
+
+      <div class="battle-result-heading">
+        <span>🏙️ Графика и реализм</span>
+        <strong id="graphicsPercent">0%</strong>
       </div>
 
-      <div class="result-row">
-        <div class="result-heading">
-          <span>2028 или позже</span>
-          <span id="percent3">0%</span>
-        </div>
-        <div class="bar">
-          <div class="bar-fill" id="bar3"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- LEADERBOARD -->
-
-    <section class="leaderboard">
-      <h2 class="section-title">🏆 РЕЙТИНГ УЧАСТНИКОВ</h2>
-
-      <p class="section-description">
-        Самые активные участники нашего сообщества.
-      </p>
-
-      <div class="leader-list" id="leaderList">
-        <div class="empty">Загружаем рейтинг...</div>
+      <div class="bar">
+        <div class="bar-fill" id="graphicsBar"></div>
       </div>
 
-      <p class="leader-note">
-        Рейтинг формируется по количеству отправленных прогнозов.
-        Он показывает активность участников, а не точность их предсказаний.
-        Учитываются данные последних 500 голосов.
-      </p>
-    </section>
-
-    <!-- LATEST PREDICTIONS -->
-
-    <section class="community">
-      <h2 class="section-title">👥 ПОСЛЕДНИЕ ПРОГНОЗЫ</h2>
-
-      <p class="section-description">
-        Что выбирают другие участники?
-      </p>
-
-      <div class="prediction-list" id="predictionList">
-        <div class="empty">Загружаем прогнозы...</div>
+      <div class="battle-result-heading" style="margin-top:20px">
+        <span>🎬 Сюжет и персонажи</span>
+        <strong id="storyPercent">0%</strong>
       </div>
-    </section>
 
-    <!-- INFO -->
+      <div class="bar">
+        <div class="bar-fill" id="storyBar"></div>
+      </div>
 
-    <section class="info">
-      <strong>ℹ️ О ПРОЕКТЕ</strong><br>
+    </div>
 
-      GTA 6 PC PREDICTION — это бесплатное сообщество,
-      в котором участники делятся своими предположениями
-      о выходе GTA 6 на ПК.
+    <div class="battle-total" id="battleTotal">
+      Загружаем результаты...
+    </div>
 
-      Голосование носит развлекательный характер.
-      Таймер показывает неофициальную предполагаемую дату
-      и не является подтверждением от Rockstar Games.
-    </section>
+    <div class="battle-message" id="battleMessage">
+      Сделай свой выбор!
+    </div>
+  </section>
 
-    <!-- BOTTOM PROMO -->
+  <!-- INFO -->
 
-    <section class="promo-bottom">
-      <small>★ БОЛЬШЕ ПРОГНОЗОВ</small>
+  <section class="info">
+    <strong>ℹ️ О ПРОЕКТЕ</strong><br>
 
-      <h2>
-        ДУМАЕШЬ, ЧТО ТЫ ЛУЧШЕ ВСЕХ УГАДЫВАЕШЬ?
-      </h2>
+    GTA 6 PC PREDICTION — это бесплатное сообщество,
+    в котором участники делятся своими предположениями
+    о выходе GTA 6 на ПК.
 
-      <p>
-        Проверь свою интуицию 🔥<br>
-        Ещё больше прогнозов и голосований ждут тебя!
-      </p>
+    Голосование носит развлекательный характер.
+    Таймер показывает неофициальную предполагаемую дату
+    и не является подтверждением от Rockstar Games.
+  </section>
 
-      <a class="promo-button"
-         href="https://clck.ru/3XPe9X"
-         target="_blank"
-         rel="noopener noreferrer">
-        🎁 ПОЛУЧИТЬ БОНУС →
-      </a>
+  <!-- BOTTOM PROMO -->
 
-      <span class="promo-hint">
-        Переходи и участвуй в новых голосованиях
-      </span>
-    </section>
+  <section class="promo-bottom">
+    <small>★ БОЛЬШЕ ПРОГНОЗОВ</small>
 
-  </main>
+    <h2>
+      ДУМАЕШЬ, ЧТО ТЫ ЛУЧШЕ ВСЕХ УГАДЫВАЕШЬ?
+    </h2>
 
-  <footer>
-    GTA 6 PC PREDICTION © 2026 · ФАН-ПРОЕКТ · НЕ СВЯЗАН С ROCKSTAR GAMES
-  </footer>
+    <p>
+      Проверь свою интуицию 🔥<br>
+      Ещё больше прогнозов и голосований ждут тебя!
+    </p>
 
-  <script>
-    // ==================================
-    // SUPABASE
-    // ==================================
+    <a class="promo-button"
+       href="https://clck.ru/3XPe9X"
+       target="_blank"
+       rel="noopener noreferrer">
+      🎁 ПОЛУЧИТЬ БОНУС →
+    </a>
 
-    const SUPABASE_URL =
-      "https://wxuswpodxjpzllomycpt.supabase.co";
+    <span class="promo-hint">
+      Переходи и участвуй в новых голосованиях
+    </span>
+  </section>
 
-    const SUPABASE_KEY =
-      "sb_publishable_OvqvtwvbxflVrAAGjPO82A_vpUDeH7s";
+</main>
 
-    const db = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
+<footer>
+  GTA 6 PC PREDICTION © 2026 · ФАН-ПРОЕКТ · НЕ СВЯЗАН С ROCKSTAR GAMES
+</footer>
 
-    const options = [
-      "2027 — январь–март",
-      "2027 — апрель–июнь",
-      "2027 — июль–декабрь",
-      "2028 или позже"
-    ];
+<script>
+  // ==================================
+  // SUPABASE
+  // ==================================
 
-    const form = document.getElementById("voteForm");
-    const button = document.getElementById("voteButton");
-    const message = document.getElementById("formMessage");
+  const SUPABASE_URL =
+    "https://wxuswpodxjpzllomycpt.supabase.co";
 
-    // ==================================
-    // COUNTDOWN
-    // ==================================
+  const SUPABASE_KEY =
+    "sb_publishable_OvqvtwvbxflVrAAGjPO82A_vpUDeH7s";
 
-    // Неофициальная предполагаемая дата.
-    // Время отсчитывается до полуночи 10 декабря
-    // в часовом поясе посетителя сайта.
+  const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
 
-    const targetDate = new Date(2026, 11, 10, 0, 0, 0);
+  const options = [
+    "2027 — январь–март",
+    "2027 — апрель–июнь",
+    "2027 — июль–декабрь",
+    "2028 или позже"
+  ];
 
-    function updateCountdown() {
-      const now = new Date();
-      const difference = targetDate.getTime() - now.getTime();
+  const form = document.getElementById("voteForm");
+  const button = document.getElementById("voteButton");
+  const message = document.getElementById("formMessage");
 
-      if (difference <= 0) {
-        document.getElementById("days").textContent = "00";
-        document.getElementById("hours").textContent = "00";
-        document.getElementById("minutes").textContent = "00";
-        document.getElementById("seconds").textContent = "00";
+  // ==================================
+  // COUNTDOWN
+  // ==================================
 
-        document.getElementById("countdownNote").textContent =
-          "Предполагаемая дата наступила. Официальный статус даты не подтверждён.";
+  const targetDate = new Date(2026, 11, 10, 0, 0, 0);
 
-        return;
-      }
+  function updateCountdown() {
+    const now = new Date();
+    const difference = targetDate.getTime() - now.getTime();
 
-      const days = Math.floor(
-        difference / (1000 * 60 * 60 * 24)
-      );
+    if (difference <= 0) {
+      document.getElementById("days").textContent = "00";
+      document.getElementById("hours").textContent = "00";
+      document.getElementById("minutes").textContent = "00";
+      document.getElementById("seconds").textContent = "00";
 
-      const hours = Math.floor(
-        (difference / (1000 * 60 * 60)) % 24
-      );
+      document.getElementById("countdownNote").textContent =
+        "Предполагаемая дата наступила. Официальный статус даты не подтверждён.";
 
-      const minutes = Math.floor(
-        (difference / (1000 * 60)) % 60
-      );
-
-      const seconds = Math.floor(
-        (difference / 1000) % 60
-      );
-
-      document.getElementById("days").textContent =
-        String(days).padStart(2, "0");
-
-      document.getElementById("hours").textContent =
-        String(hours).padStart(2, "0");
-
-      document.getElementById("minutes").textContent =
-        String(minutes).padStart(2, "0");
-
-      document.getElementById("seconds").textContent =
-        String(seconds).padStart(2, "0");
+      return;
     }
 
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((difference / (1000 * 60)) % 60);
+    const seconds = Math.floor((difference / 1000) % 60);
 
-    // ==================================
-    // MESSAGES
-    // ==================================
+    document.getElementById("days").textContent =
+      String(days).padStart(2, "0");
 
-    function showMessage(text, type) {
-      message.textContent = text;
-      message.className = "message " + type;
+    document.getElementById("hours").textContent =
+      String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+      String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+      String(seconds).padStart(2, "0");
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ==================================
+  // MESSAGES
+  // ==================================
+
+  function showMessage(text, type) {
+    message.textContent = text;
+    message.className = "message " + type;
+  }
+
+  // ==================================
+  // HTML ESCAPING
+  // ==================================
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(char) {
+      const entities = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      };
+
+      return entities[char];
+    });
+  }
+
+  // ==================================
+  // LOAD PREDICTION RESULTS
+  // ==================================
+
+  async function loadResults() {
+    const { data, error } = await db
+      .from("predictions")
+      .select("nickname,prediction,created_at")
+      .order("created_at", { ascending: false })
+      .limit(500);
+
+    if (error) {
+      console.error("Ошибка загрузки:", error);
+
+      document.getElementById("predictionList").innerHTML =
+        '<div class="empty">Не удалось загрузить прогнозы.</div>';
+
+      document.getElementById("leaderList").innerHTML =
+        '<div class="empty">Не удалось загрузить рейтинг.</div>';
+
+      return;
     }
 
-    // ==================================
-    // HTML ESCAPING
-    // ==================================
+    const rows = data || [];
+    const counts = [0, 0, 0, 0];
 
-    function escapeHTML(value) {
-      return String(value).replace(/[&<>"']/g, function(char) {
-        const entities = {
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#039;"
+    rows.forEach(function(row) {
+      const index = options.indexOf(row.prediction);
+      if (index !== -1) counts[index]++;
+    });
+
+    const total = rows.length;
+
+    document.getElementById("totalVotes").textContent = total;
+
+    const maxCount = Math.max(...counts);
+    const topIndex = counts.indexOf(maxCount);
+
+    document.getElementById("topPrediction").textContent =
+      total === 0 ? "—" : options[topIndex].split(" — ")[0];
+
+    options.forEach(function(option, index) {
+      const percent = total === 0
+        ? 0
+        : Math.round((counts[index] / total) * 100);
+
+      document.getElementById("percent" + index).textContent =
+        percent + "%";
+
+      document.getElementById("bar" + index).style.width =
+        percent + "%";
+    });
+
+    // LEADERBOARD
+
+    const players = {};
+
+    rows.forEach(function(row) {
+      const nickname = String(row.nickname || "").trim();
+      if (!nickname) return;
+
+      if (!players[nickname]) {
+        players[nickname] = {
+          nickname: nickname,
+          votes: 0,
+          latestPrediction: row.prediction
         };
-
-        return entities[char];
-      });
-    }
-
-    // ==================================
-    // LOAD STATISTICS, LEADERBOARD,
-    // AND LATEST PREDICTIONS
-    // ==================================
-
-    async function loadResults() {
-      const { data, error } = await db
-        .from("predictions")
-        .select("nickname,prediction,created_at")
-        .order("created_at", { ascending: false })
-        .limit(500);
-
-      if (error) {
-        console.error("Ошибка загрузки:", error);
-
-        document.getElementById("predictionList").innerHTML =
-          '<div class="empty">Не удалось загрузить прогнозы.</div>';
-
-        document.getElementById("leaderList").innerHTML =
-          '<div class="empty">Не удалось загрузить рейтинг.</div>';
-
-        return;
       }
 
-      const rows = data || [];
+      players[nickname].votes++;
+    });
 
-      // ==================================
-      // VOTE STATISTICS
-      // ==================================
+    const leaderboard = Object.values(players).sort(function(a, b) {
+      if (b.votes !== a.votes) return b.votes - a.votes;
+      return a.nickname.localeCompare(b.nickname, "ru");
+    });
 
-      const counts = [0, 0, 0, 0];
+    document.getElementById("totalPlayers").textContent =
+      leaderboard.length;
 
-      rows.forEach(function(row) {
-        const index = options.indexOf(row.prediction);
+    const leaderList = document.getElementById("leaderList");
 
-        if (index !== -1) {
-          counts[index]++;
-        }
-      });
-
-      const total = rows.length;
-
-      document.getElementById("totalVotes").textContent =
-        total;
-
-      const maxCount = Math.max(...counts);
-      const topIndex = counts.indexOf(maxCount);
-
-      document.getElementById("topPrediction").textContent =
-        total === 0 ? "—" : options[topIndex].split(" — ")[0];
-
-      options.forEach(function(option, index) {
-        const percent = total === 0
-          ? 0
-          : Math.round((counts[index] / total) * 100);
-
-        document.getElementById("percent" + index).textContent =
-          percent + "%";
-
-        document.getElementById("bar" + index).style.width =
-          percent + "%";
-      });
-
-      // ==================================
-      // LEADERBOARD
-      // ==================================
-
-      const players = {};
-
-      rows.forEach(function(row) {
-        const nickname = String(row.nickname || "").trim();
-
-        if (!nickname) return;
-
-        if (!players[nickname]) {
-          players[nickname] = {
-            nickname: nickname,
-            votes: 0,
-            latestPrediction: row.prediction
-          };
-        }
-
-        players[nickname].votes++;
-      });
-
-      const leaderboard = Object.values(players).sort(
-        function(a, b) {
-          if (b.votes !== a.votes) {
-            return b.votes - a.votes;
-          }
-
-          return a.nickname.localeCompare(
-            b.nickname,
-            "ru"
-          );
-        }
-      );
-
-      document.getElementById("totalPlayers").textContent =
-        leaderboard.length;
-
-      const leaderList = document.getElementById("leaderList");
-
-      if (leaderboard.length === 0) {
-        leaderList.innerHTML =
-          '<div class="empty">Пока нет участников. Стань первым!</div>';
-      } else {
-        leaderList.innerHTML = leaderboard
-          .slice(0, 10)
-          .map(function(player, index) {
-            const nickname = escapeHTML(player.nickname);
-            const prediction = escapeHTML(player.latestPrediction);
-
-            return `
-              <div class="leader-item">
-                <div class="leader-place">${index + 1}</div>
-
-                <div>
-                  <div class="leader-name">${nickname}</div>
-                  <div class="leader-prediction">
-                    Последний прогноз: ${prediction}
-                  </div>
-                </div>
-
-                <div class="leader-count">
-                  ${player.votes} голос.
-                </div>
-              </div>
-            `;
-          })
-          .join("");
-      }
-
-      // ==================================
-      // LATEST PREDICTIONS
-      // ==================================
-
-      const list = document.getElementById("predictionList");
-
-      if (rows.length === 0) {
-        list.innerHTML =
-          '<div class="empty">Пока нет голосов. Стань первым участником!</div>';
-
-        return;
-      }
-
-      list.innerHTML = rows
-        .slice(0, 6)
-        .map(function(row) {
-          const nickname = escapeHTML(row.nickname);
-          const prediction = escapeHTML(row.prediction);
+    if (leaderboard.length === 0) {
+      leaderList.innerHTML =
+        '<div class="empty">Пока нет участников. Стань первым!</div>';
+    } else {
+      leaderList.innerHTML = leaderboard
+        .slice(0, 10)
+        .map(function(player, index) {
+          const nickname = escapeHTML(player.nickname);
+          const prediction = escapeHTML(player.latestPrediction);
 
           return `
-            <div class="prediction-item">
-              <strong>${nickname}</strong>
-              <span>${prediction}</span>
+            <div class="leader-item">
+              <div class="leader-place">${index + 1}</div>
+              <div>
+                <div class="leader-name">${nickname}</div>
+                <div class="leader-prediction">
+                  Последний прогноз: ${prediction}
+                </div>
+              </div>
+              <div class="leader-count">
+                ${player.votes} голос.
+              </div>
             </div>
           `;
         })
         .join("");
     }
 
-    // ==================================
-    // SUBMIT VOTE
-    // ==================================
+    // LATEST PREDICTIONS
 
-    form.addEventListener("submit", async function(event) {
-      event.preventDefault();
+    const list = document.getElementById("predictionList");
 
-      const nickname = document
-        .getElementById("nickname")
-        .value
-        .trim();
+    if (rows.length === 0) {
+      list.innerHTML =
+        '<div class="empty">Пока нет голосов. Стань первым участником!</div>';
+      return;
+    }
 
-      const prediction = document
-        .getElementById("prediction")
-        .value;
+    list.innerHTML = rows
+      .slice(0, 6)
+      .map(function(row) {
+        const nickname = escapeHTML(row.nickname);
+        const prediction = escapeHTML(row.prediction);
 
-      if (nickname.length < 3 || nickname.length > 20) {
-        showMessage(
-          "Никнейм должен содержать от 3 до 20 символов.",
-          "error"
-        );
+        return `
+          <div class="prediction-item">
+            <strong>${nickname}</strong>
+            <span>${prediction}</span>
+          </div>
+        `;
+      })
+      .join("");
+  }
 
-        return;
-      }
+  // ==================================
+  // SUBMIT PREDICTION
+  // ==================================
 
-      if (!prediction || !options.includes(prediction)) {
-        showMessage(
-          "Пожалуйста, выбери вариант прогноза.",
-          "error"
-        );
+  form.addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-        return;
-      }
+    const nickname = document
+      .getElementById("nickname")
+      .value
+      .trim();
 
-      button.disabled = true;
-      button.textContent = "ОТПРАВКА...";
-      message.className = "message";
+    const prediction = document
+      .getElementById("prediction")
+      .value;
 
+    if (nickname.length < 3 || nickname.length > 20) {
+      showMessage(
+        "Никнейм должен содержать от 3 до 20 символов.",
+        "error"
+      );
+      return;
+    }
+
+    if (!prediction || !options.includes(prediction)) {
+      showMessage(
+        "Пожалуйста, выбери вариант прогноза.",
+        "error"
+      );
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "ОТПРАВКА...";
+    message.className = "message";
+
+    try {
       const { error } = await db
         .from("predictions")
         .insert([{
@@ -1238,19 +1248,7 @@
           prediction: prediction
         }]);
 
-      button.disabled = false;
-      button.textContent = "ОТПРАВИТЬ ПРОГНОЗ →";
-
-      if (error) {
-        console.error("Ошибка отправки:", error);
-
-        showMessage(
-          "Не удалось отправить прогноз. Попробуй ещё раз.",
-          "error"
-        );
-
-        return;
-      }
+      if (error) throw error;
 
       showMessage(
         "🔥 Твой прогноз успешно добавлен! Спасибо за участие.",
@@ -1258,16 +1256,169 @@
       );
 
       form.reset();
-
       await loadResults();
-    });
 
-    // ==================================
-    // INITIAL LOAD
-    // ==================================
+    } catch (error) {
+      console.error("Ошибка отправки:", error);
 
-    loadResults();
-  </script>
+      showMessage(
+        "Не удалось отправить прогноз. Попробуй ещё раз.",
+        "error"
+      );
+
+    } finally {
+      button.disabled = false;
+      button.textContent = "ОТПРАВИТЬ ПРОГНОЗ →";
+    }
+  });
+
+  // ==================================
+  // OPINION BATTLE
+  // ==================================
+
+  const opinionStorageKey = "gta6_opinion_voted";
+
+  function updateOpinionButtons() {
+    const alreadyVoted =
+      localStorage.getItem(opinionStorageKey);
+
+    document.getElementById("graphicsButton").disabled =
+      !!alreadyVoted;
+
+    document.getElementById("storyButton").disabled =
+      !!alreadyVoted;
+  }
+
+  async function loadOpinionResults() {
+    const { data, error } = await db
+      .from("opinion_votes")
+      .select("choice");
+
+    if (error) {
+      console.error("Ошибка загрузки битвы:", error);
+
+      document.getElementById("battleTotal").textContent =
+        "Не удалось загрузить результаты.";
+
+      document.getElementById("battleMessage").textContent =
+        "Попробуй обновить страницу.";
+
+      return;
+    }
+
+    const votes = data || [];
+
+    const graphics = votes.filter(
+      vote => vote.choice === "graphics"
+    ).length;
+
+    const story = votes.filter(
+      vote => vote.choice === "story"
+    ).length;
+
+    const total = graphics + story;
+
+    const graphicsPercent = total
+      ? Math.round(graphics / total * 100)
+      : 0;
+
+    const storyPercent = total
+      ? Math.round(story / total * 100)
+      : 0;
+
+    document.getElementById("graphicsPercent").textContent =
+      graphicsPercent + "%";
+
+    document.getElementById("storyPercent").textContent =
+      storyPercent + "%";
+
+    document.getElementById("graphicsBar").style.width =
+      graphicsPercent + "%";
+
+    document.getElementById("storyBar").style.width =
+      storyPercent + "%";
+
+    document.getElementById("battleTotal").textContent =
+      "Всего голосов: " + total;
+
+    const alreadyVoted =
+      localStorage.getItem(opinionStorageKey);
+
+    if (alreadyVoted) {
+      document.getElementById("battleMessage").textContent =
+        "✅ Ты уже проголосовал в этой битве. Посмотри результаты!";
+    } else if (total === 0) {
+      document.getElementById("battleMessage").textContent =
+        "Будь первым, кто выберет сторону!";
+    } else if (graphics > story) {
+      document.getElementById("battleMessage").textContent =
+        "🏆 Пока лидируют графика и реализм!";
+    } else if (story > graphics) {
+      document.getElementById("battleMessage").textContent =
+        "🏆 Пока лидируют сюжет и персонажи!";
+    } else {
+      document.getElementById("battleMessage").textContent =
+        "⚔️ Ничья! Обе стороны идут наравне.";
+    }
+
+    updateOpinionButtons();
+  }
+
+  async function castOpinion(choice) {
+    if (localStorage.getItem(opinionStorageKey)) {
+      updateOpinionButtons();
+      return;
+    }
+
+    if (choice !== "graphics" && choice !== "story") {
+      return;
+    }
+
+    const graphicsButton =
+      document.getElementById("graphicsButton");
+
+    const storyButton =
+      document.getElementById("storyButton");
+
+    graphicsButton.disabled = true;
+    storyButton.disabled = true;
+
+    document.getElementById("battleMessage").textContent =
+      "Отправляем твой голос...";
+
+    try {
+      const { error } = await db
+        .from("opinion_votes")
+        .insert([{ choice: choice }]);
+
+      if (error) throw error;
+
+      localStorage.setItem(opinionStorageKey, choice);
+
+      document.getElementById("battleMessage").textContent =
+        "🔥 Твой голос принят! Спасибо за участие.";
+
+      await loadOpinionResults();
+
+    } catch (error) {
+      console.error("Ошибка голосования:", error);
+
+      document.getElementById("battleMessage").textContent =
+        "Не удалось отправить голос. Попробуй ещё раз.";
+
+      graphicsButton.disabled = false;
+      storyButton.disabled = false;
+    }
+  }
+
+  // ==================================
+  // INITIAL LOAD
+  // ==================================
+
+  loadResults();
+  loadOpinionResults();
+
+</script>
 
 </body>
 </html>
