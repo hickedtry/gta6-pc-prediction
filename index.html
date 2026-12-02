@@ -39,7 +39,7 @@ main { max-width:850px; margin:auto; }
   justify-content:space-between;
   align-items:center;
   gap:12px;
-  margin-bottom:22px;
+  margin-bottom:15px;
 }
 
 .logo {
@@ -56,6 +56,76 @@ main { max-width:850px; margin:auto; }
   border-radius:30px;
   padding:7px 11px;
 }
+
+/* КОМПАКТНАЯ РЕКЛАМА В НАЧАЛЕ */
+
+.promo-new {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:9px;
+  text-align:center;
+  text-decoration:none;
+  padding:17px 15px;
+  margin:0 0 18px;
+  border:1px solid #e7bd69;
+  border-radius:17px;
+  background:
+    radial-gradient(ellipse at 50% 0%,#ffe1a033,transparent 65%),
+    linear-gradient(145deg,#382914,#17130d);
+  box-shadow:0 0 20px #e7bd6925;
+  transition:transform .25s,box-shadow .25s;
+  animation:promoGlow 2.5s ease-in-out infinite alternate;
+}
+
+.promo-new:hover {
+  transform:translateY(-3px);
+  box-shadow:0 0 30px #e7bd6960;
+}
+
+.promo-tag {
+  color:#ffe1a0;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.promo-title {
+  color:#fff1cf;
+  font-size:clamp(17px,4vw,23px);
+  font-weight:900;
+  line-height:1.3;
+}
+
+.promo-description {
+  color:#d5c5a5;
+  font-size:12px;
+  line-height:1.5;
+}
+
+.promo-button {
+  display:block;
+  width:100%;
+  max-width:290px;
+  padding:13px 12px;
+  border-radius:11px;
+  background:linear-gradient(100deg,#d9a746,#ffe2a0);
+  color:#211607;
+  font-size:14px;
+  font-weight:900;
+  box-shadow:0 5px 20px #e7bd6940;
+}
+
+@keyframes promoGlow {
+  from { box-shadow:0 0 12px #e7bd6915; }
+  to { box-shadow:0 0 25px #e7bd6945; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .promo-new { animation:none; }
+}
+
+/* ГЛАВНЫЙ ЭКРАН */
 
 .hero {
   position:relative;
@@ -311,85 +381,6 @@ button:disabled {
   margin:0;
 }
 
-.promo-new {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:15px;
-  text-align:center;
-  text-decoration:none;
-  padding:30px 20px;
-  margin:22px 0;
-  border:1px solid #e7bd69;
-  border-radius:22px;
-  background:
-    radial-gradient(ellipse at 50% 0%,#ffe1a033,transparent 65%),
-    linear-gradient(145deg,#382914,#17130d);
-  box-shadow:0 0 25px #e7bd6925;
-  transition:transform .25s,box-shadow .25s;
-  animation:promoGlow 2.5s ease-in-out infinite alternate;
-}
-
-.promo-new:hover {
-  transform:translateY(-4px) scale(1.01);
-  box-shadow:0 0 35px #e7bd6960;
-}
-
-.promo-tag {
-  color:#ffe1a0;
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:3px;
-}
-
-.promo-title {
-  color:#fff1cf;
-  font-size:clamp(20px,5vw,30px);
-  font-weight:900;
-  line-height:1.35;
-}
-
-.promo-subtitle {
-  color:#ffd477;
-  font-size:19px;
-  font-weight:900;
-}
-
-.promo-description {
-  color:#d5c5a5;
-  font-size:13px;
-  line-height:1.6;
-}
-
-.promo-button {
-  display:block;
-  width:100%;
-  max-width:340px;
-  padding:17px 12px;
-  border-radius:13px;
-  background:linear-gradient(100deg,#d9a746,#ffe2a0);
-  color:#211607;
-  font-size:15px;
-  font-weight:900;
-  box-shadow:0 5px 20px #e7bd6940;
-}
-
-.promo-hint {
-  color:#ffe1a0;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:1px;
-}
-
-@keyframes promoGlow {
-  from { box-shadow:0 0 12px #e7bd6915; }
-  to { box-shadow:0 0 30px #e7bd6945; }
-}
-
-@media (prefers-reduced-motion:reduce) {
-  .promo-new { animation:none; }
-}
-
 footer {
   color:#707582;
   text-align:center;
@@ -415,6 +406,27 @@ footer {
   <div class="logo">GTA 6 PC PREDICTION</div>
   <div class="status">● COMMUNITY ONLINE</div>
 </div>
+
+<!-- РЕКЛАМА ВТОРОГО САЙТА -->
+<a class="promo-new"
+   href="https://clck.ru/3XPe9X"
+   target="_blank"
+   rel="noopener noreferrer">
+
+  <span class="promo-tag">★ СПЕЦИАЛЬНО ДЛЯ ТЕБЯ</span>
+
+  <strong class="promo-title">
+    ХОЧЕШЬ ЕЩЁ БОЛЬШЕ?
+  </strong>
+
+  <span class="promo-description">
+    Загляни на второй сайт и открой для себя новые возможности!
+  </span>
+
+  <span class="promo-button">
+    🎁 ПОЛУЧИТЬ БОНУС →
+  </span>
+</a>
 
 <section class="hero">
   <div class="eyebrow">THE COMMUNITY PROJECT</div>
@@ -511,35 +523,6 @@ footer {
     Следи за официальными новостями Rockstar Games.
   </p>
 </section>
-
-<a class="promo-new"
-   href="https://clck.ru/3XPe9X"
-   target="_blank"
-   rel="noopener noreferrer">
-
-  <span class="promo-tag">★ БОЛЬШЕ ПРОГНОЗОВ</span>
-
-  <strong class="promo-title">
-    ДУМАЕШЬ, ЧТО ТЫ ЛУЧШЕ ВСЕХ УГАДЫВАЕШЬ?
-  </strong>
-
-  <span class="promo-subtitle">
-    ПРОВЕРЬ СВОЮ ИНТУИЦИЮ 🔥
-  </span>
-
-  <span class="promo-description">
-    Ещё больше прогнозов, голосований
-    и интересных возможностей!
-  </span>
-
-  <span class="promo-button">
-    ПЕРЕЙТИ НА САЙТ →
-  </span>
-
-  <span class="promo-hint">
-    ↑ НАЖМИ ЗДЕСЬ И ПРИСОЕДИНЯЙСЯ ↑
-  </span>
-</a>
 
 <footer>
   GTA 6 PC PREDICTION — FAN PROJECT<br>
@@ -655,10 +638,6 @@ let db;
 try {
   if (!window.supabase) {
     throw new Error("Библиотека Supabase не загрузилась.");
-  }
-
-  if (SUPABASE_KEY === "ВСТАВЬ_СВОЙ_PUBLIC_KEY") {
-    throw new Error("Не вставлен публичный ключ Supabase.");
   }
 
   db = window.supabase.createClient(
