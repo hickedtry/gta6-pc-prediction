@@ -311,8 +311,6 @@ button:disabled {
   margin:0;
 }
 
-/* ЯРКАЯ РЕКЛАМА ВТОРОГО САЙТА */
-
 .promo-new {
   display:flex;
   flex-direction:column;
@@ -541,7 +539,6 @@ footer {
   <span class="promo-hint">
     ↑ НАЖМИ ЗДЕСЬ И ПРИСОЕДИНЯЙСЯ ↑
   </span>
-
 </a>
 
 <footer>
@@ -553,6 +550,180 @@ footer {
 </main>
 
 <script>
+"use strict";
+
+const SUPABASE_URL = "https://wxuswpodxjpzllomycpt.supabase.co";
+const SUPABASE_KEY = "ВСТАВЬ_СВОЙ_PUBLIC_KEY";
+
+const periods = [
+  "2027 — январь–март",
+  "2027 — апрель–июнь",
+  "2027 — июль–декабрь",
+  "2028 или позже"
+];
+
+const $ = id => document.getElementById(id);
+
+function showError(message) {
+  $("total").textContent = message;
+  $("community").innerHTML =
+    '<p class="note">Не удалось загрузить прогнозы.</p>';
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function renderCommunity(data) {
+  if (!data.length) {
+    $("community").innerHTML =
+      '<p class="note">Пока прогнозов нет.</p>';
+    return;
+  }
+
+  $("community").innerHTML = data.map(item => `
+    <div class="community-item">
+      <span class="community-name">${escapeHTML(item.nickname)}</span>
+      <span class="community-prediction">${escapeHTML(item.prediction)}</span>
+    </div>
+  `).join("");
+}
+
+async function loadResults() {
+  $("total").textContent = "Загружаем результаты...";
+  $("community").innerHTML =
+    '<p class="note">Загружаем прогнозы...</p>';
+
+  try {
+    const { data, error } = await db
+      .from("predictions")
+      .select("nickname,prediction,created_at")
+      .order("created_at", { ascending: false })
+      .limit(500);
+
+    if (error) throw error;
+
+    const counts = periods.map(period =>
+      data.filter(item => item.prediction === period).length
+    );
+
+    const total = data.length;
+    const maxCount = Math.max(...counts);
+    const leaderIndex = counts.indexOf(maxCount);
+
+    $("statTotal").textContent = total;
+    $("statLeader").textContent =
+      total === 0 ? "—" : periods[leaderIndex];
+
+    $("total").textContent =
+      `Всего учтено прогнозов: ${total}`;
+
+    $("results").innerHTML = periods.map((period, i) => {
+      const percent = total
+        ? Math.round(counts[i] / total * 100)
+        : 0;
+
+      return `
+        <div class="result">
+          <div class="result-label">
+            <span>${period}</span>
+            <b>${counts[i]} (${percent}%)</b>
+          </div>
+          <div class="bar">
+            <div class="fill" style="width:${percent}%"></div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    renderCommunity(data.slice(0, 6));
+
+  } catch (error) {
+    console.error("Ошибка загрузки статистики:", error);
+    showError("Не удалось загрузить статистику. Попробуй обновить страницу.");
+  }
+}
+
+let db;
+
+try {
+  if (!window.supabase) {
+    throw new Error("Библиотека Supabase не загрузилась.");
+  }
+
+  if (SUPABASE_KEY === "ВСТАВЬ_СВОЙ_PUBLIC_KEY") {
+    throw new Error("Не вставлен публичный ключ Supabase.");
+  }
+
+  db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+} catch (error) {
+  console.error("Ошибка подключения:", error);
+  showError("Ошибка подключения к базе данных.");
+}
+
+if (db) {
+  $("form").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const button = $("submit");
+    const message = $("message");
+    const nickname = $("nickname").value.trim();
+    const selected = document.querySelector(
+      'input[name="prediction"]:checked'
+    );
+
+    if (nickname.length < 3 || nickname.length > 20) {
+      message.textContent = "Ник должен содержать 3–20 символов.";
+      return;
+    }
+
+    if (!selected) {
+      message.textContent = "Выбери вариант прогноза.";
+      return;
+    }
+
+    button.disabled = true;
+    message.textContent = "Отправляем прогноз...";
+
+    try {
+      const { error } = await db
+        .from("predictions")
+        .insert([{
+          nickname,
+          prediction: selected.value
+        }]);
+
+      if (error) throw error;
+
+      message.textContent = "✓ Твой прогноз успешно добавлен!";
+      $("form").reset();
+
+      await loadResults();
+
+    } catch (error) {
+      console.error("Ошибка отправки:", error);
+      message.textContent =
+        "Не удалось отправить прогноз. Попробуй ещё раз.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  $("refresh").addEventListener("click", loadResults);
+
+  loadResults();
+}
+</script>
 
 </body>
 </html>
