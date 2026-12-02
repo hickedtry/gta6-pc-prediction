@@ -703,7 +703,8 @@ async function loadResults() {
     // Последние 6 прогнозов загружаются отдельно
     renderCommunity(latestResult.data || []);
 
-  } catch (error) {
+  } 
+  catch (error) {
     console.error("Ошибка загрузки:", error);
 
     $("statTotal").textContent = "—";
