@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -83,45 +84,114 @@
       margin-right: 6px;
     }
 
+    /* КРАСИВЫЕ РЕКЛАМНЫЕ БЛОКИ */
     .promo {
       display: block;
-      margin: 24px auto;
-      padding: 19px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      margin: 30px auto;
+      padding: 30px 20px;
       text-align: center;
       text-decoration: none;
-      color: #111;
-      background: linear-gradient(110deg, #f5c451, #ffe5a1, #eab53d);
-      border-radius: 15px;
-      box-shadow: 0 8px 35px rgba(245,196,81,.12);
-      transition: .2s;
+      color: #fff;
+      border: 1px solid rgba(255, 205, 91, .5);
+      border-radius: 18px;
+
+      background:
+        radial-gradient(ellipse at 10% 100%, rgba(245,196,81,.25), transparent 45%),
+        radial-gradient(ellipse at 90% 0%, rgba(255,224,154,.18), transparent 45%),
+        linear-gradient(135deg, #211706, #100e09 45%, #241907);
+
+      box-shadow:
+        0 0 25px rgba(245,196,81,.10),
+        inset 0 0 25px rgba(245,196,81,.04);
+
+      transition: .3s ease;
+    }
+
+    .promo::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      top: -130px;
+      right: -50px;
+      border-radius: 50%;
+      background: rgba(255,204,91,.18);
+      filter: blur(35px);
+      z-index: -1;
+    }
+
+    .promo::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -100%;
+      width: 50%;
+      height: 200%;
+      transform: rotate(25deg);
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.13),
+        transparent
+      );
+      transition: left .7s ease;
+      pointer-events: none;
+    }
+
+    .promo:hover::after {
+      left: 150%;
     }
 
     .promo:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 40px rgba(245,196,81,.2);
+      transform: translateY(-4px);
+      border-color: #ffe09a;
+      box-shadow:
+        0 0 35px rgba(245,196,81,.22),
+        inset 0 0 30px rgba(245,196,81,.07);
     }
 
     .promo strong {
       display: block;
-      font-size: 16px;
+      position: relative;
+      color: #ffe09a;
+      font-size: 17px;
       font-weight: 900;
-      margin-bottom: 5px;
+      letter-spacing: .5px;
+      text-shadow: 0 0 15px rgba(245,196,81,.3);
+      margin-bottom: 9px;
     }
 
     .promo small {
+      position: relative;
+      color: #c9b991;
       font-size: 12px;
       font-weight: 700;
     }
 
     .promo-button {
       display: inline-block;
-      margin-top: 12px;
-      background: #111;
-      color: var(--gold);
-      padding: 10px 20px;
-      border-radius: 9px;
+      position: relative;
+      margin-top: 17px;
+      padding: 12px 25px;
+      color: #171007;
+      background: linear-gradient(110deg, #eab53d, #ffe6a5, #eab53d);
+      background-size: 200% auto;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 10px;
       font-size: 12px;
       font-weight: 900;
+      letter-spacing: .6px;
+      box-shadow: 0 4px 20px rgba(245,196,81,.2);
+      transition: .3s;
+    }
+
+    .promo:hover .promo-button {
+      background-position: right center;
+      box-shadow: 0 0 25px rgba(245,196,81,.4);
+      transform: scale(1.04);
     }
 
     .hero {
@@ -517,8 +587,17 @@
         font-size: 9px;
       }
 
+      .promo {
+        padding: 25px 14px;
+        margin: 22px auto;
+      }
+
       .promo strong {
-        font-size: 13px;
+        font-size: 14px;
+      }
+
+      .promo small {
+        font-size: 11px;
       }
     }
   </style>
@@ -776,8 +855,6 @@
   <script>
     // ПОДКЛЮЧЕНИЕ SUPABASE
     const SUPABASE_URL = "https://wxuswpodxjpzllomycpt.supabase.co";
-
-    // Используется публичный publishable key проекта
     const SUPABASE_KEY = "sb_publishable_OvqvtwvbxflVrAAGjPO82A_vpUDeH7s";
 
     const db = window.supabase.createClient(
