@@ -564,7 +564,18 @@ const periods = [
 ];
 
 const db = window.supabase.createClient(URL, KEY);
+  
+console.time("SUPABASE TEST");
 
+db.from("predictions")
+  .select("id")
+  .limit(1)
+  .then(({ data, error }) => {
+    console.timeEnd("SUPABASE TEST");
+    console.log("DATA:", data);
+    console.log("ERROR:", error);
+  });
+  
 const $ = id => document.getElementById(id);
 
 function renderCommunity(data) {
