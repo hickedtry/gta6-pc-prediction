@@ -32,8 +32,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 header{position:sticky;top:0;z-index:10;background:rgba(8,9,11,.84);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 header .wrap{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
 a{color:var(--gold);text-decoration:none}
-.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:900;letter-spacing:.7px;font-size:14px}
-.logo-mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#ffe39a,#b77d1d);color:#17120a;font-weight:1000;box-shadow:0 0 25px rgba(245,196,81,.2)}
+.brand-lockup{display:flex;align-items:center;gap:11px;min-width:0;color:#fff;text-decoration:none}.brand-lockup img{width:42px;height:42px;flex:0 0 42px;object-fit:cover;border-radius:50%;border:1px solid rgba(245,196,81,.55);box-shadow:0 0 22px rgba(245,196,81,.15)}.brand-copy{display:flex;flex-direction:column;gap:2px;line-height:1.05}.brand-copy strong{font-size:14px;font-weight:1000;letter-spacing:1px;color:#fff}.brand-copy small{font-size:8px;font-weight:900;letter-spacing:1.7px;color:#d9b85f}.brand-lockup:hover .brand-copy strong{color:#f5c451}@media(max-width:620px){.brand-lockup img{width:36px;height:36px;flex-basis:36px}.brand-copy strong{font-size:12px}.brand-copy small{font-size:7px;letter-spacing:1.3px}}
 nav{display:flex;align-items:center;gap:24px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.45px}
 nav a{color:#d5d5d5;transition:color .2s}nav a:hover{color:var(--gold)}
 main{padding-bottom:74px}
@@ -85,7 +84,7 @@ footer{text-align:center;color:#777;padding:35px 0;border-top:1px solid var(--li
 </head>
 <body>
 <header><div class="wrap">
-<a class="logo" href="/"><span class="logo-mark">6</span><span>GTA6PC <small style="display:block;color:#858890;font-size:8px;letter-spacing:1.6px">COMMUNITY PROJECT</small></span></a>
+<a class="brand-lockup" href="/" aria-label="GTA6PC Community Project — главная"><img src="/assets/gta6pc-logo-192.png" alt="Логотип GTA6PC" width="42" height="42"><span class="brand-copy"><strong>GTA6PC</strong><small>COMMUNITY PROJECT</small></span></a>
 <nav><a href="/">Главная</a><a href="/release-pc.html">Выход на ПК</a><a href="/news.html">Новости</a><a href="/#vote">Голосование</a></nav>
 </div></header>
 <main class="wrap">

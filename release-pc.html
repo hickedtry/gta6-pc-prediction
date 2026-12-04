@@ -50,6 +50,7 @@
     html{scroll-behavior:smooth;scroll-padding-top:90px}
     body{background:radial-gradient(ellipse at 75% -5%,rgba(172,88,122,.18),transparent 34%),radial-gradient(ellipse at 12% 18%,rgba(63,108,135,.13),transparent 32%),var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
     a{color:inherit} .wrap{width:min(var(--max),calc(100% - 36px));margin:auto}
+.brand-lockup{display:flex;align-items:center;gap:11px;min-width:0;color:#fff;text-decoration:none}.brand-lockup img{width:42px;height:42px;flex:0 0 42px;object-fit:cover;border-radius:50%;border:1px solid rgba(245,196,81,.55);box-shadow:0 0 22px rgba(245,196,81,.15)}.brand-copy{display:flex;flex-direction:column;gap:2px;line-height:1.05}.brand-copy strong{font-size:14px;font-weight:1000;letter-spacing:1px;color:#fff}.brand-copy small{font-size:8px;font-weight:900;letter-spacing:1.7px;color:#d9b85f}.brand-lockup:hover .brand-copy strong{color:#f5c451}@media(max-width:620px){.brand-lockup img{width:36px;height:36px;flex-basis:36px}.brand-copy strong{font-size:12px}.brand-copy small{font-size:7px;letter-spacing:1.3px}}
     .topbar{position:sticky;top:0;z-index:20;background:rgba(11,9,17,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
     .topinner{min-height:70px;display:flex;align-items:center;gap:24px}
     .brand{font-size:12px;letter-spacing:1.5px;font-weight:900;color:var(--gold);text-decoration:none;white-space:nowrap}
@@ -94,7 +95,7 @@
 <body>
 <header class="topbar">
   <div class="wrap topinner">
-    <a class="brand" href="/" style="display:flex;align-items:center;gap:10px"><img src="/assets/gta6pc-logo-192.png" alt="Логотип GTA6PC" width="38" height="38" style="border-radius:50%;object-fit:cover">GTA6PC / COMMUNITY</a>
+    <a class="brand-lockup" href="/" aria-label="GTA6PC Community Project — главная"><img src="/assets/gta6pc-logo-192.png" alt="Логотип GTA6PC" width="42" height="42"><span class="brand-copy"><strong>GTA6PC</strong><small>COMMUNITY PROJECT</small></span></a>
     <nav aria-label="Основная навигация">
       <a href="/">Главная</a>
       <a class="active" href="/release-pc.html" aria-current="page">Выход на ПК</a>
