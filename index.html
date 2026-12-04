@@ -869,6 +869,23 @@ footer{color:#77788b}
   .brand-copy small{letter-spacing:1.25px!important}
 }
 
+
+/* Compact community lists: larger nicknames, less vertical space */
+.community-list{display:flex;flex-direction:column;gap:7px}
+.community-row{display:flex;align-items:center;gap:11px;min-width:0;padding:9px 12px;border:1px solid rgba(255,255,255,.075);border-radius:11px;background:linear-gradient(110deg,rgba(255,92,168,.055),rgba(84,217,244,.025));}
+.community-avatar{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,rgba(255,92,168,.2),rgba(84,217,244,.13));border:1px solid rgba(255,131,189,.25);color:#ffb0d2;font-size:15px;font-weight:900;text-transform:uppercase}
+.community-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.community-name{font-size:14px;font-weight:900;line-height:1.25;color:#fff;overflow-wrap:anywhere}
+.community-detail{font-size:11px;line-height:1.4;color:#aaa9b7;overflow-wrap:anywhere}
+.community-meta{flex:0 0 auto;text-align:right;font-size:10px;color:#8f91a3;white-space:nowrap}
+.community-rank{font-size:18px;line-height:1;flex:0 0 24px;text-align:center}
+.community-more{display:block;width:100%;margin-top:8px;padding:9px 12px;border:1px solid rgba(255,92,168,.22);border-radius:9px;background:rgba(255,92,168,.06);color:#ff9bc7;font-size:10px;font-weight:900;letter-spacing:.5px;cursor:pointer}
+.section.community-section{padding-top:17px;padding-bottom:17px}
+.community-section .heading{margin-bottom:8px}
+.community-section .heading h2,.community-section .heading h3{font-size:16px;letter-spacing:.2px}
+.community-section>.sub{margin:0 0 10px;font-size:10px;line-height:1.5}
+@media(max-width:650px){.community-row{padding:8px 9px;gap:9px}.community-avatar{width:33px;height:33px;flex-basis:33px}.community-name{font-size:13px}.community-detail{font-size:10px}.community-meta{font-size:9px}.community-section .heading h2,.community-section .heading h3{font-size:14px}}
+
   </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -911,6 +928,7 @@ ym(114884630, "init", {
       <a href="/release-pc.html">Выход на ПК</a>
       <a href="/news.html">Новости</a>
       <a href="/#vote">Голосование</a>
+      <a href="/about.html">О проекте</a>
     </nav>
     <div class="status"><i></i> НЕЗАВИСИМЫЙ ФАН-ПРОЕКТ</div>
   </div>
@@ -1097,11 +1115,11 @@ ym(114884630, "init", {
       <div class="empty">Загружаем историю прогнозов...</div>
     </div>
 
-    <div class="section-subheading">
+    <div class="section-subheading community-section">
       <h3>🕘 ИСТОРИЯ ГОЛОСОВАНИЙ</h3>
       <p class="sub">Последние опубликованные прогнозы участников.</p>
     </div>
-    <div class="list" id="prediction-history-list">
+    <div class="community-list" id="prediction-history-list">
       <div class="empty">Загружаем историю...</div>
     </div>
 
@@ -1110,7 +1128,7 @@ ym(114884630, "init", {
     </div>
   </section>
 
-  <section class="section">
+  <section class="section community-section">
     <div class="heading">
       <h2>🏆 АКТИВНЫЕ УЧАСТНИКИ</h2>
     </div>
@@ -1119,12 +1137,12 @@ ym(114884630, "init", {
       Рейтинг по последним 500 загруженным прогнозам. Повторные прогнозы одного никнейма учитываются отдельно.
     </p>
 
-    <div class="list" id="leaderboard">
+    <div class="community-list" id="leaderboard">
       <div class="empty">Загружаем участников...</div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section community-section">
     <div class="heading">
       <h2>👥 ПОСЛЕДНИЕ ПРОГНОЗЫ</h2>
     </div>
@@ -1133,7 +1151,7 @@ ym(114884630, "init", {
       Последние опубликованные варианты сообщества.
     </p>
 
-    <div class="list" id="community-list">
+    <div class="community-list" id="community-list">
       <div class="empty">Загружаем прогнозы...</div>
     </div>
   </section>
@@ -1295,6 +1313,7 @@ ym(114884630, "init", {
     <a href="#vote">Голосование</a> ·
     <a href="/release-pc.html">Когда GTA 6 выйдет на ПК?</a> ·
     <a href="/news.html">Новости</a> ·
+    <a href="/about.html">О проекте</a> ·
     <a href="#results">Результаты</a> ·
     <a href="#battle">Битва мнений</a> ·
     <a href="#" id="privacy-open">Конфиденциальность</a>
@@ -1605,18 +1624,18 @@ ym(114884630, "init", {
       // ПОСЛЕДНИЕ ПРОГНОЗЫ
 
       community.innerHTML = rows.length
-        ? rows.slice(0, 7).map(row => {
-
+        ? rows.slice(0, 5).map(row => {
+            const nickname = String(row.nickname || "Участник");
+            const initial = escapeHTML(nickname.trim().charAt(0) || "?");
             return `
-              <div class="item">
-
-                <strong>${escapeHTML(row.nickname)}</strong>
-
-                <span>${escapeHTML(row.prediction)}</span>
-
+              <div class="community-row">
+                <div class="community-avatar">${initial}</div>
+                <div class="community-main">
+                  <span class="community-name">${escapeHTML(nickname)}</span>
+                  <span class="community-detail">${escapeHTML(row.prediction)}</span>
+                </div>
               </div>
             `;
-
           }).join("")
         : '<div class="empty">Пока никто не проголосовал.</div>';
 
@@ -1634,26 +1653,26 @@ ym(114884630, "init", {
 
       const leaders = Object.entries(scores)
         .sort((a, b) => b[1] - a[1])
-        .slice(0, 10);
+        .slice(0, 5);
 
       $("leader-total").textContent =
         number(Object.keys(scores).length);
 
       leaderboard.innerHTML = leaders.length
         ? leaders.map(([name, total], i) => {
-
+            const medals = ["🥇", "🥈", "🥉", "4", "5"];
+            const initial = escapeHTML(String(name).trim().charAt(0) || "?");
             return `
-              <div class="item">
-
-                <span>
-                  ${i + 1}. <strong>${escapeHTML(name)}</strong>
-                </span>
-
-                <span>${number(total)} прогноз(ов)</span>
-
+              <div class="community-row">
+                <div class="community-rank">${medals[i]}</div>
+                <div class="community-avatar">${initial}</div>
+                <div class="community-main">
+                  <span class="community-name">${escapeHTML(name)}</span>
+                  <span class="community-detail">Активный участник сообщества</span>
+                </div>
+                <div class="community-meta">${number(total)} голосов</div>
               </div>
             `;
-
           }).join("")
         : '<div class="empty">Пока нет участников.</div>';
 
@@ -1912,11 +1931,13 @@ ym(114884630, "init", {
         .from("predictions")
         .select("nickname,prediction,created_at")
         .order("created_at", { ascending: false })
-        .limit(20);
+        .limit(5);
       if (recentError) throw recentError;
       list.innerHTML = recent && recent.length ? recent.map(row => {
+        const nickname = String(row.nickname || "Участник");
+        const initial = escapeHTML(nickname.trim().charAt(0) || "?");
         const date = row.created_at ? new Date(row.created_at).toLocaleDateString("ru-RU") : "";
-        return `<div class="item"><strong>${escapeHTML(row.nickname)}</strong><span>${escapeHTML(row.prediction)} <small style="color:#888">${date}</small></span></div>`;
+        return `<div class="community-row"><div class="community-avatar">${initial}</div><div class="community-main"><span class="community-name">${escapeHTML(nickname)}</span><span class="community-detail">${escapeHTML(row.prediction)}</span></div><div class="community-meta">${date}</div></div>`;
       }).join("") : '<div class="empty">История голосований пока пуста.</div>';
     } catch (error) {
       console.warn("Prediction history error:", error);
