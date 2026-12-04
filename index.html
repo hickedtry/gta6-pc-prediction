@@ -762,7 +762,45 @@
       .status{font-size:7px}
     }
 
+
+    .share-panel{margin-top:22px;padding:22px;border:1px solid rgba(245,196,81,.25);border-radius:16px;background:linear-gradient(135deg,rgba(245,196,81,.10),rgba(213,105,143,.07));display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .share-copy{flex:1;min-width:220px}
+    .share-copy h3{font-size:clamp(16px,2.4vw,22px);margin:12px 0 7px;letter-spacing:-.4px}
+    .share-copy p{color:#aaa;font-size:12px;line-height:1.8}
+    .share-actions{display:flex;flex-direction:column;gap:9px;min-width:min(100%,260px)}
+    .share-btn{width:100%;margin:0}
+    .share-actions .outline{font-size:10px;text-align:center}
+    .personal-share{margin-top:18px}
+    .section-subheading{margin:30px 0 12px}
+    .section-subheading h3{font-size:15px;letter-spacing:.2px}
+    .history-panel{padding:18px;border:1px solid #ffffff12;border-radius:14px;background:#111}
+    .history-chart{display:grid;grid-template-columns:repeat(auto-fit,minmax(34px,1fr));align-items:end;gap:9px;min-height:180px;padding:15px 4px 0}
+    .history-col{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:7px;min-width:0;height:160px}
+    .history-stack{height:130px;width:min(34px,100%);display:flex;flex-direction:column;justify-content:end;overflow:hidden;border-radius:7px 7px 2px 2px;background:#242424}
+    .history-segment{width:100%;min-height:0}
+    .history-week{font-size:9px;color:#999;white-space:nowrap}
+    .history-total{font-size:9px;color:#eee}
+    .history-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+    .history-legend span{font-size:10px;color:#aaa;display:flex;align-items:center;gap:6px}
+    .legend-dot{width:8px;height:8px;border-radius:3px;display:inline-block}
+    .history-empty{color:#999;font-size:12px;line-height:1.8}
+    .news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .news-card{padding:17px;border:1px solid #ffffff12;border-radius:13px;background:#111;text-decoration:none;display:flex;flex-direction:column;gap:10px;transition:.2s}
+    .news-card:hover{border-color:rgba(245,196,81,.4);transform:translateY(-2px)}
+    .news-card time,.news-date{font-size:10px;color:var(--gold)}
+    .news-card h3{font-size:14px;line-height:1.5}
+    .news-card p{font-size:11px;line-height:1.7;color:#999}
+    .news-card .read-more{font-size:10px;color:var(--gold);font-weight:900;margin-top:auto}
+    @media(max-width:700px){.news-grid{grid-template-columns:1fr}.share-panel{padding:17px}.history-panel{padding:12px}.history-chart{gap:4px}}
   </style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:image" content="https://gta6pc.tech/assets/gta6pc-social-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://gta6pc.tech/assets/gta6pc-social-preview.jpg">
 </head>
 
 <body>
@@ -773,6 +811,7 @@
     <nav class="topnav" aria-label="Основная навигация">
       <a href="/" aria-current="page">Главная</a>
       <a href="/release-pc.html">Выход на ПК</a>
+      <a href="/news.html">Новости</a>
       <a href="/#vote">Голосование</a>
     </nav>
     <div class="status"><i></i> НЕЗАВИСИМЫЙ ФАН-ПРОЕКТ</div>
@@ -901,6 +940,14 @@
         Твой голос сохранён. Ниже можно посмотреть статистику сообщества.
       </p>
     </div>
+    <div class="share-panel personal-share" id="personal-share" hidden>
+      <div class="share-copy">
+        <span class="tag">ТВОЙ ПРОГНОЗ</span>
+        <h3 id="personal-share-title">Я уже проголосовал за GTA 6 на ПК!</h3>
+        <p>Теперь сравни свой прогноз с мнением сообщества GTA6PC.</p>
+      </div>
+      <button class="submit share-btn" id="share-personal" type="button">ПОДЕЛИТЬСЯ МОИМ ПРОГНОЗОМ ↗</button>
+    </div>
   </section>
 
   <section class="section" id="results">
@@ -917,6 +964,35 @@
       <div class="empty">Загружаем статистику...</div>
     </div>
 
+    <div class="share-panel" id="share-panel">
+      <div class="share-copy">
+        <span class="tag">ПОДЕЛИСЬ СВОИМ МНЕНИЕМ</span>
+        <h3>А ТЫ КОГДА ЖДЁШЬ GTA 6 НА ПК?</h3>
+        <p>Поделись прогнозом и пригласи друзей сравнить свои ответы с сообществом GTA6PC.</p>
+      </div>
+      <div class="share-actions">
+        <button class="submit share-btn" id="share-prediction" type="button">ПОДЕЛИТЬСЯ ПРОГНОЗОМ ↗</button>
+        <a class="outline" href="#vote">ПОСМОТРЕТЬ РЕЗУЛЬТАТЫ И ПРОГОЛОСОВАТЬ</a>
+      </div>
+      <div class="message" id="share-message" aria-live="polite"></div>
+    </div>
+
+    <div class="section-subheading">
+      <h3>📈 КАК МЕНЯЛИСЬ ПРОГНОЗЫ</h3>
+      <p class="sub">Еженедельная история распределения голосов. История начнёт накапливаться после установки обновления.</p>
+    </div>
+    <div id="prediction-history" class="history-panel">
+      <div class="empty">Загружаем историю прогнозов...</div>
+    </div>
+
+    <div class="section-subheading">
+      <h3>🕘 ИСТОРИЯ ГОЛОСОВАНИЙ</h3>
+      <p class="sub">Последние опубликованные прогнозы участников.</p>
+    </div>
+    <div class="list" id="prediction-history-list">
+      <div class="empty">Загружаем историю...</div>
+    </div>
+
     <div class="note">
       Это мнения посетителей сайта, а не официальный прогноз Rockstar Games.
     </div>
@@ -928,7 +1004,7 @@
     </div>
 
     <p class="sub">
-      Никнеймы, которые чаще всего встречаются среди последних 500 загруженных прогнозов. Повторные прогнозы одного никнейма учитываются отдельно.
+      Рейтинг по последним 500 загруженным прогнозам. Повторные прогнозы одного никнейма учитываются отдельно.
     </p>
 
     <div class="list" id="leaderboard">
@@ -947,6 +1023,17 @@
 
     <div class="list" id="community-list">
       <div class="empty">Загружаем прогнозы...</div>
+    </div>
+  </section>
+
+  <section class="section news-teaser">
+    <div class="heading">
+      <h2>📰 ПОСЛЕДНИЕ НОВОСТИ GTA 6</h2>
+      <a class="tag" href="/news.html">ВСЕ НОВОСТИ →</a>
+    </div>
+    <p class="sub">Обновления, официальные анонсы и разборы сообщества.</p>
+    <div id="home-news-list" class="news-grid">
+      <div class="empty">Загружаем новости...</div>
     </div>
   </section>
 
@@ -1095,6 +1182,7 @@
 
     <a href="#vote">Голосование</a> ·
     <a href="/release-pc.html">Когда GTA 6 выйдет на ПК?</a> ·
+    <a href="/news.html">Новости</a> ·
     <a href="#results">Результаты</a> ·
     <a href="#battle">Битва мнений</a> ·
     <a href="#" id="privacy-open">Конфиденциальность</a>
@@ -1273,6 +1361,11 @@
 
       $("success-description").textContent =
         `${nickname}, твой прогноз «${selectedPrediction}» добавлен в статистику сообщества.`;
+
+      window.gta6LastPrediction = selectedPrediction;
+      window.gta6LastNickname = nickname;
+      $("personal-share-title").textContent = `Я считаю, что GTA 6 выйдет на ПК: ${selectedPrediction}`;
+      $("personal-share").hidden = false;
 
       $("success-panel").classList.add("show");
 
@@ -1643,6 +1736,139 @@
 
   }
 
+
+  // ==========================================
+  // 8. ИСТОРИЯ ПРОГНОЗОВ, ПОДЕЛИТЬСЯ И НОВОСТИ
+  // ==========================================
+
+  const predictionLabels = [
+    "2027 — январь–март",
+    "2027 — апрель–июнь",
+    "2027 — июль–декабрь",
+    "2028 или позже"
+  ];
+  const chartColors = ["#f5c451", "#e9a45b", "#d87986", "#8d7bd1"];
+
+  async function saveWeeklySnapshot() {
+    try {
+      // RPC создаёт максимум один снимок на неделю; повторные вызовы безопасны.
+      await db.rpc("record_prediction_weekly_snapshot");
+    } catch (error) {
+      console.warn("Weekly snapshot not available yet:", error);
+    }
+  }
+
+  async function loadPredictionHistory() {
+    const chart = $("prediction-history");
+    const list = $("prediction-history-list");
+    try {
+      const { data, error } = await db
+        .from("prediction_weekly_snapshots")
+        .select("week_start,total_votes,jan_mar,apr_jun,jul_dec,2028_plus")
+        .order("week_start", { ascending: true })
+        .limit(26);
+      if (error) throw error;
+
+      if (!data || !data.length) {
+        chart.innerHTML = '<div class="history-empty">История начнёт формироваться после установки обновления. Снимки будут сохраняться автоматически — один раз в неделю.</div>';
+        return;
+      }
+
+      const maxTotal = Math.max(...data.map(x => Number(x.total_votes) || 0), 1);
+      const columns = data.map(row => {
+        const total = Number(row.total_votes) || 0;
+        const values = [
+          Number(row.jan_mar) || 0,
+          Number(row.apr_jun) || 0,
+          Number(row.jul_dec) || 0,
+          Number(row["2028_plus"]) || 0
+        ];
+        const week = new Date(row.week_start + "T00:00:00").toLocaleDateString("ru-RU", { day:"2-digit", month:"2-digit" });
+        const segments = values.map((v,i) => `<div class="history-segment" title="${escapeHTML(predictionLabels[i])}: ${v}" style="height:${total ? (v/total*100) : 0}%;background:${chartColors[i]}"></div>`).join("");
+        const height = Math.max(5, total/maxTotal*100);
+        return `<div class="history-col" title="Неделя ${week}: ${total} прогнозов">
+          <span class="history-total">${number(total)}</span>
+          <div class="history-stack" style="height:${height}%">${segments}</div>
+          <span class="history-week">${week}</span>
+        </div>`;
+      }).join("");
+
+      chart.innerHTML = `<div class="history-chart">${columns}</div>
+        <div class="history-legend">${predictionLabels.map((label,i)=>`<span><i class="legend-dot" style="background:${chartColors[i]}"></i>${escapeHTML(label)}</span>`).join("")}</div>`;
+
+      const { data: recent, error: recentError } = await db
+        .from("predictions")
+        .select("nickname,prediction,created_at")
+        .order("created_at", { ascending: false })
+        .limit(20);
+      if (recentError) throw recentError;
+      list.innerHTML = recent && recent.length ? recent.map(row => {
+        const date = row.created_at ? new Date(row.created_at).toLocaleDateString("ru-RU") : "";
+        return `<div class="item"><strong>${escapeHTML(row.nickname)}</strong><span>${escapeHTML(row.prediction)} <small style="color:#888">${date}</small></span></div>`;
+      }).join("") : '<div class="empty">История голосований пока пуста.</div>';
+    } catch (error) {
+      console.warn("Prediction history error:", error);
+      chart.innerHTML = '<div class="history-empty">История временно недоступна. Проверь SQL-настройку обновления.</div>';
+      list.innerHTML = '<div class="empty">Не удалось загрузить историю.</div>';
+    }
+  }
+
+  function buildShareText(prediction, nickname) {
+    const who = nickname ? `${nickname}: ` : "";
+    const choice = prediction ? `Я считаю, что GTA 6 выйдет на ПК: ${prediction}.` : "Я уже выбрал свой прогноз о выходе GTA 6 на ПК.";
+    return `${who}${choice}\nА ты как думаешь? Сравни прогнозы сообщества GTA6PC и проголосуй: https://gta6pc.tech/#vote`;
+  }
+
+  async function shareText(text, messageEl) {
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "Мой прогноз GTA 6 на ПК", text, url: "https://gta6pc.tech/#vote" });
+      } else if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        messageEl.textContent = "Текст прогноза скопирован. Теперь его можно вставить в TikTok, Telegram или Discord.";
+      } else {
+        window.prompt("Скопируй свой прогноз:", text);
+      }
+    } catch (error) {
+      if (error && error.name !== "AbortError") {
+        messageEl.textContent = "Не удалось открыть меню отправки. Попробуй скопировать ссылку: https://gta6pc.tech/#vote";
+      }
+    }
+  }
+
+  $("share-prediction")?.addEventListener("click", () => {
+    const selected = document.querySelector(".option.selected")?.dataset.prediction || "";
+    const nick = $("nickname")?.value.trim() || "";
+    shareText(buildShareText(selected, nick), $("share-message"));
+  });
+
+  $("share-personal")?.addEventListener("click", () => {
+    shareText(buildShareText(window.gta6LastPrediction || "", window.gta6LastNickname || ""), $("share-message"));
+  });
+
+  async function loadHomeNews() {
+    const target = $("home-news-list");
+    if (!target) return;
+    try {
+      const { data, error } = await db.from("news")
+        .select("id,slug,title,excerpt,published_at")
+        .eq("is_published", true)
+        .order("published_at", { ascending: false })
+        .limit(3);
+      if (error) throw error;
+      target.innerHTML = data && data.length ? data.map(item => `
+        <a class="news-card" href="/news/${encodeURIComponent(item.slug)}/">
+          <time>${item.published_at ? new Date(item.published_at).toLocaleDateString("ru-RU") : "GTA6PC"}</time>
+          <h3>${escapeHTML(item.title)}</h3>
+          <p>${escapeHTML(item.excerpt || "")}</p>
+          <span class="read-more">ЧИТАТЬ НОВОСТЬ →</span>
+        </a>`).join("") : '<div class="empty">Новости скоро появятся. Возвращайся за обновлениями!</div>';
+    } catch (error) {
+      console.warn("News list unavailable until SQL setup:", error);
+      target.innerHTML = '<div class="empty">Новостной раздел готовится к запуску.</div>';
+    }
+  }
+
   // ==========================================
   // 8. ТАЙМЕР
   // ==========================================
@@ -1746,6 +1972,8 @@
   loadResults();
 
   loadOpinionResults();
+  saveWeeklySnapshot().finally(loadPredictionHistory);
+  loadHomeNews();
 
 })();
 </script>
