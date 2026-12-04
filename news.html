@@ -96,14 +96,12 @@ nav a:hover{color:var(--pink)!important}
 .hero{padding-top:76px!important;overflow:hidden}
 .hero:before{color:rgba(255,92,168,.045)!important;text-shadow:0 0 65px rgba(84,217,244,.08)}
 .hero:after{
- content:"";display:block;width:min(620px,85%);height:250px;margin:34px auto 0;border-radius:18px;
- border:1px solid rgba(255,92,168,.28);
+ content:"";display:block;width:min(100%,1080px);aspect-ratio:16/7;min-height:190px;
+ margin:34px auto 0;border-radius:18px;border:1px solid rgba(255,92,168,.38);
  background:
- linear-gradient(180deg,rgba(7,8,16,.05),rgba(7,8,16,.55)),
- radial-gradient(ellipse at 18% 82%,rgba(255,92,168,.48),transparent 30%),
- radial-gradient(ellipse at 80% 25%,rgba(84,217,244,.38),transparent 32%),
- linear-gradient(135deg,#21152c 0%,#351a3b 35%,#101b35 70%,#09101b 100%);
- box-shadow:0 24px 70px rgba(0,0,0,.34),0 0 45px rgba(255,92,168,.08);
+ linear-gradient(180deg,rgba(7,8,16,.02),rgba(7,8,16,.12)),
+ url("/assets/news-hero.png") center 48%/cover no-repeat;
+ box-shadow:0 24px 70px rgba(0,0,0,.34),0 0 45px rgba(255,92,168,.10);
 }
 .tag{color:#ff9ac9!important;border-color:rgba(255,92,168,.34)!important;background:rgba(255,92,168,.07)!important}
 .tag:before{background:var(--pink)!important;box-shadow:0 0 12px var(--pink)!important}
@@ -127,7 +125,7 @@ h1 span{color:#ff83bd!important;text-shadow:0 0 36px rgba(255,92,168,.22)!import
 .article .lead{border-left-color:var(--pink)!important;background:rgba(255,92,168,.055)!important}
 .back{color:#ff91c4!important}
 footer{border-color:rgba(255,92,168,.18)!important}
-@media(max-width:700px){.hero:after{height:170px;margin-top:24px}}
+@media(max-width:700px){.hero:after{aspect-ratio:4/3;min-height:190px;margin-top:24px;background-position:54% center}}
 
 </style>
 </head>
