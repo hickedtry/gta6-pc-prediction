@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>GTA 6 PC PREDICTION — Когда GTA 6 выйдет на ПК?</title>
-  <meta name="description" content="Голосуй за дату выхода GTA 6 на ПК, смотри прогнозы сообщества и участвуй в битве мнений!">
+  <meta name="description" content="Проголосуй за дату выхода GTA 6 на ПК, сравни свой прогноз с мнением сообщества и изучи дополнительные прогнозы.">
+  <meta name="theme-color" content="#090909">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,312 +17,1450 @@
   <style>
     :root {
       --gold: #f5c451;
-      --gold-light: #ffe09a;
-      --bg: #090909;
-      --panel: #151515;
-      --muted: #999;
-      --border: rgba(245,196,81,.18);
+      --gold-light: #ffe4a0;
+      --bg: #080808;
+      --panel: #111111;
+      --panel-light: #171717;
+      --muted: #898989;
+      --border: rgba(245,196,81,.16);
+      --white: #ffffff;
+      --green: #63d99a;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
 
     body {
-      background: radial-gradient(ellipse at 50% 0%, rgba(245,196,81,.09), transparent 40%), var(--bg);
-      color: #fff;
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(245,196,81,.10), transparent 40%),
+        var(--bg);
+      color: var(--white);
       font-family: 'Manrope', sans-serif;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    button, input { font: inherit; }
-    .container { width: min(1050px, calc(100% - 32px)); margin: 0 auto; }
-
-    .topbar { padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
-    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
-    .logo { color: var(--gold); font-size: 15px; font-weight: 900; letter-spacing: 1.5px; }
-    .online { color: #9c9c9c; font-size: 12px; }
-    .online span { display: inline-block; width: 7px; height: 7px; background: #54d68b; border-radius: 50%; margin-right: 6px; }
-
-    .promo {
-      display: block; position: relative; overflow: hidden; isolation: isolate;
-      margin: 30px auto; padding: 30px 20px; text-align: center;
-      text-decoration: none; color: #fff;
-      border: 1px solid rgba(255, 205, 91, .5); border-radius: 18px;
-      background:
-        radial-gradient(ellipse at 10% 100%, rgba(245,196,81,.25), transparent 45%),
-        radial-gradient(ellipse at 90% 0%, rgba(255,224,154,.18), transparent 45%),
-        linear-gradient(135deg, #211706, #100e09 45%, #241907);
-      box-shadow: 0 0 25px rgba(245,196,81,.10), inset 0 0 25px rgba(245,196,81,.04);
-      transition: .3s ease;
+    button, input {
+      font: inherit;
     }
 
-    .promo::before {
-      content: ""; position: absolute; width: 220px; height: 220px; top: -130px; right: -50px;
-      border-radius: 50%; background: rgba(255,204,91,.18); filter: blur(35px); z-index: -1;
+    button {
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .promo::after {
-      content: ""; position: absolute; top: -50%; left: -100%; width: 50%; height: 200%;
-      transform: rotate(25deg);
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,.13), transparent);
-      transition: left .7s ease; pointer-events: none;
+    a {
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .promo:hover::after { left: 150%; }
-    .promo:hover {
-      transform: translateY(-4px); border-color: #ffe09a;
-      box-shadow: 0 0 35px rgba(245,196,81,.22), inset 0 0 30px rgba(245,196,81,.07);
+    .container {
+      width: min(1050px, calc(100% - 36px));
+      margin: 0 auto;
     }
 
-    .promo strong {
-      display: block; position: relative; color: #ffe09a; font-size: 17px;
-      font-weight: 900; letter-spacing: .5px; text-shadow: 0 0 15px rgba(245,196,81,.3);
+    /* HEADER */
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,8,8,.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+
+    .topbar-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .logo {
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+    }
+
+    .header-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #999;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(99,217,154,.5);
+    }
+
+    /* HERO */
+
+    .hero {
+      text-align: center;
+      padding: 78px 0 38px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border: 1px solid var(--border);
+      background: rgba(245,196,81,.06);
+      border-radius: 50px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      margin-bottom: 25px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: clamp(36px, 7.5vw, 76px);
+      line-height: 1.04;
+      letter-spacing: -3px;
+      font-weight: 900;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--gold);
+      text-shadow: 0 0 35px rgba(245,196,81,.15);
+    }
+
+    .hero-description {
+      max-width: 580px;
+      margin: 23px auto 0;
+      color: #999;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .hero-primary {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      padding: 15px 25px;
+      border-radius: 11px;
+      background: linear-gradient(110deg, #eab53d, #ffe5a0);
+      color: #15100a;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 900;
+      transition: .25s;
+    }
+
+    .hero-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(245,196,81,.22);
+    }
+
+    .hero-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 22px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 11px;
+      color: #ddd;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      transition: .2s;
+    }
+
+    .hero-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* COMMON SECTIONS */
+
+    .section {
+      margin: 22px 0;
+      padding: 29px;
+      background: linear-gradient(145deg, #151515, #0e0e0e);
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      position: relative;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -.5px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      margin-bottom: 22px;
+    }
+
+    .section-tag {
+      color: var(--gold);
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 30px;
+      white-space: nowrap;
+    }
+
+    /* TIMER */
+
+    .timer-section {
+      overflow: hidden;
+    }
+
+    .timer-section::before {
+      content: "";
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      background: rgba(245,196,81,.06);
+      filter: blur(80px);
+      top: -150px;
+      right: -70px;
+      pointer-events: none;
+    }
+
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .time-box {
+      background: #090909;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 20px 8px;
+      text-align: center;
+    }
+
+    .time-box strong {
+      display: block;
+      color: var(--gold);
+      font-size: clamp(26px, 5vw, 39px);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .time-box span {
+      display: block;
+      color: #777;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    .timer-note {
+      color: #777;
+      font-size: 10px;
+      text-align: center;
+      margin-top: 17px;
+      line-height: 1.7;
+    }
+
+    /* STATS */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 25px 0;
+    }
+
+    .stat {
+      background: linear-gradient(145deg, #151515, #101010);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 21px 10px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--gold);
+      font-size: 29px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat span {
+      color: #858585;
+      font-size: 10px;
+      display: block;
+      margin-top: 5px;
+    }
+
+    /* VOTING */
+
+    .vote-section {
+      border-color: rgba(245,196,81,.3);
+      box-shadow: 0 10px 50px rgba(0,0,0,.2);
+    }
+
+    .vote-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .vote-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .input-label {
+      color: #aaa;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: -7px;
+    }
+
+    .vote-form input {
+      width: 100%;
+      background: #090909;
+      border: 1px solid #303030;
+      border-radius: 11px;
+      padding: 16px;
+      color: white;
+      outline: none;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .vote-form input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245,196,81,.07);
+    }
+
+    .vote-form input::placeholder {
+      color: #666;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    .option {
+      background: #0a0a0a;
+      border: 1px solid #303030;
+      color: #ccc;
+      border-radius: 11px;
+      padding: 17px 14px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      transition: .2s;
+      min-height: 55px;
+    }
+
+    .option:hover {
+      border-color: rgba(245,196,81,.65);
+      color: white;
+    }
+
+    .option.selected {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(245,196,81,.09);
+      box-shadow: inset 0 0 15px rgba(245,196,81,.04);
+    }
+
+    .option.selected::after {
+      content: " ✓";
+      float: right;
+      color: var(--gold);
+    }
+
+    .main-button {
+      width: 100%;
+      background: linear-gradient(110deg, #eab53d, #ffe4a0);
+      color: #171007;
+      border: none;
+      padding: 17px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .5px;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .main-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(245,196,81,.2);
+    }
+
+    .main-button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .vote-hint {
+      text-align: center;
+      color: #666;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    .message {
+      font-size: 12px;
+      color: var(--gold);
+      text-align: center;
+      line-height: 1.7;
+      min-height: 18px;
+    }
+
+    /* SUCCESS */
+
+    .success-panel {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      border: 1px solid rgba(99,217,154,.3);
+      background: rgba(99,217,154,.055);
+      border-radius: 13px;
+      animation: appear .45s ease;
+    }
+
+    .success-panel.show {
+      display: block;
+    }
+
+    .success-icon {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .success-panel h3 {
+      font-size: 16px;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+
+    .success-panel p {
+      color: #aaa;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* RESULTS */
+
+    .result-row {
+      margin: 19px 0;
+    }
+
+    .result-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
       margin-bottom: 9px;
     }
 
-    .promo small { position: relative; color: #c9b991; font-size: 12px; font-weight: 700; }
-
-    .promo-button {
-      display: inline-block; position: relative; margin-top: 17px; padding: 12px 25px;
-      color: #171007; background: linear-gradient(110deg, #eab53d, #ffe6a5, #eab53d);
-      background-size: 200% auto; border: 1px solid rgba(255,255,255,.25);
-      border-radius: 10px; font-size: 12px; font-weight: 900; letter-spacing: .6px;
-      box-shadow: 0 4px 20px rgba(245,196,81,.2); transition: .3s;
+    .result-label span:last-child {
+      color: var(--gold);
+      font-weight: 900;
+      white-space: nowrap;
     }
 
-    .promo:hover .promo-button {
-      background-position: right center; box-shadow: 0 0 25px rgba(245,196,81,.4); transform: scale(1.04);
+    .bar {
+      height: 9px;
+      background: #292929;
+      border-radius: 30px;
+      overflow: hidden;
     }
 
-    .hero { text-align: center; padding: 60px 0 35px; }
-    .eyebrow {
-      display: inline-block; color: var(--gold); border: 1px solid var(--border);
-      background: rgba(245,196,81,.07); padding: 8px 14px; border-radius: 30px;
-      font-size: 11px; font-weight: 800; letter-spacing: 1px; margin-bottom: 22px;
+    .bar-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #bd8621, #ffe09a);
+      border-radius: 30px;
+      transition: width .8s ease;
     }
 
-    h1 { font-size: clamp(32px, 7vw, 65px); line-height: 1.08; font-weight: 900; letter-spacing: -2px; }
-    h1 span { color: var(--gold); }
-    .hero p { max-width: 580px; margin: 20px auto 0; color: #aaa; font-size: 14px; line-height: 1.8; }
-
-    .section {
-      margin: 28px 0; padding: 28px;
-      background: linear-gradient(145deg, #171717, #101010);
-      border: 1px solid var(--border); border-radius: 18px;
+    .result-footnote {
+      font-size: 10px;
+      color: #707070;
+      line-height: 1.7;
+      margin-top: 17px;
     }
 
-    .section-title { font-size: 21px; font-weight: 900; margin-bottom: 8px; }
-    .section-subtitle { color: var(--muted); font-size: 13px; line-height: 1.7; margin-bottom: 22px; }
-    .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
-    .time-box { background: #0b0b0b; border: 1px solid var(--border); padding: 19px 8px; border-radius: 12px; text-align: center; }
-    .time-box strong { display: block; color: var(--gold); font-size: clamp(25px, 5vw, 38px); font-weight: 900; }
-    .time-box span { color: #888; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
-    .timer-note { color: #777; text-align: center; font-size: 11px; margin-top: 15px; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 25px 0; }
-    .stat { padding: 20px 10px; text-align: center; background: #121212; border: 1px solid var(--border); border-radius: 13px; }
-    .stat strong { display: block; color: var(--gold); font-size: 27px; font-weight: 900; }
-    .stat span { color: #888; font-size: 11px; }
+    /* LISTS */
 
-    .vote-form { display: flex; flex-direction: column; gap: 13px; }
-    .vote-form input { width: 100%; background: #090909; border: 1px solid #333; border-radius: 10px; padding: 15px; color: white; outline: none; }
-    .vote-form input:focus { border-color: var(--gold); }
-    .options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .option { background: #0b0b0b; border: 1px solid #333; color: #ddd; border-radius: 10px; padding: 15px 10px; text-align: left; cursor: pointer; font-size: 13px; transition: .2s; }
-    .option:hover { border-color: var(--gold); }
-    .option.selected { border-color: var(--gold); background: rgba(245,196,81,.1); color: var(--gold); }
-    .main-button { background: linear-gradient(110deg, #f5c451, #ffe09a); color: #111; border: none; padding: 16px; border-radius: 10px; font-weight: 900; cursor: pointer; transition: .2s; }
-    .main-button:hover { transform: translateY(-2px); }
-    .main-button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
-    .message { font-size: 13px; color: var(--gold); text-align: center; min-height: 18px; }
-
-    .result-row { margin: 18px 0; }
-    .result-label { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; margin-bottom: 8px; }
-    .result-label span:last-child { color: var(--gold); font-weight: 800; }
-    .bar { height: 9px; background: #292929; border-radius: 20px; overflow: hidden; }
-    .bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, #d69d28, #ffe09a); border-radius: 20px; transition: width .5s; }
-    .community-list, .leaderboard-list { display: flex; flex-direction: column; gap: 9px; }
-    .community-item, .leader-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 13px; background: #0c0c0c; border: 1px solid rgba(255,255,255,.06);
-      border-radius: 10px; font-size: 12px;
+    .community-list,
+    .leaderboard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
     }
-    .community-item strong, .leader-item strong { color: var(--gold); }
-    .empty { color: #777; font-size: 13px; text-align: center; padding: 20px 0; }
 
-    .battle-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
-    .battle-card { background: #0b0b0b; border: 1px solid var(--border); border-radius: 14px; padding: 14px; min-width: 0; }
-    .battle-image { display: block; width: 100%; height: 190px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; border: 1px solid rgba(245,196,81,.2); }
-    .battle-card h3 { font-size: 16px; margin-bottom: 8px; }
-    .battle-card p { color: #999; font-size: 12px; line-height: 1.6; min-height: 40px; margin-bottom: 15px; }
-    .battle-card button { width: 100%; padding: 13px 8px; border: 1px solid var(--gold); background: rgba(245,196,81,.08); color: var(--gold); border-radius: 9px; font-weight: 900; cursor: pointer; transition: .2s; }
-    .battle-card button:hover { background: var(--gold); color: #111; }
-    .battle-card button:disabled { opacity: .5; cursor: not-allowed; }
-    .battle-results { margin-top: 22px; padding: 16px; background: #0b0b0b; border-radius: 12px; }
-    .battle-results h3 { font-size: 14px; margin-bottom: 15px; }
-    .info-box { color: #aaa; font-size: 12px; line-height: 1.8; background: rgba(245,196,81,.05); border: 1px solid var(--border); border-radius: 12px; padding: 17px; }
-    footer { text-align: center; color: #666; font-size: 11px; padding: 30px 0 40px; }
+    .community-item,
+    .leader-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      background: #0b0b0b;
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 10px;
+      font-size: 11px;
+    }
+
+    .community-item strong,
+    .leader-item strong {
+      color: var(--gold);
+      overflow-wrap: anywhere;
+    }
+
+    .community-item span,
+    .leader-item span:last-child {
+      color: #999;
+      text-align: right;
+    }
+
+    .empty {
+      color: #777;
+      font-size: 12px;
+      text-align: center;
+      padding: 22px 0;
+    }
+
+    /* BATTLE */
+
+    .battle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .battle-card {
+      background: #090909;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      min-width: 0;
+      transition: .25s;
+    }
+
+    .battle-card:hover {
+      border-color: rgba(245,196,81,.45);
+      transform: translateY(-3px);
+    }
+
+    .battle-image {
+      display: block;
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      border: 1px solid rgba(245,196,81,.13);
+      background: #171717;
+    }
+
+    .battle-card h3 {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .battle-card p {
+      color: #999;
+      font-size: 11px;
+      line-height: 1.7;
+      min-height: 58px;
+      margin-bottom: 15px;
+    }
+
+    .battle-card button {
+      width: 100%;
+      padding: 13px 8px;
+      border: 1px solid var(--gold);
+      background: rgba(245,196,81,.07);
+      color: var(--gold);
+      border-radius: 9px;
+      font-size: 10px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .battle-card button:hover:not(:disabled) {
+      background: var(--gold);
+      color: #111;
+    }
+
+    .battle-card button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .battle-results {
+      margin-top: 23px;
+      padding: 18px;
+      background: #090909;
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 12px;
+    }
+
+    .battle-results h3 {
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    /* ADVERTISEMENT */
+
+    .advert-section {
+      position: relative;
+      overflow: hidden;
+      padding: 35px;
+      border: 1px solid rgba(245,196,81,.35);
+      border-radius: 19px;
+      margin: 35px 0;
+      background:
+        radial-gradient(ellipse at 0% 100%, rgba(245,196,81,.14), transparent 45%),
+        radial-gradient(ellipse at 100% 0%, rgba(245,196,81,.11), transparent 45%),
+        linear-gradient(135deg, #1a150b, #0e0d09 55%, #1b1509);
+      box-shadow: 0 12px 45px rgba(0,0,0,.3);
+    }
+
+    .advert-section::after {
+      content: "";
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: rgba(245,196,81,.10);
+      filter: blur(65px);
+      pointer-events: none;
+    }
+
+    .advert-label {
+      display: inline-block;
+      padding: 7px 11px;
+      border: 1px solid rgba(245,196,81,.3);
+      border-radius: 30px;
+      color: var(--gold);
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 1.3px;
+      margin-bottom: 17px;
+    }
+
+    .advert-title {
+      max-width: 580px;
+      font-size: clamp(23px, 4vw, 34px);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -.8px;
+    }
+
+    .advert-title span {
+      color: var(--gold);
+    }
+
+    .advert-description {
+      max-width: 530px;
+      color: #b1a68d;
+      font-size: 12px;
+      line-height: 1.9;
+      margin-top: 14px;
+    }
+
+    .advert-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 21px 0;
+    }
+
+    .advert-feature {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #ddd0b3;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .advert-button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 25px;
+      background: linear-gradient(110deg, #eab53d, #ffe5a0);
+      color: #171007;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .5px;
+      transition: .25s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .advert-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(245,196,81,.22);
+    }
+
+    .advert-disclaimer {
+      color: #8e8267;
+      font-size: 9px;
+      line-height: 1.8;
+      margin-top: 17px;
+      max-width: 620px;
+    }
+
+    /* INFO */
+
+    .info-box {
+      color: #aaa;
+      font-size: 11px;
+      line-height: 1.9;
+      background: rgba(245,196,81,.035);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 18px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      text-align: center;
+      color: #626262;
+      font-size: 10px;
+      line-height: 2;
+      padding: 35px 0 45px;
+    }
+
+    footer a {
+      color: #aaa;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--gold);
+    }
+
+    /* MOBILE */
 
     @media (max-width: 650px) {
-      .section { padding: 20px 15px; }
-      .hero { padding-top: 42px; }
-      .battle-grid { grid-template-columns: 1fr; }
-      .battle-image { height: 200px; }
-      .options { grid-template-columns: 1fr; }
-      .timer { gap: 7px; }
-      .time-box { padding: 14px 4px; }
-      .stats { gap: 7px; }
-      .stat { padding: 15px 5px; }
-      .stat strong { font-size: 22px; }
-      .stat span { font-size: 9px; }
-      .promo { padding: 25px 14px; margin: 22px auto; }
-      .promo strong { font-size: 14px; }
-      .promo small { font-size: 11px; }
+      .container {
+        width: calc(100% - 26px);
+      }
+
+      .topbar-inner {
+        min-height: 60px;
+      }
+
+      .logo {
+        font-size: 11px;
+        letter-spacing: .8px;
+      }
+
+      .header-status {
+        font-size: 8px;
+      }
+
+      .hero {
+        padding: 52px 0 27px;
+      }
+
+      h1 {
+        font-size: clamp(34px, 9vw, 48px);
+        letter-spacing: -1.8px;
+      }
+
+      .hero-description {
+        font-size: 12px;
+        margin-top: 17px;
+      }
+
+      .hero-actions {
+        gap: 9px;
+      }
+
+      .hero-primary,
+      .hero-secondary {
+        font-size: 10px;
+        padding: 14px 16px;
+      }
+
+      .section {
+        padding: 21px 15px;
+        margin: 17px 0;
+        border-radius: 15px;
+      }
+
+      .section-title {
+        font-size: 17px;
+      }
+
+      .section-subtitle {
+        font-size: 11px;
+      }
+
+      .section-tag {
+        font-size: 8px;
+        padding: 6px 8px;
+      }
+
+      .timer {
+        gap: 6px;
+      }
+
+      .time-box {
+        padding: 15px 3px;
+        border-radius: 9px;
+      }
+
+      .time-box strong {
+        font-size: clamp(21px, 6vw, 30px);
+      }
+
+      .time-box span {
+        font-size: 8px;
+        letter-spacing: .5px;
+      }
+
+      .stats {
+        gap: 7px;
+        margin: 18px 0;
+      }
+
+      .stat {
+        padding: 15px 4px;
+      }
+
+      .stat strong {
+        font-size: 22px;
+      }
+
+      .stat span {
+        font-size: 8px;
+      }
+
+      .options {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .option {
+        padding: 15px 13px;
+        min-height: 49px;
+      }
+
+      .battle-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .battle-image {
+        height: 190px;
+      }
+
+      .battle-card p {
+        min-height: auto;
+      }
+
+      .advert-section {
+        padding: 25px 18px;
+        margin: 25px 0;
+      }
+
+      .advert-title {
+        font-size: 25px;
+      }
+
+      .advert-description {
+        font-size: 11px;
+      }
+
+      .advert-features {
+        gap: 7px;
+      }
+
+      .advert-feature {
+        font-size: 9px;
+        padding: 9px;
+      }
+
+      .advert-button {
+        display: flex;
+        width: 100%;
+        padding: 16px 10px;
+        text-align: center;
+      }
+
+      .community-item,
+      .leader-item {
+        font-size: 10px;
+        padding: 12px 9px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
 
 <body>
+
+  <!-- HEADER -->
+
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="logo">GTA 6 PC PREDICTION</div>
-      <div class="online"><span></span>СООБЩЕСТВО</div>
+
+      <div class="header-status">
+        <span class="status-dot"></span>
+        ФАНАТСКИЙ ПРОЕКТ
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- РЕКЛАМА СВЕРХУ -->
-    <a class="promo" href="https://r1wqqtz.com/betting/markets/tech-1934/gta-vi-44023?p=l923" target="_blank" rel="noopener noreferrer">
-      <strong>💎 ДУМАЕШЬ, ЧТО ТЫ ЛУЧШЕ ВСЕХ УГАДЫВАЕШЬ?</strong>
-      <small>ПРОВЕРЬ СВОЮ ИНТУИЦИЮ 🔥</small>
-      <br>
-      <span class="promo-button">🎁 ПОЛУЧИТЬ БОНУС →</span>
-    </a>
+
+    <!-- HERO -->
 
     <section class="hero">
-      <div class="eyebrow">🔥 СООБЩЕСТВО ФАНАТОВ GTA 6</div>
-      <h1>КОГДА GTA 6<br><span>ВЫЙДЕТ НА ПК?</span></h1>
-      <p>Сделай свой прогноз, сравни его с мнением других игроков и узнай, когда сообщество ожидает выход GTA 6 на компьютерах.</p>
-    </section>
 
-    <!-- ТАЙМЕР -->
-    <section class="section">
-      <h2 class="section-title">⏳ ОБРАТНЫЙ ОТСЧЁТ</h2>
-      <p class="section-subtitle">До предполагаемой даты — 10 декабря 2026 года. Это условная дата для отсчёта, а не официальное подтверждение Rockstar.</p>
-      <div class="timer">
-        <div class="time-box"><strong id="days">00</strong><span>Дней</span></div>
-        <div class="time-box"><strong id="hours">00</strong><span>Часов</span></div>
-        <div class="time-box"><strong id="minutes">00</strong><span>Минут</span></div>
-        <div class="time-box"><strong id="seconds">00</strong><span>Секунд</span></div>
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        СООБЩЕСТВО ФАНАТОВ GTA VI
       </div>
-      <div class="timer-note" id="timer-note">Неофициальный обратный отсчёт</div>
+
+      <h1>
+        КОГДА GTA 6
+        <span>ВЫЙДЕТ НА ПК?</span>
+      </h1>
+
+      <p class="hero-description">
+        У каждого есть своя теория. Сделай прогноз, сравни его с мнением сообщества и узнай, какую дату выхода GTA VI на ПК выбирают другие игроки.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#vote" class="hero-primary">
+          СДЕЛАТЬ ПРОГНОЗ ↓
+        </a>
+
+        <a href="#results" class="hero-secondary">
+          СМОТРЕТЬ РЕЗУЛЬТАТЫ
+        </a>
+      </div>
+
     </section>
 
-    <!-- СТАТИСТИКА -->
+    <!-- TIMER -->
+
+    <section class="section timer-section">
+
+      <div class="section-heading">
+        <h2 class="section-title">⏳ ОБРАТНЫЙ ОТСЧЁТ</h2>
+        <span class="section-tag">PREDICTION</span>
+      </div>
+
+      <p class="section-subtitle">
+        До условной даты — 10 декабря 2026 года. Это дата для фанатского отсчёта, а не официальное подтверждение выхода GTA 6 на ПК.
+      </p>
+
+      <div class="timer">
+
+        <div class="time-box">
+          <strong id="days">00</strong>
+          <span>Дней</span>
+        </div>
+
+        <div class="time-box">
+          <strong id="hours">00</strong>
+          <span>Часов</span>
+        </div>
+
+        <div class="time-box">
+          <strong id="minutes">00</strong>
+          <span>Минут</span>
+        </div>
+
+        <div class="time-box">
+          <strong id="seconds">00</strong>
+          <span>Секунд</span>
+        </div>
+
+      </div>
+
+      <div class="timer-note" id="timer-note">
+        Неофициальный обратный отсчёт
+      </div>
+
+    </section>
+
+    <!-- STATS -->
+
     <div class="stats">
-      <div class="stat"><strong id="total-votes">—</strong><span>Прогнозов</span></div>
-      <div class="stat"><strong id="opinion-total">—</strong><span>Голосов в битве</span></div>
-      <div class="stat"><strong id="leader-total">—</strong><span>Участников</span></div>
+
+      <div class="stat">
+        <strong id="total-votes">—</strong>
+        <span>Всего прогнозов</span>
+      </div>
+
+      <div class="stat">
+        <strong id="opinion-total">—</strong>
+        <span>Голосов в битве</span>
+      </div>
+
+      <div class="stat">
+        <strong id="leader-total">—</strong>
+        <span>Участников в выборке</span>
+      </div>
+
     </div>
 
-    <!-- ГОЛОСОВАНИЕ -->
-    <section class="section" id="vote">
-      <h2 class="section-title">🎯 ТВОЙ ПРОГНОЗ</h2>
-      <p class="section-subtitle">Как ты думаешь, когда GTA 6 появится на ПК? Введи никнейм и выбери один вариант.</p>
+    <!-- VOTING -->
+
+    <section class="section vote-section" id="vote">
+
+      <div class="section-heading">
+        <h2 class="section-title">🎯 ТВОЙ ПРОГНОЗ</h2>
+        <span class="section-tag">ТВОЙ ВЫБОР</span>
+      </div>
+
+      <p class="section-subtitle">
+        Как ты думаешь, когда GTA 6 появится на компьютерах? Введи никнейм и выбери один вариант.
+      </p>
+
       <form class="vote-form" id="vote-form">
-        <input id="nickname" type="text" placeholder="Твой никнейм (3–20 символов)" minlength="3" maxlength="20" required autocomplete="off">
+
+        <label class="input-label" for="nickname">
+          ТВОЙ НИКНЕЙМ
+        </label>
+
+        <input
+          id="nickname"
+          type="text"
+          placeholder="Например, Player123"
+          minlength="3"
+          maxlength="20"
+          required
+          autocomplete="nickname"
+        >
+
+        <div class="input-label">
+          КОГДА ВЫЙДЕТ GTA 6 НА ПК?
+        </div>
+
         <div class="options">
-          <button type="button" class="option" data-prediction="2027 — январь–март">🗓️ 2027 — январь–март</button>
-          <button type="button" class="option" data-prediction="2027 — апрель–июнь">🗓️ 2027 — апрель–июнь</button>
-          <button type="button" class="option" data-prediction="2027 — июль–декабрь">🗓️ 2027 — июль–декабрь</button>
-          <button type="button" class="option" data-prediction="2028 или позже">🗓️ 2028 или позже</button>
+
+          <button type="button" class="option" data-prediction="2027 — январь–март">
+            🗓️ 2027 — январь–март
+          </button>
+
+          <button type="button" class="option" data-prediction="2027 — апрель–июнь">
+            🗓️ 2027 — апрель–июнь
+          </button>
+
+          <button type="button" class="option" data-prediction="2027 — июль–декабрь">
+            🗓️ 2027 — июль–декабрь
+          </button>
+
+          <button type="button" class="option" data-prediction="2028 или позже">
+            🗓️ 2028 или позже
+          </button>
+
         </div>
-        <button class="main-button" id="submit-vote" type="submit">ОТПРАВИТЬ ПРОГНОЗ 🚀</button>
-        <div class="message" id="vote-message"></div>
+
+        <button class="main-button" id="submit-vote" type="submit">
+          ОТПРАВИТЬ МОЙ ПРОГНОЗ →
+        </button>
+
+        <div class="message" id="vote-message" aria-live="polite"></div>
+
+        <div class="vote-hint">
+          Твой прогноз будет сохранён в общей статистике сообщества.
+        </div>
+
       </form>
+
+      <div class="success-panel" id="success-panel" aria-live="polite">
+
+        <div class="success-icon">✓</div>
+
+        <h3>ТВОЙ ПРОГНОЗ ПРИНЯТ!</h3>
+
+        <p id="success-description">
+          Спасибо за участие! Твой голос добавлен в статистику сообщества.
+        </p>
+
+        <p style="margin-top:12px;color:#63d99a;">
+          ↓ Прокрути ниже и посмотри результаты сообщества.
+        </p>
+
+      </div>
+
     </section>
 
-    <!-- РЕЗУЛЬТАТЫ -->
+    <!-- RESULTS -->
+
+    <section class="section" id="results">
+
+      <div class="section-heading">
+        <h2 class="section-title">📊 ПРОГНОЗ СООБЩЕСТВА</h2>
+        <span class="section-tag">LIVE DATA</span>
+      </div>
+
+      <p class="section-subtitle">
+        Как распределились прогнозы участников. Проценты рассчитаны по последним загруженным записям.
+      </p>
+
+      <div id="prediction-results">
+        <div class="empty">Загружаем статистику...</div>
+      </div>
+
+      <div class="result-footnote">
+        Статистика отображает пользовательские мнения и не является официальным прогнозом Rockstar Games.
+      </div>
+
+    </section>
+
+    <!-- LEADERBOARD -->
+
     <section class="section">
-      <h2 class="section-title">📊 ПРОГНОЗ СООБЩЕСТВА</h2>
-      <p class="section-subtitle">Как распределились голоса участников.</p>
-      <div id="prediction-results"><div class="empty">Загружаем статистику...</div></div>
+
+      <div class="section-heading">
+        <h2 class="section-title">🏆 АКТИВНЫЕ УЧАСТНИКИ</h2>
+      </div>
+
+      <p class="section-subtitle">
+        Никнеймы, которые чаще всего встречаются среди последних 500 загруженных прогнозов.
+      </p>
+
+      <div class="leaderboard-list" id="leaderboard">
+        <div class="empty">Загружаем участников...</div>
+      </div>
+
     </section>
 
-    <!-- ЛИДЕРЫ -->
+    <!-- COMMUNITY -->
+
     <section class="section">
-      <h2 class="section-title">🏆 ТАБЛИЦА АКТИВНОСТИ</h2>
-      <p class="section-subtitle">Участники, которые чаще всего отправляли прогнозы.</p>
-      <div class="leaderboard-list" id="leaderboard"><div class="empty">Загружаем участников...</div></div>
+
+      <div class="section-heading">
+        <h2 class="section-title">👥 ПОСЛЕДНИЕ ПРОГНОЗЫ</h2>
+      </div>
+
+      <p class="section-subtitle">
+        Посмотри, какие даты выбирают другие игроки.
+      </p>
+
+      <div class="community-list" id="community-list">
+        <div class="empty">Загружаем прогнозы...</div>
+      </div>
+
     </section>
 
-    <!-- ПОСЛЕДНИЕ ПРОГНОЗЫ -->
-    <section class="section">
-      <h2 class="section-title">👥 ПОСЛЕДНИЕ ПРОГНОЗЫ</h2>
-      <p class="section-subtitle">Посмотри, что выбирают другие участники.</p>
-      <div class="community-list" id="community-list"><div class="empty">Загружаем прогнозы...</div></div>
+    <!-- ADVERTISEMENT -->
+
+    <section class="advert-section" id="external-platform">
+
+      <div class="advert-label">
+        ДОПОЛНИТЕЛЬНЫЕ ПРОГНОЗЫ · РЕКЛАМА
+      </div>
+
+      <h2 class="advert-title">
+        ДУМАЕШЬ, ЧТО ЗНАЕШЬ,
+        <span>ЧТО БУДЕТ ДАЛЬШЕ?</span>
+      </h2>
+
+      <p class="advert-description">
+        На отдельной площадке доступны дополнительные рынки прогнозов, связанные с GTA VI. Изучи доступные варианты, ознакомься с правилами и самостоятельно реши, интересно ли тебе это.
+      </p>
+
+      <div class="advert-features">
+
+        <div class="advert-feature">
+          <span>◈</span>
+          Дополнительные рынки
+        </div>
+
+        <div class="advert-feature">
+          <span>↗</span>
+          Внешняя площадка
+        </div>
+
+        <div class="advert-feature">
+          <span>◎</span>
+          Самостоятельный выбор
+        </div>
+
+      </div>
+
+      <a
+        class="advert-button"
+        href="https://r1wqqtz.com/betting/markets/tech-1934/gta-vi-44023?p=l923"
+        target="_blank"
+        rel="nofollow sponsored noopener noreferrer"
+      >
+        ИЗУЧИТЬ ДОПОЛНИТЕЛЬНЫЕ ПРОГНОЗЫ →
+      </a>
+
+      <p class="advert-disclaimer">
+        Реклама. Кнопка ведёт на сторонний ресурс, не связанный с GTA 6 PC PREDICTION и Rockstar Games. Внешняя площадка может предлагать ставки или другие операции на деньги. Перед использованием проверь её условия, возрастные ограничения и законность доступа в своей стране. Не участвуй, если не достиг установленного законом возраста.
+      </p>
+
     </section>
 
-    <!-- БИТВА МНЕНИЙ -->
+    <!-- BATTLE -->
+
     <section class="section" id="battle">
-      <h2 class="section-title">⚔️ БИТВА МНЕНИЙ</h2>
-      <p class="section-subtitle">Что для тебя важнее всего в GTA 6? Выбери сторону и сравни своё мнение с другими игроками!</p>
+
+      <div class="section-heading">
+        <h2 class="section-title">⚔️ БИТВА МНЕНИЙ</h2>
+        <span class="section-tag">COMMUNITY</span>
+      </div>
+
+      <p class="section-subtitle">
+        Что для тебя важнее всего в GTA 6? Выбери сторону и сравни своё мнение с другими игроками!
+      </p>
+
       <div class="battle-grid">
+
         <div class="battle-card">
-          <img class="battle-image" src="https://www.rockstargames.com/VI/_next/static/media/Vice_City_13.0iq8ff474tsdx.jpg?akim=1&imdensity=1&imwidth=3840" alt="Вайс-Сити из GTA 6" loading="lazy">
-          <h3>🏙️ Графика и реализм</h3>
-          <p>Огромный открытый мир, красивые пейзажи, реалистичные детали и атмосфера города.</p>
-          <button type="button" data-choice="graphics" class="battle-vote">Я ЗА ГРАФИКУ</button>
+
+          <img
+            class="battle-image"
+            src="https://www.rockstargames.com/VI/_next/static/media/Vice_City_13.0iq8ff474tsdx.jpg?akim=1&imdensity=1&imwidth=3840"
+            alt="Вайс-Сити из GTA 6"
+            loading="lazy"
+          >
+
+          <h3>🏙️ ГРАФИКА И РЕАЛИЗМ</h3>
+
+          <p>
+            Огромный открытый мир, красивые пейзажи, реалистичные детали и атмосфера города.
+          </p>
+
+          <button type="button" data-choice="graphics" class="battle-vote">
+            Я ЗА ГРАФИКУ
+          </button>
+
         </div>
+
         <div class="battle-card">
-          <img class="battle-image" src="https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_14.10e7v.06pcm_t.jpg?akim=1&imdensity=1&imwidth=3840" alt="Джейсон и Люсия из GTA 6" loading="lazy">
-          <h3>🎬 Сюжет и персонажи</h3>
-          <p>Интересная история, запоминающиеся герои и захватывающие события.</p>
-          <button type="button" data-choice="story" class="battle-vote">Я ЗА СЮЖЕТ</button>
+
+          <img
+            class="battle-image"
+            src="https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_14.10e7v.06pcm_t.jpg?akim=1&imdensity=1&imwidth=3840"
+            alt="Джейсон и Люсия из GTA 6"
+            loading="lazy"
+          >
+
+          <h3>🎬 СЮЖЕТ И ПЕРСОНАЖИ</h3>
+
+          <p>
+            Интересная история, запоминающиеся герои и захватывающие события.
+          </p>
+
+          <button type="button" data-choice="story" class="battle-vote">
+            Я ЗА СЮЖЕТ
+          </button>
+
         </div>
+
       </div>
-      <div class="message" id="battle-message" style="margin-top:15px"></div>
+
+      <div class="message" id="battle-message" style="margin-top:16px;" aria-live="polite"></div>
+
       <div class="battle-results">
+
         <h3>📊 РЕЗУЛЬТАТЫ БИТВЫ</h3>
+
         <div class="result-row">
-          <div class="result-label"><span>🏙️ Графика и реализм</span><span id="graphics-percent">0%</span></div>
-          <div class="bar"><div class="bar-fill" id="graphics-bar"></div></div>
+
+          <div class="result-label">
+            <span>🏙️ Графика и реализм</span>
+            <span id="graphics-percent">0%</span>
+          </div>
+
+          <div class="bar">
+            <div class="bar-fill" id="graphics-bar"></div>
+          </div>
+
         </div>
+
         <div class="result-row">
-          <div class="result-label"><span>🎬 Сюжет и персонажи</span><span id="story-percent">0%</span></div>
-          <div class="bar"><div class="bar-fill" id="story-bar"></div></div>
+
+          <div class="result-label">
+            <span>🎬 Сюжет и персонажи</span>
+            <span id="story-percent">0%</span>
+          </div>
+
+          <div class="bar">
+            <div class="bar-fill" id="story-bar"></div>
+          </div>
+
         </div>
-        <div class="timer-note">Всего голосов: <strong id="battle-total">0</strong></div>
+
+        <div class="timer-note">
+          Всего голосов: <strong id="battle-total">0</strong>
+        </div>
+
       </div>
+
     </section>
 
-    <!-- ИНФОРМАЦИЯ -->
+    <!-- ABOUT -->
+
     <section class="section">
+
       <h2 class="section-title">ℹ️ О ПРОЕКТЕ</h2>
+
       <div class="info-box">
-        GTA 6 PC PREDICTION — фанатский проект для сбора прогнозов и мнений сообщества о возможном выходе GTA 6 на ПК.
+        GTA 6 PC PREDICTION — независимый фанатский проект, созданный для сбора прогнозов и мнений сообщества о возможной дате выхода GTA VI на ПК.
+
         <br><br>
-        Это неофициальный сайт, не связанный с Rockstar Games. Все прогнозы являются мнениями участников, а не подтверждённой информацией.
+
+        Проект не связан с Rockstar Games, Take-Two Interactive или другими правообладателями GTA.
+
+        <br><br>
+
+        Все даты, представленные на сайте, являются предположениями участников. Голосование не отражает официальную информацию о релизе игры.
       </div>
+
     </section>
 
-    <!-- РЕКЛАМА СНИЗУ -->
-    <a class="promo" href="https://r1wqqtz.com/betting/markets/tech-1934/gta-vi-44023?p=l923" target="_blank" rel="noopener noreferrer">
-      <strong>🔥 ЕЩЁ БОЛЬШЕ ПРОГНОЗОВ И ГОЛОСОВАНИЙ 👇</strong>
-      <small>Загляни на дополнительную площадку сообщества!</small>
-      <br>
-      <span class="promo-button">🎁 ПОЛУЧИТЬ БОНУС →</span>
-    </a>
   </main>
 
-  <footer>GTA 6 PC PREDICTION © 2026<br>Неофициальный фанатский проект</footer>
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container">
+
+      <div style="color:#d2a844;font-weight:900;letter-spacing:1px;margin-bottom:8px;">
+        GTA 6 PC PREDICTION
+      </div>
+
+      Фанатский проект · © 2026
+
+      <br>
+
+      Неофициальный ресурс. Не связан с Rockstar Games.
+
+      <br><br>
+
+      <a href="#vote">Голосование</a>
+      &nbsp;·&nbsp;
+      <a href="#results">Результаты</a>
+      &nbsp;·&nbsp;
+      <a href="#battle">Битва мнений</a>
+
+    </div>
+  </footer>
 
   <script>
-    // ПОДКЛЮЧЕНИЕ SUPABASE
+
+    // ==========================================
+    // 1. SUPABASE
+    // ==========================================
+
     const SUPABASE_URL = "https://wxuswpodxjpzllomycpt.supabase.co";
+
     const SUPABASE_KEY = "sb_publishable_OvqvtwvbxflVrAAGjPO82A_vpUDeH7s";
+
     const REDIRECT_URL = "https://r1wqqtz.com/betting/markets/tech-1934/gta-vi-44023?p=l923";
 
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
 
     const predictionOptions = [
       "2027 — январь–март",
@@ -331,9 +1471,14 @@
 
     let selectedPrediction = null;
 
-    // БЕЗОПАСНОЕ ОТОБРАЖЕНИЕ ТЕКСТА
+    // ==========================================
+    // 2. БЕЗОПАСНОЕ ОТОБРАЖЕНИЕ ТЕКСТА
+    // ==========================================
+
     function escapeHTML(value) {
+
       return String(value).replace(/[&<>"']/g, function(char) {
+
         return {
           "&": "&amp;",
           "<": "&lt;",
@@ -341,42 +1486,85 @@
           '"': "&quot;",
           "'": "&#039;"
         }[char];
+
       });
+
     }
 
-    // ВЫБОР ПРОГНОЗА
+    // ==========================================
+    // 3. ВЫБОР ПРОГНОЗА
+    // ==========================================
+
     document.querySelectorAll(".option").forEach(button => {
+
       button.addEventListener("click", () => {
-        document.querySelectorAll(".option").forEach(item => item.classList.remove("selected"));
+
+        document.querySelectorAll(".option").forEach(item => {
+          item.classList.remove("selected");
+        });
+
         button.classList.add("selected");
+
         selectedPrediction = button.dataset.prediction;
+
+        document.getElementById("vote-message").textContent = "";
+
       });
+
     });
 
-    // ОТПРАВКА ПРОГНОЗА И ПЕРЕХОД ПОСЛЕ УСПЕШНОГО СОХРАНЕНИЯ
+    // ==========================================
+    // 4. ОТПРАВКА ПРОГНОЗА
+    // ==========================================
+
     document.getElementById("vote-form").addEventListener("submit", async event => {
+
       event.preventDefault();
 
       const nicknameInput = document.getElementById("nickname");
+
       const message = document.getElementById("vote-message");
+
       const submitButton = document.getElementById("submit-vote");
+
+      const successPanel = document.getElementById("success-panel");
+
       const nickname = nicknameInput.value.trim();
 
       if (nickname.length < 3 || nickname.length > 20) {
+
         message.textContent = "Никнейм должен содержать от 3 до 20 символов.";
+
         return;
+
       }
 
       if (!selectedPrediction) {
-        message.textContent = "Сначала выбери дату!";
+
+        message.textContent = "Сначала выбери дату выхода GTA 6!";
+
         return;
+
+      }
+
+      if (!/^[\p{L}\p{N}_ -]+$/u.test(nickname)) {
+
+        message.textContent = "Используй буквы, цифры, пробелы или нижнее подчёркивание.";
+
+        return;
+
       }
 
       submitButton.disabled = true;
-      submitButton.textContent = "ОТПРАВКА...";
+
+      submitButton.textContent = "СОХРАНЯЕМ ТВОЙ ПРОГНОЗ...";
+
       message.textContent = "";
 
+      successPanel.classList.remove("show");
+
       try {
+
         const { error } = await db
           .from("predictions")
           .insert([{
@@ -386,26 +1574,80 @@
 
         if (error) throw error;
 
-        message.textContent = "✅ Твой прогноз успешно добавлен! Перенаправляем...";
-        window.location.href = REDIRECT_URL;
-        return;
+        // УСПЕШНОЕ СОХРАНЕНИЕ
+
+        document.getElementById("success-description").textContent =
+          nickname + ", твой прогноз «" + selectedPrediction +
+          "» успешно добавлен в статистику сообщества.";
+
+        successPanel.classList.add("show");
+
+        message.textContent = "";
+
+        // Обновляем статистику
+
+        await loadResults();
+
+        // Показываем подтверждение и результаты
+
+        successPanel.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+
+        // НИКАКОГО АВТОМАТИЧЕСКОГО РЕДИРЕКТА.
+        // Пользователь сам решает, переходить ли на рекламную площадку.
 
       } catch (error) {
-        console.error(error);
-        message.textContent = "Не удалось отправить прогноз. Попробуй ещё раз.";
+
+        console.error("Ошибка отправки прогноза:", error);
+
+        message.textContent =
+          "Не удалось сохранить прогноз. Проверь соединение и попробуй ещё раз.";
+
       } finally {
+
         submitButton.disabled = false;
-        submitButton.textContent = "ОТПРАВИТЬ ПРОГНОЗ 🚀";
+
+        submitButton.textContent = "ОТПРАВИТЬ МОЙ ПРОГНОЗ →";
+
       }
+
     });
 
-    // ЗАГРУЗКА СТАТИСТИКИ ПРОГНОЗОВ
+    // ==========================================
+    // 5. ЗАГРУЗКА СТАТИСТИКИ ПРОГНОЗОВ
+    // ==========================================
+
     async function loadResults() {
-      const resultsContainer = document.getElementById("prediction-results");
-      const communityContainer = document.getElementById("community-list");
-      const leaderboardContainer = document.getElementById("leaderboard");
+
+      const resultsContainer =
+        document.getElementById("prediction-results");
+
+      const communityContainer =
+        document.getElementById("community-list");
+
+      const leaderboardContainer =
+        document.getElementById("leaderboard");
 
       try {
+
+        // Получаем точное общее количество записей
+
+        const { count, error: countError } = await db
+          .from("predictions")
+          .select("*", {
+            count: "exact",
+            head: true
+          });
+
+        if (countError) throw countError;
+
+        document.getElementById("total-votes").textContent =
+          Number(count || 0).toLocaleString("ru-RU");
+
+        // Загружаем последние 500 прогнозов
+
         const { data, error } = await db
           .from("predictions")
           .select("nickname,prediction,created_at")
@@ -415,168 +1657,390 @@
         if (error) throw error;
 
         const predictions = data || [];
+
         const total = predictions.length;
-        document.getElementById("total-votes").textContent = total;
+
+        // РАСПРЕДЕЛЕНИЕ ПРОГНОЗОВ
 
         const counts = {};
-        predictionOptions.forEach(option => { counts[option] = 0; });
+
+        predictionOptions.forEach(option => {
+          counts[option] = 0;
+        });
+
         predictions.forEach(item => {
-          if (counts[item.prediction] !== undefined) counts[item.prediction]++;
+
+          if (counts[item.prediction] !== undefined) {
+            counts[item.prediction]++;
+          }
+
         });
 
         if (total === 0) {
-          resultsContainer.innerHTML = '<div class="empty">Пока нет прогнозов. Стань первым!</div>';
+
+          resultsContainer.innerHTML =
+            '<div class="empty">Пока нет прогнозов. Стань первым участником!</div>';
+
         } else {
+
           resultsContainer.innerHTML = predictionOptions.map(option => {
+
             const count = counts[option] || 0;
+
             const percent = Math.round(count / total * 100);
+
             return `
               <div class="result-row">
+
                 <div class="result-label">
+
                   <span>${escapeHTML(option)}</span>
+
                   <span>${percent}% (${count})</span>
+
                 </div>
-                <div class="bar"><div class="bar-fill" style="width:${percent}%"></div></div>
+
+                <div class="bar">
+
+                  <div
+                    class="bar-fill"
+                    style="width:${percent}%"
+                  ></div>
+
+                </div>
+
               </div>
             `;
+
           }).join("");
+
         }
 
         // ПОСЛЕДНИЕ ПРОГНОЗЫ
+
         if (predictions.length === 0) {
-          communityContainer.innerHTML = '<div class="empty">Пока никто не проголосовал.</div>';
+
+          communityContainer.innerHTML =
+            '<div class="empty">Пока никто не проголосовал.</div>';
+
         } else {
-          communityContainer.innerHTML = predictions.slice(0, 6).map(item => `
-            <div class="community-item">
-              <strong>${escapeHTML(item.nickname)}</strong>
-              <span>${escapeHTML(item.prediction)}</span>
-            </div>
-          `).join("");
+
+          communityContainer.innerHTML =
+            predictions.slice(0, 7).map(item => {
+
+              return `
+                <div class="community-item">
+
+                  <strong>${escapeHTML(item.nickname)}</strong>
+
+                  <span>${escapeHTML(item.prediction)}</span>
+
+                </div>
+              `;
+
+            }).join("");
+
         }
 
         // ТАБЛИЦА АКТИВНОСТИ
+
         const leaderboard = {};
+
         predictions.forEach(item => {
+
           const nickname = item.nickname;
-          leaderboard[nickname] = (leaderboard[nickname] || 0) + 1;
+
+          leaderboard[nickname] =
+            (leaderboard[nickname] || 0) + 1;
+
         });
 
-        const leaders = Object.entries(leaderboard).sort((a, b) => b[1] - a[1]).slice(0, 10);
-        document.getElementById("leader-total").textContent = Object.keys(leaderboard).length;
+        const leaders = Object.entries(leaderboard)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 10);
+
+        document.getElementById("leader-total").textContent =
+          Object.keys(leaderboard).length;
 
         if (leaders.length === 0) {
-          leaderboardContainer.innerHTML = '<div class="empty">Пока нет участников.</div>';
+
+          leaderboardContainer.innerHTML =
+            '<div class="empty">Пока нет участников.</div>';
+
         } else {
-          leaderboardContainer.innerHTML = leaders.map((item, index) => `
-            <div class="leader-item">
-              <span>${index + 1}. <strong>${escapeHTML(item[0])}</strong></span>
-              <span>${item[1]} прогноз(ов)</span>
-            </div>
-          `).join("");
+
+          leaderboardContainer.innerHTML =
+            leaders.map((item, index) => {
+
+              return `
+                <div class="leader-item">
+
+                  <span>
+                    ${index + 1}. <strong>${escapeHTML(item[0])}</strong>
+                  </span>
+
+                  <span>${item[1]} прогноз(ов)</span>
+
+                </div>
+              `;
+
+            }).join("");
+
         }
 
       } catch (error) {
+
         console.error("Ошибка загрузки прогнозов:", error);
-        resultsContainer.innerHTML = '<div class="empty">Не удалось загрузить статистику.</div>';
-        communityContainer.innerHTML = '<div class="empty">Не удалось загрузить прогнозы.</div>';
-        leaderboardContainer.innerHTML = '<div class="empty">Не удалось загрузить таблицу.</div>';
+
+        resultsContainer.innerHTML =
+          '<div class="empty">Не удалось загрузить статистику.</div>';
+
+        communityContainer.innerHTML =
+          '<div class="empty">Не удалось загрузить прогнозы.</div>';
+
+        leaderboardContainer.innerHTML =
+          '<div class="empty">Не удалось загрузить участников.</div>';
+
+        document.getElementById("total-votes").textContent = "—";
+
+        document.getElementById("leader-total").textContent = "—";
+
       }
+
     }
 
-    // БИТВА МНЕНИЙ
+    // ==========================================
+    // 6. РЕЗУЛЬТАТЫ БИТВЫ МНЕНИЙ
+    // ==========================================
+
     async function loadOpinionResults() {
+
       try {
-        const { data, error } = await db.from("opinion_votes").select("choice");
+
+        const { data, error } = await db
+          .from("opinion_votes")
+          .select("choice");
+
         if (error) throw error;
 
         const votes = data || [];
-        const graphics = votes.filter(v => v.choice === "graphics").length;
-        const story = votes.filter(v => v.choice === "story").length;
-        const total = votes.length;
 
-        const graphicsPercent = total ? Math.round(graphics / total * 100) : 0;
-        const storyPercent = total ? 100 - graphicsPercent : 0;
+        const graphics = votes.filter(
+          vote => vote.choice === "graphics"
+        ).length;
 
-        document.getElementById("graphics-percent").textContent = graphicsPercent + "%";
-        document.getElementById("story-percent").textContent = storyPercent + "%";
-        document.getElementById("graphics-bar").style.width = graphicsPercent + "%";
-        document.getElementById("story-bar").style.width = storyPercent + "%";
-        document.getElementById("battle-total").textContent = total;
-        document.getElementById("opinion-total").textContent = total;
+        const story = votes.filter(
+          vote => vote.choice === "story"
+        ).length;
+
+        const total = graphics + story;
+
+        const graphicsPercent = total
+          ? Math.round(graphics / total * 100)
+          : 0;
+
+        const storyPercent = total
+          ? 100 - graphicsPercent
+          : 0;
+
+        document.getElementById("graphics-percent").textContent =
+          graphicsPercent + "%";
+
+        document.getElementById("story-percent").textContent =
+          storyPercent + "%";
+
+        document.getElementById("graphics-bar").style.width =
+          graphicsPercent + "%";
+
+        document.getElementById("story-bar").style.width =
+          storyPercent + "%";
+
+        document.getElementById("battle-total").textContent =
+          total.toLocaleString("ru-RU");
+
+        document.getElementById("opinion-total").textContent =
+          total.toLocaleString("ru-RU");
 
       } catch (error) {
+
         console.error("Ошибка загрузки битвы мнений:", error);
-        document.getElementById("battle-message").textContent = "Не удалось загрузить результаты голосования.";
+
+        document.getElementById("battle-message").textContent =
+          "Не удалось загрузить результаты голосования.";
+
       }
+
     }
 
-    // ГОЛОСОВАНИЕ В БИТВЕ МНЕНИЙ
-    async function castOpinion(choice) {
-      const message = document.getElementById("battle-message");
-      const buttons = document.querySelectorAll(".battle-vote");
+    // ==========================================
+    // 7. ГОЛОСОВАНИЕ В БИТВЕ МНЕНИЙ
+    // ==========================================
 
-      if (localStorage.getItem("gta6_opinion_voted") === "yes") {
-        message.textContent = "Ты уже голосовал в этой битве. Спасибо за участие!";
+    async function castOpinion(choice) {
+
+      const message =
+        document.getElementById("battle-message");
+
+      const buttons =
+        document.querySelectorAll(".battle-vote");
+
+      if (!["graphics", "story"].includes(choice)) {
         return;
       }
 
-      if (!["graphics", "story"].includes(choice)) return;
+      if (localStorage.getItem("gta6_opinion_voted") === "yes") {
 
-      buttons.forEach(button => button.disabled = true);
+        message.textContent =
+          "Ты уже голосовал в этой битве. Спасибо за участие!";
+
+        return;
+
+      }
+
+      buttons.forEach(button => {
+        button.disabled = true;
+      });
+
       message.textContent = "Отправляем твой голос...";
 
       try {
-        const { error } = await db.from("opinion_votes").insert([{ choice: choice }]);
+
+        const { error } = await db
+          .from("opinion_votes")
+          .insert([{
+            choice: choice
+          }]);
+
         if (error) throw error;
 
         localStorage.setItem("gta6_opinion_voted", "yes");
-        message.textContent = "✅ Твой голос учтён! Спасибо за участие.";
+
+        message.textContent =
+          "✓ Твой голос учтён! Спасибо за участие.";
+
+        buttons.forEach(button => {
+          button.textContent = "ТВОЙ ГОЛОС УЧТЁН ✓";
+          button.disabled = true;
+        });
+
         await loadOpinionResults();
 
       } catch (error) {
-        console.error(error);
-        message.textContent = "Не удалось отправить голос. Попробуй ещё раз.";
-      } finally {
-        buttons.forEach(button => button.disabled = false);
+
+        console.error("Ошибка голосования:", error);
+
+        message.textContent =
+          "Не удалось отправить голос. Попробуй ещё раз.";
+
+        buttons.forEach(button => {
+          button.disabled = false;
+        });
+
       }
+
     }
 
     document.querySelectorAll(".battle-vote").forEach(button => {
-      button.addEventListener("click", () => castOpinion(button.dataset.choice));
+
+      button.addEventListener("click", () => {
+
+        castOpinion(button.dataset.choice);
+
+      });
+
     });
 
-    // ТАЙМЕР ДО УСЛОВНОЙ ДАТЫ
+    // Восстановление состояния битвы после перезагрузки
+
+    if (localStorage.getItem("gta6_opinion_voted") === "yes") {
+
+      document.querySelectorAll(".battle-vote").forEach(button => {
+
+        button.textContent = "ГОЛОС УЖЕ УЧТЁН ✓";
+
+        button.disabled = true;
+
+      });
+
+      document.getElementById("battle-message").textContent =
+        "Ты уже участвовал в этой битве. Спасибо!";
+
+    }
+
+    // ==========================================
+    // 8. ТАЙМЕР
+    // ==========================================
+
     function updateTimer() {
+
+      // 10 декабря 2026 года, локальное время браузера
+
       const targetDate = new Date(2026, 11, 10, 0, 0, 0);
+
       const now = new Date();
+
       const difference = targetDate.getTime() - now.getTime();
 
       if (difference <= 0) {
+
         document.getElementById("days").textContent = "00";
+
         document.getElementById("hours").textContent = "00";
+
         document.getElementById("minutes").textContent = "00";
+
         document.getElementById("seconds").textContent = "00";
+
         document.getElementById("timer-note").textContent =
           "Условная дата наступила. Это не означает, что GTA 6 вышла на ПК.";
+
         return;
+
       }
 
-      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((difference / (1000 * 60)) % 60);
-      const seconds = Math.floor((difference / 1000) % 60);
+      const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+      );
 
-      document.getElementById("days").textContent = String(days).padStart(2, "0");
-      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+      const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+      );
+
+      const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+      );
+
+      const seconds = Math.floor(
+        (difference / 1000) % 60
+      );
+
+      document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
+
+      document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+      document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+      document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+
     }
 
-    // ЗАПУСК
+    // ==========================================
+    // 9. ЗАПУСК
+    // ==========================================
+
     updateTimer();
+
     setInterval(updateTimer, 1000);
+
     loadResults();
+
     loadOpinionResults();
+
   </script>
+
 </body>
 </html>
