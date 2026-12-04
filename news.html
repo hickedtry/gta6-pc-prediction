@@ -80,18 +80,67 @@ h1 span{color:var(--gold);text-shadow:0 0 36px rgba(245,196,81,.18)}
 footer{text-align:center;color:#777;padding:35px 0;border-top:1px solid var(--line);margin-top:60px;font-size:10px;line-height:1.8}
 @media(max-width:700px){header .wrap{padding:13px 0;justify-content:center}nav{width:100%;justify-content:center;gap:15px;flex-wrap:wrap;font-size:9px}.hero{padding:68px 8px 36px}h1{letter-spacing:-1.6px}.highlights{gap:7px}.highlight{padding:12px 7px}.highlight strong{font-size:16px}.highlight span{font-size:8px}.section-head{align-items:start;flex-direction:column;gap:5px}.section-head h2{font-size:22px}#list{grid-template-columns:1fr}.card{min-height:225px;padding:21px}.tools{flex-direction:column}.tools select{width:100%}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* GTA6PC COMMUNITY — Vice City editorial refresh */
+:root{--gold:#ffcc72;--gold2:#ffe6a6;--bg:#080910;--panel:#151321;--muted:#aaa8b8;--line:rgba(255,92,168,.2);--pink:#ff5ca8;--cyan:#54d9f4;--purple:#9275ff}
+body{
+ background:
+ radial-gradient(ellipse at 80% 0%,rgba(255,92,168,.17),transparent 36%),
+ radial-gradient(ellipse at 4% 28%,rgba(84,217,244,.12),transparent 31%),
+ linear-gradient(180deg,#0b0b17,#080910 55%,#090a12);
+}
+header{background:rgba(8,9,16,.88)!important;border-bottom:1px solid rgba(255,92,168,.2)!important}
+.brand-copy small{color:#ff83bd!important;letter-spacing:1.9px!important}
+.brand-lockup img{border-color:rgba(255,92,168,.72)!important;box-shadow:0 0 24px rgba(255,92,168,.2),0 0 34px rgba(84,217,244,.1)!important}
+nav a:hover{color:var(--pink)!important}
+.hero{padding-top:76px!important;overflow:hidden}
+.hero:before{color:rgba(255,92,168,.045)!important;text-shadow:0 0 65px rgba(84,217,244,.08)}
+.hero:after{
+ content:"";display:block;width:min(620px,85%);height:250px;margin:34px auto 0;border-radius:18px;
+ border:1px solid rgba(255,92,168,.28);
+ background:
+ linear-gradient(180deg,rgba(7,8,16,.05),rgba(7,8,16,.55)),
+ radial-gradient(ellipse at 18% 82%,rgba(255,92,168,.48),transparent 30%),
+ radial-gradient(ellipse at 80% 25%,rgba(84,217,244,.38),transparent 32%),
+ linear-gradient(135deg,#21152c 0%,#351a3b 35%,#101b35 70%,#09101b 100%);
+ box-shadow:0 24px 70px rgba(0,0,0,.34),0 0 45px rgba(255,92,168,.08);
+}
+.tag{color:#ff9ac9!important;border-color:rgba(255,92,168,.34)!important;background:rgba(255,92,168,.07)!important}
+.tag:before{background:var(--pink)!important;box-shadow:0 0 12px var(--pink)!important}
+h1 span{color:#ff83bd!important;text-shadow:0 0 36px rgba(255,92,168,.22)!important}
+.highlight,.card,.article,.tools{border-color:rgba(255,92,168,.19)!important}
+.highlight{background:linear-gradient(135deg,rgba(255,92,168,.08),rgba(84,217,244,.035))!important}
+.highlight strong,.card time,.meta{color:#ff91c4!important}
+.card{
+ background:linear-gradient(145deg,rgba(27,22,39,.98),rgba(13,15,27,.98))!important;
+ box-shadow:0 16px 42px rgba(0,0,0,.22)!important;
+}
+.card:before{background:radial-gradient(circle,rgba(255,92,168,.17),transparent 68%)!important}
+.card:after{background:linear-gradient(180deg,transparent,var(--pink),var(--cyan),transparent)!important}
+.card:hover{border-color:rgba(84,217,244,.48)!important;box-shadow:0 20px 50px rgba(0,0,0,.34),0 0 28px rgba(255,92,168,.08)!important}
+.card-label{border-color:rgba(84,217,244,.24)!important;background:rgba(84,217,244,.07)!important;color:#8ceaff!important}
+.card .read{color:#ff91c4!important}
+.card .source a{color:#8ceaff!important}
+.tools{background:rgba(18,16,30,.86)!important}
+.tools input,.tools select{background:#0b0c16!important}
+.article{background:linear-gradient(145deg,rgba(27,22,39,.98),rgba(13,15,27,.98))!important}
+.article .lead{border-left-color:var(--pink)!important;background:rgba(255,92,168,.055)!important}
+.back{color:#ff91c4!important}
+footer{border-color:rgba(255,92,168,.18)!important}
+@media(max-width:700px){.hero:after{height:170px;margin-top:24px}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<a class="brand-lockup" href="/" aria-label="GTA6PC Community Project — главная"><img src="/assets/gta6pc-logo-192.png" alt="Логотип GTA6PC" width="42" height="42"><span class="brand-copy"><strong>GTA6PC</strong><small>COMMUNITY PROJECT</small></span></a>
+<a class="brand-lockup" href="/" aria-label="GTA6PC COMMUNITY — главная"><img src="/assets/gta6pc-logo-192.png" alt="Логотип GTA6PC" width="42" height="42"><span class="brand-copy"><strong>GTA6PC</strong><small>COMMUNITY</small></span></a>
 <nav><a href="/">Главная</a><a href="/release-pc.html">Выход на ПК</a><a href="/news.html">Новости</a><a href="/#vote">Голосование</a></nav>
 </div></header>
 <main class="wrap">
 <section class="hero">
-<span class="tag">GTA6PC · НОВОСТИ И ОБНОВЛЕНИЯ</span>
+<span class="tag">VICE CITY · НОВОСТИ И ОБНОВЛЕНИЯ</span>
 <h1>МИР GTA 6.<br><span>САМЫЕ ВАЖНЫЕ НОВОСТИ</span></h1>
-<p class="lead">Официальные анонсы Rockstar, важные обновления и аналитика сообщества. Отделяем подтверждённые факты от слухов и указываем первоисточники.</p>
+<p class="lead">Пульс Вайс-Сити: официальные анонсы Rockstar, важные обновления и аналитика сообщества. Отделяем подтверждённые факты от слухов и указываем первоисточники.</p>
 <div class="hero-rule"></div>
 </section>
 <section class="highlights" aria-label="О разделе новостей">
@@ -105,14 +154,14 @@ footer{text-align:center;color:#777;padding:35px 0;border-top:1px solid var(--li
 <section id="article" hidden></section>
 <a class="back" href="/">← На главную и к прогнозам</a>
 </main>
-<footer><div class="wrap">GTA6PC — независимый фанатский проект. Не связан с Rockstar Games или Take-Two Interactive.<br>Все даты выхода и прогнозы, не подтверждённые Rockstar Games, обозначаются как неподтверждённая информация.</div></footer>
+<footer><div class="wrap">GTA6PC COMMUNITY — независимый фанатский проект. Не связан с Rockstar Games или Take-Two Interactive.<br>Все даты выхода и прогнозы, не подтверждённые Rockstar Games, обозначаются как неподтверждённая информация.</div></footer>
 <script>
 (()=>{const db=supabase.createClient("https://wxuswpodxjpzllomycpt.supabase.co","sb_publishable_OvqvtwvbxflVrAAGjPO82A_vpUDeH7s");
 const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let rows=[];const dt=s=>s?new Date(s).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"}):"";
 function render(){let q=$("q").value.toLowerCase(),sort=$("sort").value;let a=rows.filter(x=>(x.title+" "+x.excerpt+" "+x.body).toLowerCase().includes(q)).sort((x,y)=>sort==="desc"?new Date(y.published_at)-new Date(x.published_at):new Date(x.published_at)-new Date(y.published_at));
 $("list").innerHTML=a.length?a.map(x=>`<article class="card"><div class="card-top"><time>${dt(x.published_at)}</time><span class="card-label">GTA 6 · UPDATE</span></div><h2>${esc(x.title)}</h2><p>${esc(x.excerpt)}</p>${x.source_url?`<div class="source">Первоисточник: <a href="${esc(x.source_url)}" target="_blank" rel="noopener noreferrer">открыть ↗</a></div>`:""}<a class="read" href="/news/${encodeURIComponent(x.slug)}/"><span>ЧИТАТЬ НОВОСТЬ</span><span>→</span></a></article>`).join(""):'<div class="empty">По этому запросу новостей нет. Попробуй изменить поисковую фразу.</div>';}
-function openArticle(slug){let x=rows.find(n=>n.slug===slug);if(!x)return;$("list").hidden=true;document.querySelector(".tools").hidden=true;document.querySelector(".section-head").hidden=true;document.querySelector(".highlights").hidden=true;$("article").hidden=false;$("article").innerHTML=`<article class="article"><div class="meta">${dt(x.published_at)} · GTA6PC</div><h2>${esc(x.title)}</h2><p class="lead">${esc(x.excerpt)}</p><div class="body">${esc(x.body).replace(/\n/g,"<br>")}</div>${x.source_url?`<p>Первоисточник: <a href="${esc(x.source_url)}" target="_blank" rel="noopener noreferrer">открыть источник ↗</a></p>`:""}<a class="back" href="/news.html">← Ко всем новостям</a></article>`;document.title=x.title+" — GTA6PC";}
+function openArticle(slug){let x=rows.find(n=>n.slug===slug);if(!x)return;$("list").hidden=true;document.querySelector(".tools").hidden=true;document.querySelector(".section-head").hidden=true;document.querySelector(".highlights").hidden=true;$("article").hidden=false;$("article").innerHTML=`<article class="article"><div class="meta">${dt(x.published_at)} · GTA6PC COMMUNITY</div><h2>${esc(x.title)}</h2><p class="lead">${esc(x.excerpt)}</p><div class="body">${esc(x.body).replace(/\n/g,"<br>")}</div>${x.source_url?`<p>Первоисточник: <a href="${esc(x.source_url)}" target="_blank" rel="noopener noreferrer">открыть источник ↗</a></p>`:""}<a class="back" href="/news.html">← Ко всем новостям</a></article>`;document.title=x.title+" — GTA6PC";}
 async function init(){try{let r=await db.from("news").select("slug,title,excerpt,body,source_url,published_at").eq("is_published",true).order("published_at",{ascending:false}).limit(100);if(r.error)throw r.error;rows=r.data||[];render();if(location.hash)openArticle(decodeURIComponent(location.hash.slice(1)));}catch(e){console.error(e);$("list").innerHTML='<div class="empty">Не удалось загрузить новости. Обнови страницу чуть позже.</div>';}}
 $("q").oninput=render;$("sort").onchange=render;window.onhashchange=()=>{if(location.hash)openArticle(decodeURIComponent(location.hash.slice(1)));else{$("article").hidden=true;$("list").hidden=false;document.querySelector(".tools").hidden=false;document.querySelector(".section-head").hidden=false;document.querySelector(".highlights").hidden=false;}};init();})();
 </script>
