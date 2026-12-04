@@ -12,7 +12,7 @@
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:site_name" content="GTA 6 PC Prediction">
+  <meta property="og:site_name" content="GTA6PC COMMUNITY">
   <meta property="og:title" content="Когда GTA 6 выйдет на ПК? — прогнозы сообщества">
   <meta property="og:description" content="Голосуй за предполагаемую дату выхода GTA 6 на ПК и сравни свой прогноз с мнением игроков.">
   <meta property="og:url" content="https://gta6pc.tech/">
@@ -25,7 +25,7 @@
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "GTA 6 PC Prediction",
+    "name": "GTA6PC COMMUNITY",
     "url": "https://gta6pc.tech/",
     "inLanguage": "ru",
     "description": "Независимый фанатский проект с прогнозами сообщества о возможной дате выхода GTA VI на ПК."
@@ -124,6 +124,20 @@
       margin-right: 7px;
     }
 
+
+    .hero { position:relative; isolation:isolate; overflow:hidden; }
+    .hero:before{
+      content:"VICE CITY";position:absolute;z-index:-1;left:50%;top:12px;
+      transform:translateX(-50%);white-space:nowrap;
+      font-size:clamp(72px,18vw,190px);font-weight:1000;letter-spacing:-.08em;
+      color:rgba(255,92,168,.055);text-shadow:0 0 55px rgba(84,217,244,.06);
+      pointer-events:none
+    }
+    .hero:after{
+      content:"";display:block;width:min(520px,82%);height:2px;margin:28px auto 0;
+      background:linear-gradient(90deg,transparent,#ff5ca8,#54d9f4,transparent);
+      box-shadow:0 0 22px rgba(255,92,168,.35)
+    }
     .hero {
       text-align: center;
       padding: 76px 0 38px;
@@ -793,6 +807,68 @@
     .news-card p{font-size:11px;line-height:1.7;color:#999}
     .news-card .read-more{font-size:10px;color:var(--gold);font-weight:900;margin-top:auto}
     @media(max-width:700px){.news-grid{grid-template-columns:1fr}.share-panel{padding:17px}.history-panel{padding:12px}.history-chart{gap:4px}}
+  
+/* GTA6PC COMMUNITY — Vice City visual refresh */
+:root{
+  --gold:#ffcc72;
+  --gold2:#ffe6a6;
+  --bg:#080910;
+  --muted:#a9a7b5;
+  --line:rgba(255,111,173,.22);
+  --green:#63d99a;
+  --vc-pink:#ff5ca8;
+  --vc-cyan:#54d9f4;
+  --vc-purple:#9275ff;
+}
+body{
+  background:
+    radial-gradient(ellipse at 82% 4%,rgba(255,92,168,.16),transparent 34%),
+    radial-gradient(ellipse at 8% 18%,rgba(84,217,244,.12),transparent 30%),
+    linear-gradient(180deg,#0b0b17 0%,#080910 48%,#090a12 100%);
+}
+.topbar, header{
+  background:rgba(8,9,16,.88)!important;
+  border-bottom:1px solid rgba(255,92,168,.2)!important;
+  box-shadow:0 10px 40px rgba(0,0,0,.2);
+}
+.brand-copy small{color:#ff83bd!important;letter-spacing:1.9px!important}
+.brand-lockup img{
+  border-color:rgba(255,92,168,.72)!important;
+  box-shadow:0 0 24px rgba(255,92,168,.2),0 0 34px rgba(84,217,244,.10)!important;
+}
+.topnav a:hover,.topnav a[aria-current="page"],nav a:hover{color:var(--vc-pink)!important}
+.btn,.submit{
+  background:linear-gradient(105deg,#ff5ca8 0%,#ffb36b 52%,#ffe39a 100%)!important;
+  box-shadow:0 8px 26px rgba(255,92,168,.16);
+}
+.outline:hover,.option.selected,.battlecard button:hover{
+  border-color:var(--vc-cyan)!important;color:var(--vc-cyan)!important;
+}
+.section,.section-head,.history-panel,.stat,.news-card,.battlecard{
+  border-color:rgba(255,92,168,.19)!important;
+}
+.section{
+  background:linear-gradient(145deg,rgba(22,20,34,.96),rgba(12,13,23,.96))!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.16);
+}
+.eyebrow,.tag,.tag:before{color:#ff8fc2}
+.eyebrow,.tag{border-color:rgba(255,92,168,.34)!important;background:rgba(255,92,168,.07)}
+h1 span,.stat strong,.time strong,.resultlabel b,.item strong{color:#ff83bd!important}
+.fill{background:linear-gradient(90deg,#ff5ca8,#9275ff,#54d9f4)!important}
+.option.selected{background:rgba(84,217,244,.08)!important}
+.ad{
+  border-color:rgba(255,183,103,.42)!important;
+  background:
+    radial-gradient(ellipse at 0 100%,rgba(255,92,168,.22),transparent 48%),
+    radial-gradient(ellipse at 100% 0,rgba(84,217,244,.13),transparent 42%),
+    linear-gradient(135deg,#211322,#10111c)!important;
+}
+.ad h2 span{color:#ff83bd!important}
+footer{color:#77788b}
+@media(max-width:650px){
+  .brand-copy small{letter-spacing:1.25px!important}
+}
+
   </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -808,7 +884,7 @@
 
 <header class="topbar">
   <div class="container topinner">
-    <a class="brand-lockup" href="/" aria-label="GTA6PC Community Project — главная"><img src="/assets/gta6pc-logo-192.png" alt="Логотип GTA6PC" width="42" height="42"><span class="brand-copy"><strong>GTA6PC</strong><small>COMMUNITY PROJECT</small></span></a>
+    <a class="brand-lockup" href="/" aria-label="GTA6PC COMMUNITY — главная"><img src="/assets/gta6pc-logo-192.png" alt="Логотип GTA6PC" width="42" height="42"><span class="brand-copy"><strong>GTA6PC</strong><small>COMMUNITY</small></span></a>
     <nav class="topnav" aria-label="Основная навигация">
       <a href="/" aria-current="page">Главная</a>
       <a href="/release-pc.html">Выход на ПК</a>
@@ -822,7 +898,7 @@
 <main class="container">
 
   <section class="hero">
-    <div class="eyebrow">СООБЩЕСТВО ФАНАТОВ GTA VI</div>
+    <div class="eyebrow">VICE CITY · СООБЩЕСТВО ФАНАТОВ GTA VI</div>
 
     <h1>
       КОГДА GTA 6
@@ -830,7 +906,7 @@
     </h1>
 
     <p class="lead">
-      У каждого есть своя теория. Сделай прогноз, сравни его с мнением сообщества и посмотри, какие даты выбирают другие игроки.
+      Пульс сообщества GTA VI: изучай новости, делись теориями и сравнивай свой прогноз о выходе игры на ПК с мнением других игроков.
     </p>
 
     <div class="actions">
@@ -1168,7 +1244,7 @@
     </h2>
 
     <div class="info">
-      GTA 6 PC PREDICTION — независимый фанатский проект для сбора пользовательских прогнозов и мнений о возможной дате выхода GTA VI на ПК.
+      GTA6PC COMMUNITY — независимый фанатский проект для сбора пользовательских прогнозов и мнений о возможной дате выхода GTA VI на ПК.
 
       <br><br>
 
