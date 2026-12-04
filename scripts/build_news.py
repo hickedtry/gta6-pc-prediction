@@ -186,7 +186,7 @@ def make_page(a):
 a{{color:#f5c451;text-decoration:none}}nav{{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;font-weight:800;align-items:center}}
 .logo{{font-weight:900;letter-spacing:1px}}main{{padding:42px 0 70px}}.crumbs{{font-size:12px;color:#999;overflow-wrap:anywhere}}
 .date{{color:#f5c451;font-size:12px;font-weight:800;margin-top:28px}}h1{{font-size:clamp(30px,6vw,52px);line-height:1.15;margin:12px 0 18px}}
-.hero-image{{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid #ffffff20;border-radius:16px;margin:26px 0}}
+.hero-image{{display:block;width:100%;max-height:420px;aspect-ratio:16/9;object-fit:cover;border:1px solid #ffffff20;border-radius:16px;margin:26px auto}}
 .excerpt{{font-size:17px;color:#c7c7c7;border-left:3px solid #f5c451;padding:12px 18px;margin:22px 0}}
 .content p,.content li{{font-size:15px;color:#ddd;margin:0 0 18px}}.content h2{{font-size:25px;line-height:1.25;margin:34px 0 14px}}
 .content h3{{font-size:19px;margin:26px 0 10px}}.content ul{{padding-left:22px;margin:0 0 22px}}
@@ -196,7 +196,7 @@ a{{color:#f5c451;text-decoration:none}}nav{{display:flex;gap:18px;flex-wrap:wrap
 .related{{margin-top:42px}}.related-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}}.related-card{{display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid #ffffff20;border-radius:12px;background:#15131d;color:#fff}}.related-card strong{{line-height:1.4}}.related-card span{{font-size:12px;color:#aaa;line-height:1.5}}
 .back{{display:inline-block;margin-top:34px;font-size:12px;font-weight:900}}
 footer{{border-top:1px solid #ffffff20;color:#888;text-align:center;padding:30px 0;font-size:11px}}
-@media(max-width:600px){{nav{{gap:12px}}main{{padding-top:30px}}.hero-image{{border-radius:10px}}}}
+@media(max-width:600px){{nav{{gap:12px}}main{{padding-top:24px}}.hero-image{{width:100%;height:180px;max-height:180px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:16px auto 20px}}}}
 </style></head><body><header><div class="wrap"><nav>
 <a class="logo" href="/" style="display:flex;align-items:center;gap:8px"><img src="/assets/gta6pc-logo-192.png" alt="Логотип GTA6PC" width="34" height="34" style="border-radius:50%">GTA6PC COMMUNITY</a>
 <a href="/">Главная</a><a href="/release-pc.html">Выход GTA 6 на ПК</a><a href="/news.html">Все новости</a><a href="/#vote">Голосование</a>
