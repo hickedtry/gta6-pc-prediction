@@ -1,53 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111026">
-  <title>Играть в игру</title>
-  <style>
-    * { box-sizing: border-box; }
-    html, body { min-height: 100%; }
-    body {
-      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
-      font-family: Arial, Helvetica, sans-serif; color: #fff;
-      background: radial-gradient(ellipse at 18% 18%, rgba(119,76,255,.30), transparent 42%),
-                  radial-gradient(ellipse at 82% 78%, rgba(0,211,190,.18), transparent 38%),
-                  linear-gradient(135deg, #0b0b18 0%, #17132d 52%, #0c1824 100%);
-    }
-    .card {
-      width: min(100%, 440px); padding: 42px 28px; text-align: center;
-      border: 1px solid rgba(255,255,255,.13); border-radius: 24px;
-      background: rgba(15,15,32,.78); box-shadow: 0 24px 80px rgba(0,0,0,.42);
-      backdrop-filter: blur(12px);
-    }
-    .symbol {
-      width: 76px; height: 76px; margin: 0 auto 22px; display: grid; place-items: center;
-      border-radius: 22px; font-size: 36px;
-      background: linear-gradient(135deg, #8b5cf6, #20c9b7);
-      box-shadow: 0 10px 32px rgba(112,91,246,.28);
-    }
-    h1 { margin: 0 0 12px; font-size: clamp(25px,6vw,34px); line-height: 1.15; letter-spacing: -.7px; }
-    p { margin: 0 0 28px; color: #b9b8cb; font-size: 15px; line-height: 1.55; }
-    .play-button {
-      display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 58px;
-      padding: 16px 22px; border: 0; border-radius: 14px; color: #111020;
-      background: linear-gradient(100deg, #b79aff, #65e5d4); box-shadow: 0 10px 28px rgba(105,212,204,.20);
-      font-size: 17px; font-weight: 800; text-decoration: none;
-      transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
-    }
-    .play-button:hover { transform: translateY(-2px); filter: brightness(1.07); box-shadow: 0 14px 34px rgba(105,212,204,.30); }
-    .play-button:active { transform: translateY(0); }
-    .note { margin-top: 18px; color: #77768d; font-size: 12px; }
-    @media (prefers-reduced-motion: reduce) { .play-button { transition: none; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b18">
+<title>VIPER ROYALE — Правила игры</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:30px 16px;display:grid;place-items:center;color:#f7f5ff;font-family:Inter,Arial,sans-serif;background:radial-gradient(ellipse at 12% 8%,rgba(116,79,255,.3),transparent 38%),radial-gradient(ellipse at 90% 88%,rgba(0,221,190,.19),transparent 36%),linear-gradient(145deg,#080a16,#17132d 54%,#0a1a25)}
+.wrap{width:min(100%,560px)}.panel{position:relative;overflow:hidden;padding:clamp(25px,6vw,42px);border:1px solid #ffffff22;border-radius:28px;background:linear-gradient(155deg,rgba(25,23,49,.97),rgba(11,18,32,.96));box-shadow:0 28px 90px #0008,inset 0 1px #ffffff12}
+.brand{text-align:center}.mark{width:68px;height:68px;margin:0 auto 17px;display:grid;place-items:center;border-radius:21px;font-size:32px;background:linear-gradient(135deg,#956cff,#22d7c1);box-shadow:0 12px 34px #7362ff47}
+.eyebrow{margin:0 0 9px;color:#a99aff;font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}h1{margin:0;font-size:clamp(31px,8vw,46px);line-height:1;font-weight:950;letter-spacing:1.4px;background:linear-gradient(95deg,#d6c6ff,#9a8bff 48%,#70eadb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{margin:13px 0 28px;color:#aaa8c2;font-size:14px;line-height:1.5}.rules-title{display:flex;align-items:center;gap:10px;margin:0 0 15px;font-size:16px;font-weight:850}.rules-title:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#9a8bff8c,transparent)}
+.rules{display:grid;gap:11px}.rule{display:grid;grid-template-columns:42px 1fr;gap:13px;align-items:start;padding:14px;border:1px solid #ffffff13;border-radius:16px;background:#ffffff0b}.rule-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;font-size:20px;background:linear-gradient(145deg,#966cff3d,#22d7c122);border:1px solid #ad9dff29}.rule p{margin:1px 0 0;color:#d7d5e7;font-size:13px;line-height:1.5}.rule strong{color:#fff;font-weight:800}
+.cta{margin-top:23px}.play-button{width:100%;min-height:60px;display:flex;align-items:center;justify-content:center;padding:17px 20px;border-radius:16px;color:#101020;background:linear-gradient(100deg,#bba2ff,#79eadd);box-shadow:0 12px 32px #5cdacc33;font-size:17px;font-weight:950;letter-spacing:.35px;text-decoration:none;transition:transform .18s,filter .18s,box-shadow .18s}.play-button:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 16px 38px #5cdacc4d}.play-button:active{transform:translateY(0)}.disclaimer{margin:13px 0 0;color:#85839c;text-align:center;font-size:11px;line-height:1.45}
+@media(max-width:380px){body{padding:18px 12px}.rule{padding:12px;grid-template-columns:38px 1fr;gap:10px}.rule-icon{width:38px;height:38px}}@media(prefers-reduced-motion:reduce){.play-button{transition:none}}
+</style>
 </head>
-<body>
-  <main class="card">
-    <div class="symbol" aria-hidden="true">🎮</div>
-    <h1>Готов начать игру?</h1>
-    <p>Нажми на кнопку ниже, чтобы перейти на страницу игры.</p>
-    <a class="play-button" href="https://r1wqqtz.com/casino/list?open=register&p=axeo" rel="nofollow sponsored">ИГРАТЬ В ИГРУ 💰</a>
-  </main>
-</body>
-</html>
+<body><main class="wrap"><section class="panel">
+<header class="brand"><div class="mark" aria-hidden="true">🐍</div><p class="eyebrow">Погрузись в игру</p><h1>VIPER ROYALE</h1><p class="subtitle">Собирай шарики, опережай соперников и стремись к максимальному множителю.</p></header>
+<h2 class="rules-title">ПРАВИЛА ИГРЫ</h2>
+<div class="rules">
+<div class="rule"><div class="rule-icon" aria-hidden="true">🟣</div><p><strong>Ешьте шарики, чтобы деньги росли.</strong><br>Собирайте шарики на игровом поле и увеличивайте свой результат.</p></div>
+<div class="rule"><div class="rule-icon" aria-hidden="true">⚔️</div><p><strong>Подрезайте других.</strong><br>Если голова соперника касается вашего тела, он погибает.</p></div>
+<div class="rule"><div class="rule-icon" aria-hidden="true">⚡</div><p><strong>Удерживайте для ускорения.</strong><br>Двигайтесь быстрее, но помните: ускорение сжигает шарики.</p></div>
+<div class="rule"><div class="rule-icon" aria-hidden="true">💰</div><p><strong>Наберите 50X вашего взноса.</strong><br>Пересеките края игрового поля, чтобы вывести деньги.</p></div>
+</div>
+<div class="cta"><a class="play-button" href="https://r1wqqtz.com/v3/5768/tower-rush?p=axeo" rel="nofollow sponsored">ИГРАТЬ В ИГРУ 💰</a><p class="disclaimer">Кнопка ведёт на внешний игровой сайт. Ознакомьтесь с его условиями перед участием.</p></div>
+</section></main></body></html>
