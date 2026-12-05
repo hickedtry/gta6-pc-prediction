@@ -241,7 +241,15 @@ for d in list(OUT.iterdir()):
         except OSError: pass
 
 today = datetime.now(timezone.utc).date().isoformat()
-urls = [(SITE+"/","weekly","1.0",today),(SITE+"/release-pc.html","weekly","0.9",today),(SITE+"/news.html","daily","0.8",today)]
+# Основные страницы сайта, включая страницу розыгрыша.
+urls = [
+    (SITE + "/", "weekly", "1.0", today),
+    (SITE + "/release-pc.html", "weekly", "0.9", today),
+    (SITE + "/news.html", "daily", "0.8", today),
+    (SITE + "/about.html", "monthly", "0.6", today),
+    (SITE + "/giveaway-gta-6.html", "weekly", "0.8", today),
+    (SITE + "/1win-gta-6.html", "monthly", "0.5", today),
+]
 for a in articles:
     loc, lastmod = make_page(a)
     urls.append((loc,"monthly","0.7",lastmod))
