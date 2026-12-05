@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<!-- Performance: fonts load asynchronously; Supabase is deferred until HTML parsing completes. -->\n<head>
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090909">
@@ -56,9 +56,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
-  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root{--gold:#f5c451;--gold2:#ffe5a0;--bg:#080808;--panel:#111;--muted:#999;--line:rgba(245,196,81,.2);--green:#63d99a;--pink:#ff4e9b}
     *{box-sizing:border-box;margin:0;padding:0}
@@ -121,76 +120,70 @@
   </script>
 
 <style id="gta6pc-hamburger-style">
-.g6-menu-toggle{display:flex;align-items:center;justify-content:center;flex-direction:column;width:46px;height:46px;padding:10px;border:1px solid rgba(245,196,81,.45);border-radius:12px;background:rgba(12,12,16,.92);cursor:pointer;z-index:10002;flex:0 0 auto;margin-left:auto}
-.g6-menu-toggle span{display:block;width:21px;height:2px;margin:2.5px 0;background:#f5c451;border-radius:4px;transition:transform .22s ease,opacity .22s ease}
+/* Shared GTA6PC navigation — isolated from each page's generic nav styles. */
+.g6-menu-toggle{
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  width:44px;height:44px;flex:0 0 44px;margin-left:auto;padding:10px;
+  border:1px solid rgba(245,196,81,.34);border-radius:12px;
+  background:rgba(17,18,23,.94);cursor:pointer;position:relative;z-index:10002;
+  transition:border-color .18s ease,background .18s ease,transform .18s ease;
+}
+.g6-menu-toggle:hover{border-color:rgba(245,196,81,.72);background:#191a20}
+.g6-menu-toggle:focus-visible{outline:2px solid #f5c451;outline-offset:3px}
+.g6-menu-toggle span{display:block;width:19px;height:2px;margin:2.5px 0;background:#f5c451;border-radius:4px;transition:transform .2s ease,opacity .16s ease}
 .g6-menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .g6-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
 .g6-menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.g6-menu-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(4px);z-index:10000;opacity:0;visibility:hidden;transition:.2s}
-/* Professional navigation drawer: override the page-wide nav flex-wrap rule. */
-.g6-menu-panel{
-  position:fixed;
-  top:calc(env(safe-area-inset-top) + 82px);
-  right:clamp(16px, calc((100vw - 1180px)/2), 36px);
-  display:flex;
-  flex-direction:column;
-  align-items:stretch;
-  gap:8px;
-  width:min(360px, calc(100vw - 32px));
-  max-height:calc(100dvh - 104px);
-  overflow-y:auto;
-  padding:18px;
-  background:linear-gradient(160deg,rgba(23,24,29,.99),rgba(12,13,17,.99));
-  border:1px solid rgba(245,196,81,.28);
-  border-radius:18px;
-  box-shadow:0 24px 80px rgba(0,0,0,.58), inset 0 1px 0 rgba(255,255,255,.04);
-  z-index:10001;
-  opacity:0;
-  visibility:hidden;
-  transform:translateY(-8px) scale(.985);
-  transform-origin:top right;
-  transition:opacity .18s ease, transform .18s ease, visibility .18s;
+.g6-menu-backdrop{
+  position:fixed;inset:0;background:rgba(3,4,7,.66);backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);z-index:10000;opacity:0;visibility:hidden;
+  transition:opacity .18s ease,visibility .18s ease;
 }
-.g6-menu-open .g6-menu-backdrop,.g6-menu-open .g6-menu-panel{opacity:1;visibility:visible}
+.g6-menu-panel{
+  position:fixed!important;top:calc(env(safe-area-inset-top) + 82px)!important;
+  right:clamp(16px,calc((100vw - 1180px)/2),36px)!important;
+  left:auto!important;bottom:auto!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;flex-wrap:nowrap!important;gap:8px!important;
+  width:min(360px,calc(100vw - 32px))!important;
+  max-height:calc(100dvh - 104px)!important;overflow-y:auto!important;overflow-x:hidden!important;
+  margin:0!important;padding:18px!important;
+  background:linear-gradient(155deg,rgba(24,25,31,.99),rgba(12,13,17,.99))!important;
+  border:1px solid rgba(245,196,81,.27)!important;border-radius:18px!important;
+  box-shadow:0 24px 80px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.045)!important;
+  z-index:10001!important;opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateY(-7px) scale(.985);transform-origin:top right;
+  transition:opacity .18s ease,transform .18s ease,visibility .18s ease;
+  text-align:left!important;text-transform:none!important;letter-spacing:normal!important;
+}
+.g6-menu-open .g6-menu-backdrop{opacity:1;visibility:visible}
+.g6-menu-open .g6-menu-panel{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+.g6-menu-panel .g6-menu-caption{
+  display:block!important;width:100%!important;padding:2px 4px 8px!important;margin:0!important;
+  color:#f5c451!important;font-size:10px!important;font-weight:900!important;
+  letter-spacing:.18em!important;line-height:1.4!important;text-align:left!important;
+}
 .g6-menu-panel a{
-  display:flex;
-  align-items:center;
-  justify-content:flex-start;
-  width:100%;
-  min-height:48px;
-  padding:12px 14px;
-  margin:0;
-  border:1px solid rgba(255,255,255,.075);
-  border-radius:11px;
-  background:rgba(255,255,255,.018);
-  color:#f2f2f2;
-  text-decoration:none;
-  font-weight:700;
-  font-size:14px;
-  line-height:1.35;
-  transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  flex:0 0 auto!important;width:100%!important;min-height:46px!important;
+  box-sizing:border-box!important;margin:0!important;padding:12px 14px!important;
+  border:1px solid rgba(255,255,255,.075)!important;border-radius:11px!important;
+  background:rgba(255,255,255,.018)!important;color:#f1f1f1!important;
+  font-size:14px!important;font-weight:750!important;line-height:1.35!important;
+  text-align:left!important;text-decoration:none!important;text-transform:none!important;
+  letter-spacing:normal!important;white-space:normal!important;
+  transition:background .16s ease,border-color .16s ease,color .16s ease!important;
 }
 .g6-menu-panel a:hover,.g6-menu-panel a:focus-visible{
-  background:rgba(245,196,81,.09);
-  border-color:rgba(245,196,81,.42);
-  color:#ffe3a0;
-  outline:none;
-}
-.g6-menu-panel a:active{transform:translateY(1px)}
-.g6-menu-panel .g6-menu-caption{
-  display:block;
-  padding:2px 4px 8px;
-  color:#f5c451;
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:.18em;
+  background:rgba(245,196,81,.09)!important;border-color:rgba(245,196,81,.4)!important;
+  color:#ffe4a0!important;outline:none!important;
 }
 @media(max-width:720px){
-  .topinner{align-items:center!important;flex-direction:row!important}
-  .g6-menu-panel{top:calc(env(safe-area-inset-top) + 76px);right:16px;width:min(360px,calc(100vw - 32px));max-height:calc(100dvh - 92px)}
+  .g6-menu-panel{top:calc(env(safe-area-inset-top) + 74px)!important;right:16px!important;width:min(360px,calc(100vw - 32px))!important;max-height:calc(100dvh - 90px)!important}
 }
-@media(prefers-reduced-motion:reduce){.g6-menu-panel,.g6-menu-panel a{transition:none}}
-@media(prefers-reduced-motion:reduce){.g6-menu-toggle span,.g6-menu-backdrop,.g6-menu-panel{transition:none}}
+@media(prefers-reduced-motion:reduce){
+  .g6-menu-toggle,.g6-menu-toggle span,.g6-menu-backdrop,.g6-menu-panel,.g6-menu-panel a{transition:none!important}
+}
 </style>
 
 </head>
@@ -313,7 +306,6 @@
   </main>
   <footer><div class="container">GTA6PC COMMUNITY · Независимый фан-проект · 2026<br><a href="/">Главная</a> · <a href="/about.html">О проекте</a> · <a href="/#vote">Голосование</a> · <a href="mailto:gta6pctech@gmail.com">Связаться с организатором</a></div></footer>
 <script>
-window.addEventListener("DOMContentLoaded", () => {
 (() => {
   const SUPABASE_URL = "https://wxuswpodxjpzllomycpt.supabase.co";
   const SUPABASE_KEY = "sb_publishable_OvqvtwvbxflVrAAGjPO82A_vpUDeH7s";
@@ -417,7 +409,6 @@ window.addEventListener("DOMContentLoaded", () => {
   refreshUser().catch(console.error);
   loadCount();
 })();
-}, { once: true });
 </script>
 
 <script id="gta6pc-hamburger-script">
