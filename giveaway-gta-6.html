@@ -34,7 +34,7 @@
     "mainEntity":[
       {"@type":"Question","name":"Как принять участие в розыгрыше GTA 6?","acceptedAnswer":{"@type":"Answer","text":"Создай аккаунт на GTA6PC.TECH, подтверди электронную почту при необходимости, выбери страну, никнейм и проголосуй за предполагаемый период выхода GTA 6 на ПК. После успешной отправки заявка будет зарегистрирована."}},
       {"@type":"Question","name":"Кто может участвовать?","acceptedAnswer":{"@type":"Answer","text":"Жители Армении, Азербайджана, Беларуси, Казахстана, Кыргызстана, Молдовы, России, Таджикистана, Туркменистана, Узбекистана и Украины."}},
-      {"@type":"Question","name":"Сколько будет победителей?","acceptedAnswer":{"@type":"Answer","text":"Будут выбраны три разных победителя случайным образом 21 декабря 2026 года в 18:00 по московскому времени. Каждый получит одну цифровую копию GTA 6 для PS5. Процесс выбора будет записан на видео."}},
+      {"@type":"Question","name":"Сколько будет победителей?","acceptedAnswer":{"@type":"Answer","text":"Будут выбраны три победителя. Каждый получит одну цифровую копию GTA 6 для PS5."}},
       {"@type":"Question","name":"Как будет выдан цифровой приз?","acceptedAnswer":{"@type":"Answer","text":"Регион цифрового кода согласовывается с победителем до выдачи. Код должен соответствовать региону его аккаунта PlayStation Network и условиям активации."}}
     ]
   }
@@ -103,15 +103,29 @@
     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
     ym(114884630, "init", {clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
   </script>
+
+<style id="gta6pc-hamburger-style">
+.g6-menu-toggle{display:flex;align-items:center;justify-content:center;gap:0;flex-direction:column;width:46px;height:46px;padding:10px;border:1px solid rgba(245,196,81,.45);border-radius:12px;background:rgba(12,12,16,.92);cursor:pointer;z-index:10002;flex:0 0 auto;margin-left:auto}
+.g6-menu-toggle span{display:block;width:21px;height:2px;margin:2.5px 0;background:#f5c451;border-radius:4px;transition:transform .22s ease,opacity .22s ease}
+.g6-menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.g6-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.g6-menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.g6-menu-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(4px);z-index:10000;opacity:0;visibility:hidden;transition:.2s}
+.g6-menu-panel{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:12px;width:min(330px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:62px 14px 14px;background:#111217;border:1px solid rgba(245,196,81,.35);border-radius:18px;box-shadow:0 20px 70px rgba(0,0,0,.6);z-index:10001;opacity:0;visibility:hidden;transform:translateY(-8px);transition:.2s}
+.g6-menu-open .g6-menu-backdrop,.g6-menu-open .g6-menu-panel{opacity:1;visibility:visible}
+.g6-menu-panel a{display:flex;align-items:center;min-height:48px;padding:12px 14px;margin:4px 0;border:1px solid rgba(255,255,255,.07);border-radius:11px;color:#f5f2e9;text-decoration:none;font-weight:700;font-size:15px}
+.g6-menu-panel a:hover,.g6-menu-panel a:focus{background:rgba(245,196,81,.12);border-color:rgba(245,196,81,.4);color:#f5c451;outline:none}
+.g6-menu-panel .g6-menu-caption{padding:0 14px 8px;color:#f5c451;font-size:11px;font-weight:800;letter-spacing:.16em}
+@media(prefers-reduced-motion:reduce){.g6-menu-toggle span,.g6-menu-backdrop,.g6-menu-panel{transition:none}}
+</style>
 </head>
 <body>
   <noscript><div><img src="https://mc.yandex.ru/watch/114884630" style="position:absolute;left:-9999px" alt=""></div></noscript>
   <header class="topbar"><div class="container topinner">
     <a class="brand" href="/"><img src="/assets/gta6pc-logo-192.png" alt=""><span>GTA6PC<small>COMMUNITY</small></span></a>
-    <nav aria-label="Основная навигация">
-      <a href="/">Главная</a><a href="/release-pc.html">Выход на ПК</a><a href="/news.html">Новости</a><a href="/#vote">Голосование</a><a href="/about.html">О проекте</a>
-    </nav>
+    <button class="g6-menu-toggle" type="button" aria-label="Открыть меню" aria-controls="g6-menu-panel" aria-expanded="false"><span></span><span></span><span></span></button>
   </div></header>
+<div class="g6-menu-backdrop" data-g6-close></div><nav class="g6-menu-panel" id="g6-menu-panel" aria-label="Меню сайта" aria-hidden="true"><div class="g6-menu-caption">НАВИГАЦИЯ GTA6PC</div><a href="/">Главная</a><a href="/release-pc.html">Выход GTA 6 на ПК</a><a href="/news.html">Новости GTA 6</a><a href="/#vote">Голосование сообщества</a><a href="/giveaway-gta-6.html">🎁 Розыгрыш GTA 6</a><a href="/about.html">О проекте</a><a href="/1win-gta-6.html">Ставки на GTA 6</a></nav>
   <main class="container">
     <section class="hero">
       <div class="eyebrow">GTA6PC COMMUNITY · РОЗЫГРЫШ</div>
@@ -136,7 +150,7 @@
       <div class="eyebrow">УЖЕ УЧАСТВУЮТ</div>
       <div class="counter" id="entry-count">—</div>
       <p class="muted">зарегистрированных заявок на розыгрыш</p>
-      <p class="muted" style="margin-top:12px">Приём заявок до 23:59 20 декабря 2026 года (МСК). Розыгрыш: <strong style="color:#fff">21 декабря 2026 года в 18:00 (МСК)</strong></p>
+      <p class="muted" style="margin-top:12px">Завершение приёма заявок: <strong style="color:#fff">20 декабря 2026 года</strong></p>
     </section>
     <section class="panel" id="participate">
       <h2>Регистрация и участие</h2>
@@ -186,7 +200,7 @@
         <li>Для участия необходимо создать аккаунт на GTA6PC.TECH, указать действующую электронную почту, выбрать страну проживания, никнейм и отправить прогноз выхода GTA 6 на ПК.</li>
         <li>После успешной отправки прогноза система создаёт одну заявку на аккаунт. Повторные заявки с того же аккаунта не принимаются.</li>
         <li>Будут определены три победителя. Каждый получит одну цифровую копию GTA 6 для PS5.</li>
-        <li>Приём заявок завершается 20 декабря 2026 года в 23:59 по московскому времени. 21 декабря 2026 года в 18:00 по московскому времени среди всех допущенных заявок случайным образом выбираются три разных победителя. Процесс выбора записывается на видео, а результаты публикуются на этой странице и/или в официальных каналах проекта.</li>
+        <li>Приём заявок завершается 20 декабря 2026 года. Способ и время случайного выбора победителей, а также порядок объявления результатов организатор публикует на этой странице или в официальных каналах проекта.</li>
         <li>До выдачи приза организатор согласует с победителем регион аккаунта PlayStation Network и проверит совместимость цифрового кода. Код может быть активирован только при соблюдении региональных условий PlayStation.</li>
         <li>Победитель должен ответить на сообщение организатора в течение 72 часов. Если связаться с победителем не удастся, организатор вправе провести повторный выбор.</li>
         <li>Участие бесплатное. Покупка товаров или оплата услуг не требуются.</li>
@@ -199,7 +213,7 @@
       <p><strong>Нужно ли платить за участие?</strong><br><span class="muted">Нет, участие бесплатное.</span></p><br>
       <p><strong>Можно ли участвовать без голосования?</strong><br><span class="muted">Нет. Регистрация и отправка прогноза обязательны.</span></p><br>
       <p><strong>Подойдёт ли код для моего аккаунта PSN?</strong><br><span class="muted">Регион кода предварительно согласуется с победителем. Совместимость проверяется до выдачи.</span></p><br>
-      <p><strong>Когда объявят победителей?</strong><br><span class="muted">21 декабря 2026 года после случайного выбора трёх победителей в 18:00 по московскому времени. Запись процесса и результаты будут опубликованы на этой странице и/или в официальных каналах проекта.</span></p>
+      <p><strong>Когда объявят победителей?</strong><br><span class="muted">После завершения приёма заявок 20 декабря 2026 года. Точный порядок публикации результатов должен быть указан организатором.</span></p>
     </section>
   </main>
   <footer><div class="container">GTA6PC COMMUNITY · Независимый фан-проект · 2026<br><a href="/">Главная</a> · <a href="/about.html">О проекте</a> · <a href="/#vote">Голосование</a></div></footer>
@@ -298,15 +312,15 @@
   });
 
   async function loadCount() {
-    // Публично возвращается только агрегированное число, без доступа к данным участников.
-    const {data,error}=await db.rpc("get_gta6_giveaway_count");
+    const {count,error}=await db.from("giveaway_entries").select("id",{count:"exact",head:true});
     if(error){$("entry-count").textContent="—";console.warn(error);return;}
-    $("entry-count").textContent=Number(data||0).toLocaleString("ru-RU");
+    $("entry-count").textContent=Number(count||0).toLocaleString("ru-RU");
   }
   db.auth.onAuthStateChange((_event,_session)=>{refreshUser().catch(console.error);});
   refreshUser().catch(console.error);
   loadCount();
 })();
 </script>
+<script id="gta6pc-hamburger-script">(()=>{const b=document.querySelector('.g6-menu-toggle'),p=document.getElementById('g6-menu-panel');if(!b||!p)return;const close=()=>{document.body.classList.remove('g6-menu-open');b.setAttribute('aria-expanded','false');p.setAttribute('aria-hidden','true')};const open=()=>{document.body.classList.add('g6-menu-open');b.setAttribute('aria-expanded','true');p.setAttribute('aria-hidden','false')};b.addEventListener('click',()=>b.getAttribute('aria-expanded')==='true'?close():open());document.querySelectorAll('[data-g6-close]').forEach(x=>x.addEventListener('click',close));p.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();</script>
 </body>
 </html>
