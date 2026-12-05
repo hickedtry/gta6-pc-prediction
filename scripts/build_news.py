@@ -241,7 +241,7 @@ for d in list(OUT.iterdir()):
         except OSError: pass
 
 today = datetime.now(timezone.utc).date().isoformat()
-# Основные страницы сайта, включая страницу розыгрыша.
+# Основные страницы сайта. Опубликованные новости добавляются ниже из Supabase.
 urls = [
     (SITE + "/", "weekly", "1.0", today),
     (SITE + "/release-pc.html", "weekly", "0.9", today),
