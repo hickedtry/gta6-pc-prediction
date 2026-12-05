@@ -173,6 +173,28 @@ body.g6-menu-open #g6-menu-panel{display:flex!important;opacity:1!important;visi
 @media(max-width:720px){.topinner{width:calc(100% - 28px)!important;min-height:66px!important;align-items:center!important;flex-direction:row!important;padding:0!important}.brand img{width:40px;height:40px}#g6-menu-panel{top:76px!important;right:14px!important;width:min(370px,calc(100vw - 28px))!important}.article-wrap{padding:22px 14px 54px!important}.article-hero{padding:25px 20px!important}.article-hero h1{font-size:clamp(30px,8vw,42px)!important}}
 @media(prefers-reduced-motion:reduce){.g6-menu-toggle span,#g6-menu-panel,.article-links a{transition:none!important}}
 
+
+/* GTA6PC visual accents: violet secondary glow to match the main site */
+:root{--violet:#9275ff;--violet-soft:rgba(146,117,255,.16);--violet-line:rgba(146,117,255,.34)}
+body{background:radial-gradient(ellipse at 82% 0%,rgba(146,117,255,.13),transparent 34%),radial-gradient(ellipse at 50% -10%,rgba(245,196,81,.09),transparent 42%),var(--bg)}
+.topbar{border-bottom-color:rgba(146,117,255,.25)}
+.g6-menu-toggle{border-color:rgba(146,117,255,.55)!important;background:linear-gradient(145deg,rgba(146,117,255,.12),#111)!important}
+.g6-menu-toggle span{background:linear-gradient(90deg,#9275ff,#c2b4ff)!important}
+#g6-menu-panel{background:radial-gradient(ellipse at 100% 0%,rgba(146,117,255,.16),transparent 46%),linear-gradient(145deg,#191622,#0d0d10 72%)!important;border-color:rgba(146,117,255,.42)!important}
+#g6-menu-panel .g6-menu-caption{color:#b6a5ff!important}
+#g6-menu-panel a:hover,#g6-menu-panel a:focus,#g6-menu-panel a[aria-current="page"]{background:rgba(146,117,255,.13)!important;border-color:rgba(146,117,255,.48)!important;color:#c5b8ff!important}
+.article-hero{background:radial-gradient(ellipse at 92% 8%,rgba(146,117,255,.22),transparent 40%),radial-gradient(ellipse at 8% 100%,rgba(245,196,81,.08),transparent 44%),linear-gradient(135deg,#191522,#0d0d10 72%)!important;border-color:rgba(146,117,255,.28)!important}
+.article-hero:before{background:linear-gradient(#c8bcff,#9275ff,#f5c451,transparent)!important}
+.article-hero .eyebrow{color:#b6a5ff!important}
+.article-card{background:linear-gradient(145deg,rgba(25,23,34,.98),rgba(17,17,20,.98))!important;border-color:rgba(146,117,255,.16)!important}
+.article-card h3,.status-table th,.step-box b{color:#b6a5ff!important}
+.status-note{border-left-color:#9275ff!important;background:linear-gradient(100deg,rgba(146,117,255,.13),rgba(245,196,81,.045))!important}
+.status-table{border-color:rgba(146,117,255,.2)!important}
+.article-links a{border-color:rgba(146,117,255,.3)!important;color:#b6a5ff!important}
+.article-links a:hover{background:rgba(146,117,255,.13)!important;border-color:rgba(146,117,255,.55)!important}
+.crumbs a{color:#b6a5ff!important}
+@media(prefers-reduced-motion:reduce){.g6-menu-toggle span,#g6-menu-panel,.article-links a{transition:none!important}}
+
 </style>
 </head>
 <body>
