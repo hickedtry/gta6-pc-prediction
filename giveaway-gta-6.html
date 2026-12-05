@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>Розыгрыш GTA 6 для PS5 — выиграй одну из 3 копий | GTA6PC</title>
+  <meta name="description" content="Участвуй в розыгрыше трёх цифровых копий GTA 6 для PS5 на GTA6PC.TECH. Зарегистрируйся, выбери прогноз выхода GTA 6 на ПК и получи шанс стать одним из трёх победителей.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://gta6pc.tech/giveaway-gta-6.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="GTA6PC COMMUNITY">
+  <meta property="og:title" content="Розыгрыш GTA 6 для PS5 — 3 цифровые копии">
+  <meta property="og:description" content="Зарегистрируйся на GTA6PC.TECH, проголосуй в прогнозе выхода GTA 6 на ПК и участвуй в розыгрыше.">
+  <meta property="og:url" content="https://gta6pc.tech/giveaway-gta-6.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Розыгрыш GTA 6 — 3 копии для PS5">
+  <meta name="twitter:description" content="Регистрация + голосование = заявка на участие в розыгрыше GTA 6.">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebPage",
+    "name":"Розыгрыш GTA 6 для PS5 — GTA6PC COMMUNITY",
+    "url":"https://gta6pc.tech/giveaway-gta-6.html",
+    "inLanguage":"ru",
+    "description":"Розыгрыш трёх цифровых копий GTA 6 для PS5 среди зарегистрированных участников, выполнивших условия."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {"@type":"Question","name":"Как принять участие в розыгрыше GTA 6?","acceptedAnswer":{"@type":"Answer","text":"Создай аккаунт на GTA6PC.TECH, подтверди электронную почту при необходимости, выбери страну, никнейм и проголосуй за предполагаемый период выхода GTA 6 на ПК. После успешной отправки заявка будет зарегистрирована."}},
+      {"@type":"Question","name":"Кто может участвовать?","acceptedAnswer":{"@type":"Answer","text":"Жители Армении, Азербайджана, Беларуси, Казахстана, Кыргызстана, Молдовы, России, Таджикистана, Туркменистана, Узбекистана и Украины."}},
+      {"@type":"Question","name":"Сколько будет победителей?","acceptedAnswer":{"@type":"Answer","text":"Будут выбраны три разных победителя случайным образом 21 декабря 2026 года в 18:00 по московскому времени. Каждый получит одну цифровую копию GTA 6 для PS5. Процесс выбора будет записан на видео."}},
+      {"@type":"Question","name":"Как будет выдан цифровой приз?","acceptedAnswer":{"@type":"Answer","text":"Регион цифрового кода согласовывается с победителем до выдачи. Код должен соответствовать региону его аккаунта PlayStation Network и условиям активации."}}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{--gold:#f5c451;--gold2:#ffe5a0;--bg:#080808;--panel:#111;--muted:#999;--line:rgba(245,196,81,.2);--green:#63d99a;--pink:#ff4e9b}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{background:radial-gradient(ellipse at 50% -10%,rgba(245,196,81,.11),transparent 38%),var(--bg);color:#f5f5f5;font-family:Manrope,Arial,sans-serif;line-height:1.6}
+    a{color:var(--gold)}
+    .container{width:min(1080px,calc(100% - 32px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:10;background:rgba(8,8,8,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .topinner{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:900;letter-spacing:1px}
+    .brand img{width:40px;height:40px;object-fit:contain}
+    .brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:2px}
+    nav{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;font-weight:800}
+    nav a{text-decoration:none;color:#ddd}nav a:hover{color:var(--gold)}
+    .hero{text-align:center;padding:68px 0 34px}
+    .eyebrow{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:2.5px}
+    h1{font-size:clamp(34px,7vw,68px);line-height:1.04;letter-spacing:-2px;margin:17px auto;max-width:900px;font-weight:900}
+    h1 span{display:block;color:var(--gold)}
+    .lead{max-width:700px;margin:0 auto;color:#bdbdbd;font-size:15px}
+    .prizes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px auto}
+    .prize{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#191714,#0e0e0e);padding:22px;text-align:center}
+    .prize .num{font-size:11px;color:var(--gold);font-weight:900;letter-spacing:2px}
+    .prize .gift{font-size:38px;margin:8px 0}
+    .prize strong{display:block;font-size:17px}
+    .prize small{color:var(--muted)}
+    .panel{border:1px solid var(--line);border-radius:18px;background:rgba(17,17,17,.94);padding:clamp(18px,4vw,32px);margin:18px 0}
+    .panel h2{font-size:clamp(20px,4vw,28px);margin-bottom:10px}
+    .muted{color:var(--muted);font-size:13px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .step{padding:16px;border:1px solid #29251b;border-radius:12px;background:#0c0c0c}
+    .step b{display:block;color:var(--gold);font-size:12px;margin-bottom:5px}
+    .step span{font-size:13px;color:#ccc}
+    .counter{font-size:clamp(30px,7vw,48px);font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+    .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    label{display:block;font-size:11px;color:var(--gold);font-weight:900;letter-spacing:1px;margin:4px 0 7px}
+    input,select{width:100%;padding:14px;border:1px solid #38332a;border-radius:10px;background:#090909;color:#fff;font:inherit;outline:none}
+    input:focus,select:focus{border-color:var(--gold)}
+    .choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 16px}
+    .choice{padding:13px;border:1px solid #3a3427;border-radius:10px;background:#0b0b0b;color:#eee;text-align:left;font:700 13px Manrope;cursor:pointer}
+    .choice.active{border-color:var(--gold);background:rgba(245,196,81,.1);color:var(--gold2)}
+    button{font:inherit}
+    .primary{width:100%;padding:15px;border:0;border-radius:10px;background:linear-gradient(100deg,#d9a83b,#ffe5a0);color:#17120a;font-weight:900;letter-spacing:.5px;cursor:pointer}
+    .primary:disabled{opacity:.55;cursor:wait}
+    .switch{display:flex;gap:10px;margin:14px 0}
+    .switch button{flex:1;padding:10px;border:1px solid #39342a;border-radius:9px;background:#0b0b0b;color:#ddd;font-weight:800;cursor:pointer}
+    .switch button.active{border-color:var(--gold);color:var(--gold)}
+    .message{margin-top:12px;font-size:13px;white-space:pre-line}
+    .message.error{color:#ff8585}.message.ok{color:var(--green)}
+    .hidden{display:none!important}
+    .success{border:1px solid rgba(99,217,154,.35);border-radius:12px;padding:17px;background:rgba(99,217,154,.06);color:#baf3d1;margin-top:16px}
+    .rules{padding-left:20px;color:#ccc;font-size:13px}.rules li{margin:8px 0}
+    .notice{font-size:12px;color:#aaa;border-left:3px solid var(--gold);padding:10px 13px;background:#15130e;margin-top:15px}
+    footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:42px;color:#888;font-size:12px;text-align:center}
+    footer a{margin:0 6px}
+    @media(max-width:720px){.topinner{align-items:flex-start;padding:12px 0;flex-direction:column}.prizes,.steps{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.choices{grid-template-columns:1fr}.hero{padding-top:45px}nav{gap:12px}}
+  </style>
+  <script>
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(114884630, "init", {clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+  </script>
+</head>
+<body>
+  <noscript><div><img src="https://mc.yandex.ru/watch/114884630" style="position:absolute;left:-9999px" alt=""></div></noscript>
+  <header class="topbar"><div class="container topinner">
+    <a class="brand" href="/"><img src="/assets/gta6pc-logo-192.png" alt=""><span>GTA6PC<small>COMMUNITY</small></span></a>
+    <nav aria-label="Основная навигация">
+      <a href="/">Главная</a><a href="/release-pc.html">Выход на ПК</a><a href="/news.html">Новости</a><a href="/#vote">Голосование</a><a href="/about.html">О проекте</a>
+    </nav>
+  </div></header>
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">GTA6PC COMMUNITY · РОЗЫГРЫШ</div>
+      <h1>ВЫИГРАЙ <span>GTA 6 ДЛЯ PS5</span></h1>
+      <p class="lead">Три цифровые копии GTA 6 — три победителя. Зарегистрируйся на GTA6PC.TECH, оставь свой прогноз о выходе GTA 6 на ПК и участвуй бесплатно.</p>
+    </section>
+    <section class="prizes" aria-label="Призы">
+      <article class="prize"><div class="num">ПОБЕДИТЕЛЬ №1</div><div class="gift">🎮</div><strong>GTA 6 для PS5</strong><small>Цифровая копия</small></article>
+      <article class="prize"><div class="num">ПОБЕДИТЕЛЬ №2</div><div class="gift">🎮</div><strong>GTA 6 для PS5</strong><small>Цифровая копия</small></article>
+      <article class="prize"><div class="num">ПОБЕДИТЕЛЬ №3</div><div class="gift">🎮</div><strong>GTA 6 для PS5</strong><small>Цифровая копия</small></article>
+    </section>
+    <section class="panel">
+      <h2>Как принять участие</h2>
+      <p class="muted">Выполни три простых шага — заявка будет создана автоматически.</p>
+      <div class="steps">
+        <div class="step"><b>01 · РЕГИСТРАЦИЯ</b><span>Создай аккаунт по электронной почте и паролю.</span></div>
+        <div class="step"><b>02 · ПРОГНОЗ</b><span>Выбери страну, укажи никнейм и период выхода GTA 6 на ПК.</span></div>
+        <div class="step"><b>03 · ГОТОВО</b><span>После успешной отправки голосования твоя заявка попадёт в список участников.</span></div>
+      </div>
+    </section>
+    <section class="panel" style="text-align:center">
+      <div class="eyebrow">УЖЕ УЧАСТВУЮТ</div>
+      <div class="counter" id="entry-count">—</div>
+      <p class="muted">зарегистрированных заявок на розыгрыш</p>
+      <p class="muted" style="margin-top:12px">Приём заявок до 23:59 20 декабря 2026 года (МСК). Розыгрыш: <strong style="color:#fff">21 декабря 2026 года в 18:00 (МСК)</strong></p>
+    </section>
+    <section class="panel" id="participate">
+      <h2>Регистрация и участие</h2>
+      <p class="muted">Если аккаунт уже создан, просто войди. Один аккаунт может получить только одну заявку.</p>
+      <div class="switch">
+        <button type="button" id="mode-signup" class="active">Регистрация</button>
+        <button type="button" id="mode-login">Вход</button>
+      </div>
+      <div id="auth-fields">
+        <div class="formgrid">
+          <div><label for="email">ЭЛЕКТРОННАЯ ПОЧТА</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com" required></div>
+          <div><label for="password">ПАРОЛЬ</label><input id="password" type="password" autocomplete="new-password" minlength="8" placeholder="Минимум 8 символов" required></div>
+        </div>
+        <div id="password-help" class="muted" style="margin-top:7px">Для регистрации используй действующий адрес электронной почты.</div>
+        <button class="primary" id="auth-submit" type="button" style="margin-top:15px">СОЗДАТЬ АККАУНТ</button>
+      </div>
+      <div id="entry-fields" class="hidden">
+        <div class="formgrid" style="margin-top:16px">
+          <div><label for="nickname">ТВОЙ НИКНЕЙМ</label><input id="nickname" minlength="3" maxlength="20" placeholder="Player123" autocomplete="nickname"></div>
+          <div><label for="country">СТРАНА ПРОЖИВАНИЯ</label>
+            <select id="country">
+              <option value="">Выбери страну</option>
+              <option>Армения</option><option>Азербайджан</option><option>Беларусь</option><option>Казахстан</option><option>Кыргызстан</option><option>Молдова</option><option>Россия</option><option>Таджикистан</option><option>Туркменистан</option><option>Узбекистан</option><option>Украина</option>
+            </select>
+          </div>
+        </div>
+        <label style="margin-top:17px">КОГДА, ПО ТВОЕМУ МНЕНИЮ, GTA 6 ВЫЙДЕТ НА ПК?</label>
+        <div class="choices">
+          <button type="button" class="choice" data-choice="2027 — январь–март">🗓️ 2027 — январь–март</button>
+          <button type="button" class="choice" data-choice="2027 — апрель–июнь">🗓️ 2027 — апрель–июнь</button>
+          <button type="button" class="choice" data-choice="2027 — июль–декабрь">🗓️ 2027 — июль–декабрь</button>
+          <button type="button" class="choice" data-choice="2028 или позже">🗓️ 2028 или позже</button>
+        </div>
+        <button class="primary" id="entry-submit" type="button">ЗАРЕГИСТРИРОВАТЬСЯ В РОЗЫГРЫШЕ →</button>
+      </div>
+      <div class="message" id="message" aria-live="polite"></div>
+      <div id="entry-success" class="success hidden">
+        <strong>✓ ТЫ УЧАСТВУЕШЬ В РОЗЫГРЫШЕ!</strong>
+        <p id="success-copy" style="margin-top:6px"></p>
+      </div>
+      <div class="notice">Если для аккаунта включено подтверждение электронной почты, сначала перейди по ссылке из письма, затем вернись на эту страницу и войди. Не используй чужие данные и не создавай несколько аккаунтов для повторного участия.</div>
+    </section>
+    <section class="panel">
+      <h2>Правила розыгрыша</h2>
+      <ol class="rules">
+        <li>К участию допускаются жители Армении, Азербайджана, Беларуси, Казахстана, Кыргызстана, Молдовы, России, Таджикистана, Туркменистана, Узбекистана и Украины.</li>
+        <li>Для участия необходимо создать аккаунт на GTA6PC.TECH, указать действующую электронную почту, выбрать страну проживания, никнейм и отправить прогноз выхода GTA 6 на ПК.</li>
+        <li>После успешной отправки прогноза система создаёт одну заявку на аккаунт. Повторные заявки с того же аккаунта не принимаются.</li>
+        <li>Будут определены три победителя. Каждый получит одну цифровую копию GTA 6 для PS5.</li>
+        <li>Приём заявок завершается 20 декабря 2026 года в 23:59 по московскому времени. 21 декабря 2026 года в 18:00 по московскому времени среди всех допущенных заявок случайным образом выбираются три разных победителя. Процесс выбора записывается на видео, а результаты публикуются на этой странице и/или в официальных каналах проекта.</li>
+        <li>До выдачи приза организатор согласует с победителем регион аккаунта PlayStation Network и проверит совместимость цифрового кода. Код может быть активирован только при соблюдении региональных условий PlayStation.</li>
+        <li>Победитель должен ответить на сообщение организатора в течение 72 часов. Если связаться с победителем не удастся, организатор вправе провести повторный выбор.</li>
+        <li>Участие бесплатное. Покупка товаров или оплата услуг не требуются.</li>
+      </ol>
+      <div class="notice">GTA6PC COMMUNITY — независимый фан-проект, не связанный с Rockstar Games, Take-Two Interactive или Sony Interactive Entertainment. GTA VI и связанные обозначения принадлежат соответствующим правообладателям. Розыгрыш не спонсируется и не администрируется указанными компаниями.</div>
+      <p class="muted" style="margin-top:12px">Организатор: администрация GTA6PC.TECH. Контакт для вопросов: используй контактный адрес, опубликованный на сайте. Перед запуском розыгрыша добавь на сайт полные контактные данные организатора и окончательный порядок выбора победителей.</p>
+    </section>
+    <section class="panel">
+      <h2>Частые вопросы</h2>
+      <p><strong>Нужно ли платить за участие?</strong><br><span class="muted">Нет, участие бесплатное.</span></p><br>
+      <p><strong>Можно ли участвовать без голосования?</strong><br><span class="muted">Нет. Регистрация и отправка прогноза обязательны.</span></p><br>
+      <p><strong>Подойдёт ли код для моего аккаунта PSN?</strong><br><span class="muted">Регион кода предварительно согласуется с победителем. Совместимость проверяется до выдачи.</span></p><br>
+      <p><strong>Когда объявят победителей?</strong><br><span class="muted">21 декабря 2026 года после случайного выбора трёх победителей в 18:00 по московскому времени. Запись процесса и результаты будут опубликованы на этой странице и/или в официальных каналах проекта.</span></p>
+    </section>
+  </main>
+  <footer><div class="container">GTA6PC COMMUNITY · Независимый фан-проект · 2026<br><a href="/">Главная</a> · <a href="/about.html">О проекте</a> · <a href="/#vote">Голосование</a></div></footer>
+<script>
+(() => {
+  const SUPABASE_URL = "https://wxuswpodxjpzllomycpt.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_OvqvtwvbxflVrAAGjPO82A_vpUDeH7s";
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const $ = id => document.getElementById(id);
+  const options = ["2027 — январь–март","2027 — апрель–июнь","2027 — июль–декабрь","2028 или позже"];
+  let mode = "signup", choice = null, currentUser = null;
+
+  function message(text, type="") { $("message").textContent=text; $("message").className="message "+type; }
+  function showMode(next) {
+    mode=next;
+    $("mode-signup").classList.toggle("active",mode==="signup");
+    $("mode-login").classList.toggle("active",mode==="login");
+    $("auth-submit").textContent=mode==="signup"?"СОЗДАТЬ АККАУНТ":"ВОЙТИ";
+    $("password").autocomplete=mode==="signup"?"new-password":"current-password";
+    $("password-help").textContent=mode==="signup"?"Для регистрации используй действующий адрес электронной почты.":"Войди с помощью почты и пароля, указанных при регистрации.";
+    message("");
+  }
+  $("mode-signup").addEventListener("click",()=>showMode("signup"));
+  $("mode-login").addEventListener("click",()=>showMode("login"));
+  document.querySelectorAll(".choice").forEach(btn=>btn.addEventListener("click",()=>{
+    document.querySelectorAll(".choice").forEach(x=>x.classList.remove("active"));
+    btn.classList.add("active"); choice=btn.dataset.choice; message("");
+  }));
+
+  async function refreshUser() {
+    const {data,error}=await db.auth.getUser();
+    if(error) throw error;
+    currentUser=data.user;
+    if(currentUser) {
+      $("auth-fields").classList.add("hidden");
+      $("entry-fields").classList.remove("hidden");
+      message("Аккаунт активен: "+currentUser.email,"ok");
+      const {data:existing,error:entryErr}=await db.from("giveaway_entries").select("id,nickname,country,prediction").eq("user_id",currentUser.id).maybeSingle();
+      if(entryErr) throw entryErr;
+      if(existing) {
+        $("entry-fields").classList.add("hidden");
+        $("entry-success").classList.remove("hidden");
+        $("success-copy").textContent=`Заявка уже зарегистрирована: ${existing.nickname}, ${existing.country}. Прогноз: ${existing.prediction}. Повторная заявка не нужна.`;
+      }
+    } else {
+      $("auth-fields").classList.remove("hidden");
+      $("entry-fields").classList.add("hidden");
+    }
+  }
+
+  $("auth-submit").addEventListener("click",async()=>{
+    const email=$("email").value.trim(), password=$("password").value;
+    if(!email||password.length<8){message("Введи корректную почту и пароль не короче 8 символов.","error");return;}
+    const btn=$("auth-submit"); btn.disabled=true; btn.textContent="ПОДОЖДИ...";
+    try {
+      if(mode==="signup") {
+        const {data,error}=await db.auth.signUp({email,password});
+        if(error) throw error;
+        if(data.session) {
+          await refreshUser();
+          message("Аккаунт создан. Теперь заполни данные и отправь прогноз.","ok");
+        } else {
+          showMode("login");
+          message("Почти готово! Проверь почту, перейди по ссылке подтверждения, затем вернись сюда и нажми «Вход».","ok");
+        }
+      } else {
+        const {error}=await db.auth.signInWithPassword({email,password});
+        if(error) throw error;
+        await refreshUser();
+        message("Вход выполнен. Теперь заполни данные для участия.","ok");
+      }
+    } catch(e) { console.error(e); message(e.message||"Не удалось выполнить операцию. Проверь данные и попробуй снова.","error"); }
+    finally {btn.disabled=false;btn.textContent=mode==="signup"?"СОЗДАТЬ АККАУНТ":"ВОЙТИ";}
+  });
+
+  $("entry-submit").addEventListener("click",async()=>{
+    if(!currentUser){message("Сначала войди в аккаунт.","error");return;}
+    const nickname=$("nickname").value.trim(), country=$("country").value;
+    if(nickname.length<3||nickname.length>20||!/^[\p{L}\p{N}_ -]+$/u.test(nickname)){message("Никнейм должен содержать 3–20 символов: буквы, цифры, пробелы или _.","error");return;}
+    if(!country){message("Выбери страну проживания.","error");return;}
+    if(!choice||!options.includes(choice)){message("Выбери вариант прогноза.","error");return;}
+    const btn=$("entry-submit");btn.disabled=true;btn.textContent="СОХРАНЯЕМ ЗАЯВКУ...";
+    try {
+      const {data,error}=await db.rpc("enter_gta6_giveaway",{p_nickname:nickname,p_country:country,p_prediction:choice});
+      if(error) throw error;
+      $("entry-fields").classList.add("hidden");
+      $("entry-success").classList.remove("hidden");
+      $("success-copy").textContent=`Заявка принята, ${nickname}! Твой прогноз: ${choice}. Сохрани номер заявки: ${data}.`;
+      message("Участие успешно зарегистрировано.","ok");
+      await loadCount();
+    } catch(e) {
+      console.error(e);
+      if((e.message||"").toLowerCase().includes("already")) message("Этот аккаунт уже участвует. Повторная заявка не создаётся.","error");
+      else message(e.message||"Не удалось зарегистрировать заявку. Попробуй ещё раз.","error");
+    } finally {btn.disabled=false;btn.textContent="ЗАРЕГИСТРИРОВАТЬСЯ В РОЗЫГРЫШЕ →";}
+  });
+
+  async function loadCount() {
+    // Публично возвращается только агрегированное число, без доступа к данным участников.
+    const {data,error}=await db.rpc("get_gta6_giveaway_count");
+    if(error){$("entry-count").textContent="—";console.warn(error);return;}
+    $("entry-count").textContent=Number(data||0).toLocaleString("ru-RU");
+  }
+  db.auth.onAuthStateChange((_event,_session)=>{refreshUser().catch(console.error);});
+  refreshUser().catch(console.error);
+  loadCount();
+})();
+</script>
+</body>
+</html>
