@@ -912,6 +912,21 @@ ym(114884630, "init", {
 });
 </script>
 <!-- /Yandex.Metrica counter -->
+
+<style id="gta6pc-hamburger-style">
+.g6-menu-toggle{display:flex;align-items:center;justify-content:center;gap:0;flex-direction:column;width:46px;height:46px;padding:10px;border:1px solid rgba(245,196,81,.45);border-radius:12px;background:rgba(12,12,16,.92);cursor:pointer;z-index:10002;flex:0 0 auto;margin-left:auto}
+.g6-menu-toggle span{display:block;width:21px;height:2px;margin:2.5px 0;background:#f5c451;border-radius:4px;transition:transform .22s ease,opacity .22s ease}
+.g6-menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.g6-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.g6-menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.g6-menu-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(4px);z-index:10000;opacity:0;visibility:hidden;transition:.2s}
+.g6-menu-panel{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:12px;width:min(330px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:62px 14px 14px;background:#111217;border:1px solid rgba(245,196,81,.35);border-radius:18px;box-shadow:0 20px 70px rgba(0,0,0,.6);z-index:10001;opacity:0;visibility:hidden;transform:translateY(-8px);transition:.2s}
+.g6-menu-open .g6-menu-backdrop,.g6-menu-open .g6-menu-panel{opacity:1;visibility:visible}
+.g6-menu-panel a{display:flex;align-items:center;min-height:48px;padding:12px 14px;margin:4px 0;border:1px solid rgba(255,255,255,.07);border-radius:11px;color:#f5f2e9;text-decoration:none;font-weight:700;font-size:15px}
+.g6-menu-panel a:hover,.g6-menu-panel a:focus{background:rgba(245,196,81,.12);border-color:rgba(245,196,81,.4);color:#f5c451;outline:none}
+.g6-menu-panel .g6-menu-caption{padding:0 14px 8px;color:#f5c451;font-size:11px;font-weight:800;letter-spacing:.16em}
+@media(prefers-reduced-motion:reduce){.g6-menu-toggle span,.g6-menu-backdrop,.g6-menu-panel{transition:none}}
+</style>
 </head>
 
 <body>
@@ -923,17 +938,11 @@ ym(114884630, "init", {
 <header class="topbar">
   <div class="container topinner">
     <a class="brand-lockup" href="/" aria-label="GTA6PC COMMUNITY — главная"><img src="/assets/gta6pc-logo-192.png" alt="Логотип GTA6PC" width="42" height="42"><span class="brand-copy"><strong>GTA6PC</strong><small>COMMUNITY</small></span></a>
-    <nav class="topnav" aria-label="Основная навигация">
-      <a href="/" aria-current="page">Главная</a>
-      <a href="/release-pc.html">Выход на ПК</a>
-      <a href="/news.html">Новости</a>
-      <a href="/giveaway-gta-6.html">Розыгрыш GTA 6</a>
-      <a href="/#vote">Голосование</a>
-      <a href="/about.html">О проекте</a>
-    </nav>
+    <button class="g6-menu-toggle" type="button" aria-label="Открыть меню" aria-controls="g6-menu-panel" aria-expanded="false"><span></span><span></span><span></span></button>
     <div class="status"><i></i> НЕЗАВИСИМЫЙ ФАН-ПРОЕКТ</div>
   </div>
 </header>
+<div class="g6-menu-backdrop" data-g6-close></div><nav class="g6-menu-panel" id="g6-menu-panel" aria-label="Меню сайта" aria-hidden="true"><div class="g6-menu-caption">НАВИГАЦИЯ GTA6PC</div><a href="/">Главная</a><a href="/release-pc.html">Выход GTA 6 на ПК</a><a href="/news.html">Новости GTA 6</a><a href="/#vote">Голосование сообщества</a><a href="/giveaway-gta-6.html">🎁 Розыгрыш GTA 6</a><a href="/about.html">О проекте</a><a href="/1win-gta-6.html">Ставки на GTA 6</a></nav>
 
 <main class="container">
 
@@ -2113,5 +2122,6 @@ ym(114884630, "init", {
 })();
 </script>
 
+<script id="gta6pc-hamburger-script">(()=>{const b=document.querySelector('.g6-menu-toggle'),p=document.getElementById('g6-menu-panel');if(!b||!p)return;const close=()=>{document.body.classList.remove('g6-menu-open');b.setAttribute('aria-expanded','false');p.setAttribute('aria-hidden','true')};const open=()=>{document.body.classList.add('g6-menu-open');b.setAttribute('aria-expanded','true');p.setAttribute('aria-hidden','false')};b.addEventListener('click',()=>b.getAttribute('aria-expanded')==='true'?close():open());document.querySelectorAll('[data-g6-close]').forEach(x=>x.addEventListener('click',close));p.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();</script>
 </body>
 </html>
