@@ -34,3 +34,81 @@ footer{border-top:1px solid rgba(155,131,255,.16)!important;background:rgba(7,8,
 @media(max-width:900px){.help-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:600px){main.container{width:calc(100% - 28px)!important}.topbar .topinner{width:calc(100% - 28px)!important;min-height:66px!important}.status{display:none!important}.help-hero{padding:26px 22px!important;min-height:0!important;border-radius:21px!important;margin:16px 0 28px!important}.help-hero h1{letter-spacing:-.9px!important}.help-grid{grid-template-columns:1fr!important;gap:12px!important}.help-card{min-height:145px!important;padding:19px!important}.help-content{padding:21px 18px!important;border-radius:18px!important}.help-content p,.help-content li{font-size:14px!important}}
 @media(prefers-reduced-motion:reduce){.help-card,.help-card:before,.help-card:after{transition:none!important}}
+
+
+/* v2 layout correction: consistent centered editorial pages */
+body > main.container,
+main.container {
+  display:block!important;
+  width: min(1180px, calc(100% - 48px))!important;
+  max-width:1180px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  padding-left:0!important;
+  padding-right:0!important;
+}
+.topbar .topinner {
+  width:min(1180px,calc(100% - 48px))!important;
+  max-width:1180px!important;
+  min-height:82px!important;
+  margin:0 auto!important;
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:20px!important;
+}
+.topbar .brand-lockup {flex:0 0 auto!important}
+.topbar .g6-menu-toggle {flex:0 0 48px!important;margin-left:auto!important}
+.topbar .status {flex:0 1 auto!important;margin-left:0!important;white-space:nowrap!important}
+.breadcrumbs {max-width:100%!important}
+.help-hero {width:100%!important;min-height:220px!important}
+/* Article body: readable line length, stronger hierarchy, no full-screen stretch */
+.help-content {
+  width:min(920px,100%)!important;
+  max-width:920px!important;
+  margin:0 auto 54px!important;
+  padding:clamp(26px,4vw,44px)!important;
+  border-radius:24px!important;
+  background:linear-gradient(145deg,rgba(23,25,45,.96),rgba(12,14,25,.98))!important;
+  box-shadow:0 22px 60px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+.help-content h2 {
+  display:flex!important;
+  align-items:flex-start!important;
+  gap:12px!important;
+  margin:34px 0 14px!important;
+  padding-bottom:12px!important;
+  border-bottom:1px solid rgba(155,131,255,.18)!important;
+  font-size:clamp(20px,2.2vw,25px)!important;
+}
+.help-content h2:first-child {margin-top:0!important}
+.help-content h2::before {
+  content:""!important;
+  display:block!important;
+  flex:0 0 4px!important;
+  height:26px!important;
+  margin-top:1px!important;
+  border-radius:8px!important;
+  background:linear-gradient(180deg,#5ce1f4,#9b83ff)!important;
+  box-shadow:0 0 16px rgba(92,225,244,.28)!important;
+}
+.help-content p,.help-content li {font-size:15px!important;line-height:1.9!important}
+.help-content ol,.help-content ul {margin:14px 0 24px!important}
+.help-content ol li {padding:8px 0 8px 6px!important;margin:3px 0!important}
+.help-content ol li::marker {color:#5ce1f4!important;font-weight:900!important}
+.help-content a {color:#65e5f5!important;text-decoration:none!important}
+.help-content a:hover {color:#fff!important;text-decoration:underline!important}
+.help-warn,.help-note {position:relative!important;padding:20px 22px 20px 56px!important;margin:26px 0!important;border-radius:17px!important}
+.help-warn::before,.help-note::before {position:absolute!important;left:20px!important;top:19px!important;font-size:20px!important}
+.help-warn::before {content:"⚠️"!important}
+.help-note::before {content:"✦"!important;color:#5ce1f4!important}
+footer .container {max-width:1180px!important}
+@media(max-width:700px){
+ body > main.container,main.container {width:calc(100% - 28px)!important}
+ .topbar .topinner {width:calc(100% - 28px)!important;min-height:68px!important;gap:10px!important}
+ .topbar .status {display:none!important}
+ .help-content {padding:22px 18px!important}
+ .help-content h2 {margin-top:28px!important}
+}
