@@ -1,0 +1,11 @@
+
+.help-hero{padding:clamp(26px,5vw,46px);margin:28px 0 24px;border:1px solid var(--g6-border);border-radius:24px;background:linear-gradient(130deg,rgba(146,117,255,.17),rgba(84,217,244,.07) 58%,rgba(255,92,168,.08))}
+.help-hero .eyebrow{color:var(--g6-cyan);font-size:12px;font-weight:800;letter-spacing:1.7px}.help-hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:10px 0 14px}.help-hero p{max-width:780px;color:var(--g6-muted);line-height:1.75;margin:0}
+.help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0 34px}.help-card{display:block;padding:21px;text-decoration:none;color:var(--g6-text);border:1px solid var(--g6-border);border-radius:18px;background:linear-gradient(145deg,rgba(23,24,42,.96),rgba(14,15,26,.98));transition:transform .18s,border-color .18s}.help-card:hover{transform:translateY(-3px);border-color:var(--g6-cyan)}
+.help-card .icon{font-size:25px;margin-bottom:12px}.help-card h2,.help-card h3{margin:0 0 8px;font-size:18px}.help-card p{margin:0;color:var(--g6-muted);font-size:14px;line-height:1.6}
+.help-content{max-width:900px;margin:0 auto 38px}.help-content h2{margin:30px 0 12px;font-size:23px}.help-content h3{margin:22px 0 8px;font-size:17px}.help-content p,.help-content li{color:#c6c4d5;line-height:1.75;font-size:15px}.help-content ul,.help-content ol{padding-left:23px}
+.help-note{padding:16px 18px;margin:18px 0;border:1px solid rgba(84,217,244,.24);border-radius:14px;background:rgba(84,217,244,.06);color:#d9f7fc;line-height:1.65}
+.help-warn{padding:16px 18px;margin:18px 0;border:1px solid rgba(245,196,81,.28);border-radius:14px;background:rgba(245,196,81,.07);color:#f7e8bd;line-height:1.65}
+.help-code{padding:13px 15px;border-radius:12px;background:#090a13;border:1px solid var(--g6-border-soft);color:#a9e8ff;font-family:Consolas,monospace;overflow-wrap:anywhere}
+.help-links a{color:var(--g6-cyan);text-decoration:none}.help-links a:hover{text-decoration:underline}.help-meta{font-size:12px;color:var(--g6-muted);margin-top:12px}.breadcrumbs{font-size:13px;color:var(--g6-muted);margin:20px 0}.breadcrumbs a{color:var(--g6-cyan);text-decoration:none}
+@media(max-width:680px){.help-grid{grid-template-columns:1fr}.help-hero{border-radius:18px}.help-content h2{font-size:21px}}
