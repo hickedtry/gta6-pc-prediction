@@ -3,27 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090b18">
-<title>VIPER ROYALE — Правила игры</title>
+<meta name="theme-color" content="#101b2c">
+<title>SUBWAY SURFERS — Правила игры</title>
+<meta name="description" content="Узнайте, как играть в Subway Surfers: уворачивайтесь от поездов, собирайте монеты и используйте бонусы.">
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:30px 16px;display:grid;place-items:center;color:#f7f5ff;font-family:Inter,Arial,sans-serif;background:radial-gradient(ellipse at 12% 8%,rgba(116,79,255,.3),transparent 38%),radial-gradient(ellipse at 90% 88%,rgba(0,221,190,.19),transparent 36%),linear-gradient(145deg,#080a16,#17132d 54%,#0a1a25)}
-.wrap{width:min(100%,560px)}.panel{position:relative;overflow:hidden;padding:clamp(25px,6vw,42px);border:1px solid #ffffff22;border-radius:28px;background:linear-gradient(155deg,rgba(25,23,49,.97),rgba(11,18,32,.96));box-shadow:0 28px 90px #0008,inset 0 1px #ffffff12}
-.brand{text-align:center}.mark{width:68px;height:68px;margin:0 auto 17px;display:grid;place-items:center;border-radius:21px;font-size:32px;background:linear-gradient(135deg,#956cff,#22d7c1);box-shadow:0 12px 34px #7362ff47}
-.eyebrow{margin:0 0 9px;color:#a99aff;font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}h1{margin:0;font-size:clamp(31px,8vw,46px);line-height:1;font-weight:950;letter-spacing:1.4px;background:linear-gradient(95deg,#d6c6ff,#9a8bff 48%,#70eadb);-webkit-background-clip:text;background-clip:text;color:transparent}
-.subtitle{margin:13px 0 28px;color:#aaa8c2;font-size:14px;line-height:1.5}.rules-title{display:flex;align-items:center;gap:10px;margin:0 0 15px;font-size:16px;font-weight:850}.rules-title:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#9a8bff8c,transparent)}
-.rules{display:grid;gap:11px}.rule{display:grid;grid-template-columns:42px 1fr;gap:13px;align-items:start;padding:14px;border:1px solid #ffffff13;border-radius:16px;background:#ffffff0b}.rule-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;font-size:20px;background:linear-gradient(145deg,#966cff3d,#22d7c122);border:1px solid #ad9dff29}.rule p{margin:1px 0 0;color:#d7d5e7;font-size:13px;line-height:1.5}.rule strong{color:#fff;font-weight:800}
-.cta{margin-top:23px}.play-button{width:100%;min-height:60px;display:flex;align-items:center;justify-content:center;padding:17px 20px;border-radius:16px;color:#101020;background:linear-gradient(100deg,#bba2ff,#79eadd);box-shadow:0 12px 32px #5cdacc33;font-size:17px;font-weight:950;letter-spacing:.35px;text-decoration:none;transition:transform .18s,filter .18s,box-shadow .18s}.play-button:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 16px 38px #5cdacc4d}.play-button:active{transform:translateY(0)}.disclaimer{margin:13px 0 0;color:#85839c;text-align:center;font-size:11px;line-height:1.45}
-@media(max-width:380px){body{padding:18px 12px}.rule{padding:12px;grid-template-columns:38px 1fr;gap:10px}.rule-icon{width:38px;height:38px}}@media(prefers-reduced-motion:reduce){.play-button{transition:none}}
+*{box-sizing:border-box}
+:root{--navy:#101b2c;--blue:#16b8e8;--cyan:#5ce6e8;--yellow:#ffd43b;--orange:#ff8b38;--text:#f7fbff;--muted:#b8c8d8}
+html{min-height:100%;background:var(--navy)}
+body{margin:0;min-height:100vh;padding:30px 16px;display:grid;place-items:center;color:var(--text);font-family:Inter,Arial,sans-serif;background:radial-gradient(ellipse at 12% 8%,rgba(22,184,232,.28),transparent 38%),radial-gradient(ellipse at 90% 88%,rgba(255,139,56,.20),transparent 36%),linear-gradient(145deg,#0b1423,#12344b 55%,#101b2c)}
+.wrap{width:min(100%,590px)}
+.panel{position:relative;overflow:hidden;padding:clamp(24px,6vw,42px);border:1px solid #ffffff24;border-radius:28px;background:linear-gradient(155deg,rgba(17,42,62,.97),rgba(10,24,41,.97));box-shadow:0 28px 90px #0009,inset 0 1px #ffffff18}
+.panel:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--blue),var(--yellow),var(--orange))}
+.brand{text-align:center}
+.mark{width:82px;height:82px;margin:0 auto 17px;display:grid;place-items:center;border-radius:24px;font-size:43px;background:linear-gradient(145deg,#ffe15a,#ff963e 58%,#16b8e8);box-shadow:0 14px 36px #ffae3c45;transform:rotate(-5deg)}
+.eyebrow{margin:0 0 9px;color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:3px;text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,8vw,48px);line-height:1;font-weight:1000;letter-spacing:-1.3px;color:#fff;text-shadow:0 4px 0 #087ca8}
+.subtitle{margin:14px 0 28px;color:var(--muted);font-size:14px;line-height:1.6}
+.rules-title{display:flex;align-items:center;gap:10px;margin:0 0 15px;font-size:16px;font-weight:950;letter-spacing:.7px}
+.rules-title:after{content:"";height:2px;flex:1;background:linear-gradient(90deg,var(--yellow),transparent)}
+.rules{display:grid;gap:11px}
+.rule{display:grid;grid-template-columns:44px 1fr;gap:13px;align-items:start;padding:14px;border:1px solid #ffffff16;border-radius:16px;background:linear-gradient(110deg,#ffffff0d,#ffffff05)}
+.rule-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;font-size:21px;background:linear-gradient(145deg,#16b8e83b,#ffd43b20);border:1px solid #5ce6e833}
+.rule p{margin:1px 0 0;color:#dce9f4;font-size:13px;line-height:1.55}
+.rule strong{color:#fff;font-weight:900}
+.cta{margin-top:23px}
+.play-button{width:100%;min-height:60px;display:flex;align-items:center;justify-content:center;padding:17px 20px;border:0;border-radius:16px;color:#142235;background:linear-gradient(100deg,#ffe15a,#ffad3d 58%,#5ce6e8);box-shadow:0 12px 32px #ffb13b35;font-size:17px;font-weight:1000;letter-spacing:.35px;text-decoration:none;transition:transform .18s,filter .18s,box-shadow .18s}
+.play-button:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 16px 38px #ffb13b55}
+.play-button:active{transform:translateY(0)}
+.disclaimer{margin:13px 0 0;color:#9aafc1;text-align:center;font-size:11px;line-height:1.5}
+.footnote{margin:18px 0 0;color:#7f9aad;text-align:center;font-size:10px;line-height:1.5}
+@media(max-width:380px){body{padding:18px 12px}.rule{padding:12px;grid-template-columns:39px 1fr;gap:10px}.rule-icon{width:39px;height:39px}}
+@media(prefers-reduced-motion:reduce){.play-button{transition:none}}
 </style>
 </head>
-<body><main class="wrap"><section class="panel">
-<header class="brand"><div class="mark" aria-hidden="true">🐍</div><p class="eyebrow">Погрузись в игру</p><h1>VIPER ROYALE</h1><p class="subtitle">Собирай шарики, опережай соперников и стремись к максимальному множителю.</p></header>
-<h2 class="rules-title">ПРАВИЛА ИГРЫ</h2>
+<body>
+<main class="wrap">
+<section class="panel">
+<header class="brand">
+<div class="mark" aria-hidden="true">🚆</div>
+<p class="eyebrow">Поймай свой ритм</p>
+<h1>SUBWAY SURFERS</h1>
+<p class="subtitle">Мчись по рельсам, уворачивайся от поездов, собирай монеты и постарайся установить новый рекорд!</p>
+</header>
+<h2 class="rules-title">КАК ИГРАТЬ</h2>
 <div class="rules">
-<div class="rule"><div class="rule-icon" aria-hidden="true">🟣</div><p><strong>Ешьте шарики, чтобы деньги росли.</strong><br>Собирайте шарики на игровом поле и увеличивайте свой результат.</p></div>
-<div class="rule"><div class="rule-icon" aria-hidden="true">⚔️</div><p><strong>Подрезайте других.</strong><br>Если голова соперника касается вашего тела, он погибает.</p></div>
-<div class="rule"><div class="rule-icon" aria-hidden="true">⚡</div><p><strong>Удерживайте для ускорения.</strong><br>Двигайтесь быстрее, но помните: ускорение сжигает шарики.</p></div>
-<div class="rule"><div class="rule-icon" aria-hidden="true">💰</div><p><strong>Наберите 5X вашего взноса.</strong><br>Пересеките края игрового поля, чтобы вывести деньги.</p></div>
+<div class="rule"><div class="rule-icon" aria-hidden="true">↔️</div><p><strong>Перемещайся между путями.</strong><br>Свайпай влево и вправо, чтобы менять дорожки и обходить препятствия.</p></div>
+<div class="rule"><div class="rule-icon" aria-hidden="true">🚧</div><p><strong>Прыгай и скользи.</strong><br>Свайп вверх — перепрыгнуть барьер, вниз — проскользить под преградой.</p></div>
+<div class="rule"><div class="rule-icon" aria-hidden="true">🪙</div><p><strong>Собирай монеты и бонусы.</strong><br>Подбирай монеты, магниты, реактивные ранцы и другие усиления на пути.</p></div>
+<div class="rule"><div class="rule-icon" aria-hidden="true">🛹</div><p><strong>Используй ховерборд.</strong><br>Активируй доску, чтобы получить дополнительную защиту от столкновения.</p></div>
 </div>
-<div class="cta"><a class="play-button" href="https://r1wqqtz.com/casino/list?open=register&p=axeo" rel="nofollow sponsored">ИГРАТЬ В ИГРУ 💰</a><p class="disclaimer">Более подробно о правилах игры, можно узнать нажав на кнопку.</p></div>
-</section></main></body></html>
+<div class="cta">
+<a class="play-button" href="https://r1wqqtz.com/casino/list?open=register&amp;p=axeo" rel="nofollow sponsored">НАЧАТЬ ИГРУ 🚀</a>
+<p class="disclaimer">Нажми на кнопку, чтобы перейти к игре.</p>
+</div>
+<p class="footnote">Subway Surfers — товарный знак соответствующих правообладателей. Эта страница является фанатским промо-описанием и не связана с SYBO или Kiloo.</p>
+</section>
+</main>
+</body>
+</html>
