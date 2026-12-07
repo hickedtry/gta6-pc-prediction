@@ -200,27 +200,55 @@ def make_page(a):
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{excerpt}"><meta name="twitter:image" content="{img}">
 <script type="application/ld+json">{sj}</script><script type="application/ld+json">{cj}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/navigation.css">
 <style>
-*{{box-sizing:border-box}}body{{margin:0;background:#090909;color:#fff;font-family:Manrope,Arial,sans-serif;line-height:1.8}}
-.wrap{{width:min(820px,calc(100% - 32px));margin:auto}}header{{border-bottom:1px solid #ffffff20;padding:18px 0}}
-a{{color:#f5c451;text-decoration:none}}nav{{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;font-weight:800;align-items:center}}
-.logo{{font-weight:900;letter-spacing:1px}}main{{padding:42px 0 70px}}.crumbs{{font-size:12px;color:#999;overflow-wrap:anywhere}}
-.date{{color:#f5c451;font-size:12px;font-weight:800;margin-top:28px}}h1{{font-size:clamp(30px,6vw,52px);line-height:1.15;margin:12px 0 18px}}
-.hero-image{{display:block;width:100%;max-height:420px;aspect-ratio:16/9;object-fit:cover;border:1px solid #ffffff20;border-radius:16px;margin:26px auto}}
-.excerpt{{font-size:17px;color:#c7c7c7;border-left:3px solid #f5c451;padding:12px 18px;margin:22px 0}}
-.content p,.content li{{font-size:15px;color:#ddd;margin:0 0 18px}}.content h2{{font-size:25px;line-height:1.25;margin:34px 0 14px}}
-.content h3{{font-size:19px;margin:26px 0 10px}}.content ul{{padding-left:22px;margin:0 0 22px}}
-.toc{{background:#15131d;border:1px solid #ffffff20;border-radius:14px;padding:18px 22px;margin:26px 0 32px}}.toc-title{{font-weight:900;color:#f5c451;margin-bottom:8px}}.toc ol{{margin:0;padding-left:22px}}.toc li{{margin:5px 0;color:#ddd;font-size:14px}}.toc a{{color:#ddd}}.toc a:hover{{color:#f5c451}}
-.meta-row{{display:flex;gap:12px;flex-wrap:wrap;color:#999;font-size:12px;margin:12px 0 22px}}.meta-row strong{{color:#ddd}}
-.sources{{border:1px solid #ffffff22;background:#12111a;border-radius:14px;padding:20px;margin-top:36px}}.sources h2,.related h2{{font-size:21px;margin:0 0 10px}}.sources p{{color:#bbb;margin:0 0 10px}}.source-link{{display:inline-block;font-weight:800}}
-.related{{margin-top:42px}}.related-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}}.related-card{{display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid #ffffff20;border-radius:12px;background:#15131d;color:#fff}}.related-card strong{{line-height:1.4}}.related-card span{{font-size:12px;color:#aaa;line-height:1.5}}
-.back{{display:inline-block;margin-top:34px;font-size:12px;font-weight:900}}
-footer{{border-top:1px solid #ffffff20;color:#888;text-align:center;padding:30px 0;font-size:11px}}
-@media(max-width:600px){{nav{{gap:12px}}main{{padding-top:24px}}.hero-image{{width:100%;height:180px;max-height:180px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:16px auto 20px}}}}
-</style>{METRIKA_HEAD}</head><body>{METRIKA_NOSCRIPT}<header><div class="wrap"><nav>
-<a class="logo" href="/" style="display:flex;align-items:center;gap:8px"><img src="/assets/gta6pc-logo-192.png" alt="Логотип GTA6PC" width="34" height="34" style="border-radius:50%">GTA6PC COMMUNITY</a>
-<a href="/">Главная</a><a href="/release-pc.html">Выход GTA 6 на ПК</a><a href="/news.html">Все новости</a><a href="/#vote">Голосование</a>
-</nav></div></header><main class="wrap">
+*{{box-sizing:border-box}}
+:root{{--bg:#080b16;--panel:#11182a;--pink:#ff5ca8;--cyan:#54e5ef;--text:#f7f7fb;--muted:#a9afc2;--line:rgba(255,255,255,.10)}}
+html{{scroll-behavior:smooth;scroll-padding-top:100px}}
+body{{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(255,92,168,.10),transparent 34%),radial-gradient(ellipse at 90% 12%,rgba(84,229,239,.08),transparent 30%),var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;line-height:1.8}}
+.wrap{{width:min(920px,calc(100% - 36px));margin:auto}}
+a{{color:var(--cyan);text-decoration:none}}a:hover{{color:var(--pink)}}
+.news-site-header{{position:sticky;top:0;z-index:999;background:rgba(8,11,22,.90);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,92,168,.22)}}
+.news-topbar{{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}}
+.news-brand{{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;min-width:0}}
+.news-brand img{{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,92,168,.65);box-shadow:0 0 22px rgba(255,92,168,.16)}}
+.news-brand span{{display:flex;flex-direction:column;gap:3px;line-height:1}}
+.news-brand strong{{font-size:15px;letter-spacing:1.2px;font-weight:1000}}
+.news-brand small{{font-size:8px;letter-spacing:1.7px;font-weight:900;color:#ff83bd}}
+.news-topbar-copy{{margin-left:auto;color:#8f91a4;font-size:9px;font-weight:900;letter-spacing:1.7px}}
+.news-site-header .g6-menu-toggle{{margin-left:0}}
+main{{padding:38px 0 76px}}
+.crumbs{{font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin:0 0 22px}}
+.date{{display:inline-flex;color:var(--pink);font-size:11px;font-weight:900;letter-spacing:1.3px;margin-top:8px}}
+h1{{font-size:clamp(30px,5.5vw,54px);line-height:1.12;letter-spacing:-1.5px;margin:12px 0 18px;max-width:850px}}
+.hero-image{{display:block;width:100%;max-height:460px;aspect-ratio:16/9;object-fit:cover;border:1px solid rgba(84,229,239,.25);border-radius:20px;margin:26px auto;box-shadow:0 22px 65px rgba(0,0,0,.32)}}
+.excerpt{{font-size:17px;line-height:1.75;color:#e0e4f0;background:linear-gradient(110deg,rgba(255,92,168,.10),rgba(84,229,239,.07));border:1px solid rgba(255,92,168,.22);border-left:3px solid var(--pink);border-radius:0 14px 14px 0;padding:17px 20px;margin:24px 0}}
+.content{{max-width:790px;margin:0 auto}}
+.content p,.content li{{font-size:16px;color:#d7dbea;margin:0 0 20px;line-height:1.9}}
+.content h2{{font-size:clamp(23px,3.5vw,30px);line-height:1.25;margin:42px 0 16px;color:#fff;scroll-margin-top:100px}}
+.content h2:after{{content:"";display:block;width:54px;height:3px;margin-top:12px;border-radius:4px;background:linear-gradient(90deg,var(--pink),var(--cyan))}}
+.content h3{{font-size:20px;line-height:1.35;margin:30px 0 12px;color:#fff}}
+.content ul{{padding-left:24px;margin:0 0 24px}}.content li::marker{{color:var(--pink)}}
+.toc{{background:linear-gradient(145deg,rgba(21,29,50,.96),rgba(13,18,33,.96));border:1px solid rgba(84,229,239,.18);border-radius:18px;padding:20px 24px;margin:28px 0 38px}}
+.toc-title{{font-weight:1000;color:var(--cyan);letter-spacing:1px;text-transform:uppercase;font-size:12px;margin-bottom:10px}}
+.toc ol{{margin:0;padding-left:22px}}.toc li{{margin:7px 0;color:#dce1ef;font-size:14px}}.toc a{{color:#dce1ef}}.toc a:hover{{color:var(--pink)}}
+.meta-row{{display:flex;gap:10px 18px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:14px 0 22px}}.meta-row strong{{color:#e8eaf2}}
+.sources{{border:1px solid rgba(84,229,239,.20);background:linear-gradient(145deg,#121a2d,#0d1323);border-radius:18px;padding:22px;margin:40px 0 0}}
+.sources h2,.related h2{{font-size:21px;line-height:1.3;margin:0 0 10px;color:#fff}}.sources p{{color:var(--muted);margin:0 0 12px}}
+.source-link{{display:inline-flex;align-items:center;padding:10px 15px;border-radius:10px;background:rgba(84,229,239,.10);border:1px solid rgba(84,229,239,.28);font-weight:900}}
+.related{{margin-top:46px}}.related-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}}
+.related-card{{display:flex;flex-direction:column;gap:9px;padding:18px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#151d32,#0f1526);color:#fff;transition:transform .18s,border-color .18s}}
+.related-card:hover{{transform:translateY(-3px);border-color:rgba(255,92,168,.48);color:#fff}}
+.related-card strong{{line-height:1.45;font-size:14px}}.related-card span{{font-size:12px;color:var(--muted);line-height:1.6}}
+.back{{display:inline-flex;margin-top:36px;font-size:11px;font-weight:1000;letter-spacing:1px;color:var(--cyan)}}
+footer{{border-top:1px solid var(--line);color:#858da4;text-align:center;padding:30px 0;font-size:11px;margin-top:12px}}
+@media(max-width:600px){{.wrap{{width:min(100% - 28px,920px)}}.news-topbar{{min-height:66px}}.news-topbar-copy{{display:none}}.news-brand img{{width:36px;height:36px}}main{{padding:24px 0 56px}}h1{{letter-spacing:-.8px}}.hero-image{{border-radius:13px;margin:18px auto 20px}}.excerpt{{font-size:15px;padding:14px 16px}}.content p,.content li{{font-size:15px;line-height:1.82}}.toc{{padding:17px 18px}}.sources{{padding:18px}}}}
+@media(prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}}.related-card{{transition:none}}}}
+</style>{METRIKA_HEAD}</head><body>{METRIKA_NOSCRIPT}<header class="news-site-header"><div class="wrap news-topbar">
+<a class="news-brand" href="/" aria-label="GTA6PC COMMUNITY — главная"><img src="/assets/gta6pc-logo-192.png" alt="" width="42" height="42"><span><strong>GTA6PC</strong><small>COMMUNITY PROJECT</small></span></a>
+<div class="news-topbar-copy">НОВОСТИ И АНАЛИТИКА GTA 6</div>
+<button class="g6-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="g6-menu-panel"><span></span><span></span><span></span></button>
+</div></header><div id="g6-navigation-root"></div><main class="wrap">
 <div class="crumbs"><a href="/">Главная</a> / <a href="/news.html">Новости GTA 6</a> / {title}</div>
 <div class="date">{html.escape(human_date(a.get("published_at")))}</div>
 <h1>{title}</h1>
@@ -228,7 +256,7 @@ footer{{border-top:1px solid #ffffff20;color:#888;text-align:center;padding:30px
 <img class="hero-image" src="{img}" alt="GTA6PC COMMUNITY — новости и материалы о Grand Theft Auto VI" width="1712" height="1024" fetchpriority="high">
 <div class="excerpt">{excerpt}</div>{toc_html}<article class="content">{body_html}</article>{source_html}{related_html}
 <a class="back" href="/news.html">← КО ВСЕМ НОВОСТЯМ</a></main>
-<footer><div class="wrap">GTA6PC COMMUNITY — независимый фан-проект. Не связан с Rockstar Games или Take-Two Interactive.</div></footer></body></html>"""
+<footer><div class="wrap">GTA6PC COMMUNITY — независимый фан-проект. Не связан с Rockstar Games или Take-Two Interactive.</div></footer><script src="/assets/navigation.js" defer></script></body></html>"""
     target = OUT / slug / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(doc, encoding="utf-8")
